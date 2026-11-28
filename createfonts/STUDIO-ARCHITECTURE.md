@@ -1,5 +1,5 @@
 # معماری «استودیو ساخت و ویرایش فونت» — مرجع برای ادامهٔ توسعه
-(نسخهٔ ۲.۱.۰، versionCode=15. این فایل برای این است که بعداً بدون فرستادن فایل‌های اپ بشود کار را ادامه داد. اگر ساختار عوض شد، این فایل را هم به‌روز کنید.)
+(نسخهٔ ۲.۲.۰، versionCode=16. این فایل برای این است که بعداً بدون فرستادن فایل‌های اپ بشود کار را ادامه داد. اگر ساختار عوض شد، این فایل را هم به‌روز کنید.)
 
 ## ۱) تصویر کلی
 - استودیو یک وب‌اپ HTML/JS خالص است که داخل WebView اپ (applicationId: `irani.script.keyboards`) از آدرس `https://appassets.androidplatform.net/studio/web/index.html` اجرا می‌شود.
@@ -9,7 +9,7 @@
 
 ## ۲) محتویات بسته (`font-studio.zip`)
 `manifest.json` + `web/` شامل: `index.html`، `style.css` و `js/` با این ترتیب بارگذاری (ترتیب مهم است):
-`/__host/host.js` ← macnames ← sfnt ← cff ← export ← editor ← svgimport ← layout ← **otl ← fsgeom ← subset ← varfont ← hint ← engines ← fea** ← trace ← app ← app2 ← advanced ← pro ← ultra ← ultra2 ← ultra3 ← ultra4 ← **ultrakit ← ultra5 ← ultra6 ← ultra7**.
+`/__host/host.js` ← macnames ← sfnt ← cff ← export ← **shapes** ← editor ← preview ← svgimport ← layout ← **otl ← fsgeom ← subset ← varfont ← hint ← engines ← fea** ← trace ← app ← app2 ← advanced ← pro ← ultra ← ultra2 ← ultra3 ← ultra4 ← **ultrakit ← ultra5 ← ultra6 ← ultra7**.
 
 | فایل | نقش |
 |---|---|
@@ -17,7 +17,9 @@
 | `sfnt.js` | خواندن/نوشتن TTF/OTF/WOFF1/TTC: `FS.sfnt.loadFont(buf)` ← مدل فونت، `buildFont(font)` ← بایت‌ها |
 | `cff.js` | خواندن CFF و تبدیل به درجه‌دو (`FS.cff`) |
 | `export.js` | WOFF/WOFF2/EOT/SVG/ZIP، بستهٔ وب و اندروید، پروژه (`FS.io`) و هندسهٔ پایه (`FS.geom.explicit/normalized/pathD`) |
-| `editor.js` | ویرایشگر بوم گلیف، `FS.editor` (`snap/restore/normalizeGlyph/addExtrema/signedArea`) |
+| `shapes.js` (۲.۲.۰) | هندسهٔ خالص اشکال هندسی (`FS.shapes.build`) و قلم‌های آزاد (`FS.shapes.stroke`: pencil/brush/calli/lasso) و خط ضخیم؛ خروجی کانتور درجه‌دو ساعت‌گرد |
+| `preview.js` (۲.۱–۲.۲) | پیش‌نمایش با فونت مرجع: `draw` (ویرایشگر، پشت طرح)، `drawThumb` (فهرست گلیف‌ها)؛ فونت پیش‌فرض = فونت ★ اپ با fallback به فونت UI |
+| `editor.js` | ویرایشگر بوم گلیف، `FS.editor` (ابزارها: select/hand/pen/insert/delete + pencil/brush/calli/lasso/shape/eraser، `clearAll`) (`snap/restore/normalizeGlyph/addExtrema/signedArea`) |
 | `svgimport.js` / `trace.js` | ورود SVG / ردیابی تصویر |
 | `layout.js` | GSUB/GPOS: `FS.layout.open(font)`، `addLookup`، `addFeature`، `commit`، kerning، `suggestJoining` |
 | `app.js` | هستهٔ UI: وضعیت `S`، تب‌ها، تاریخچه، نام‌ها، متریک، اعتبارسنجی، `window.StudioApp` |
