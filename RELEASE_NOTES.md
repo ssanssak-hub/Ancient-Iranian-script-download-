@@ -65,6 +65,7 @@
 - ✅ بهبود در ساختار اپلیکیشن و UX و فونت پیشفرض اپلیکیشن
 - 🏆 بهبود در حالت minimize کتابخانه و امکان بزرگ نمایی کردن
 - 👾 امکان اضافه شدن اضافه کردن واکنش یا ریکت متحرک و ثابت به پیام ها
+- 👁️‍🗨️ بهبود قابلیت تشخیص تعداد کل کلمات و تعداد تکراری کلمات و حروف تکراری در VR 
 - 🖨️ بهبود در کارکرد چاپ سه بعدی
 - 💾 تنظیمات «سامانه قلم نوری» در پشتیبان‌گیری و بازیابی هم ذخیره می‌شود و پیام راهنمای آن به تور آموزشی اولیه (فارسی و English) افزوده شد 
 
@@ -104,5 +105,6 @@
 - ✅ Improved the app structure, UX and the default app font
 - 🏆 Improved the library's minimize mode and added zoom
 - 👾 Added the ability to add animated and static reactions to messages
+- 👁️‍🗨️ improved detection of repeated letters & words in VR 
 - 🖨️ Improved 3D printing
 - 💾 Stylus system settings are now included in backup and restore, and its guide message was added to the intro tour (Persian and English)
