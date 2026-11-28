@@ -9,7 +9,7 @@
 
 ## ۲) محتویات بسته (`font-studio.zip`)
 `manifest.json` + `web/` شامل: `index.html`، `style.css` و `js/` با این ترتیب بارگذاری (ترتیب مهم است):
-`/__host/host.js` ← macnames ← sfnt ← cff ← export ← editor ← svgimport ← layout ← trace ← app ← app2 ← advanced ← pro ← ultra ← ultra2.
+`/__host/host.js` ← macnames ← sfnt ← cff ← export ← editor ← svgimport ← layout ← **otl ← fsgeom ← subset ← varfont ← hint ← engines ← fea** ← trace ← app ← app2 ← advanced ← pro ← ultra ← ultra2 ← ultra3 ← ultra4 ← **ultrakit ← ultra5 ← ultra6 ← ultra7**.
 
 | فایل | نقش |
 |---|---|
@@ -26,6 +26,18 @@
 | `pro.js` | Auto joining، Smart Kerning، Component، Batch، Mark، Variable Lab (قدیمی) |
 | `ultra.js` (۱.۶.۰) | وزن/Offset، پاک‌سازی نقاط، فاصله‌گذاری، متریک عمودی، نگاشت فارسی/عربی، Mark-to-Base/Mark، نام‌گذاری |
 | `ultra2.js` (۱.۷.۰) | حذف همپوشانی، ناحیه‌های هم‌ترازی/اُورشوت |
+| `ultra3.js` / `ultra4.js` (۱.۸–۱.۹) | ایتالیک/اُبلیق، مرکزدهی نوری، درون‌یابی هندسی، extrema، متریک و اسکن کیفیت هندسه |
+| `otl.js` (۲.۰.۰) | موتور کامل OpenType Layout: خواندن/نوشتن همهٔ نوع‌های GSUB/GPOS، GDEF، kern؛ closure، بازنویسی اندیس گلیف (`FS.otl`) |
+| `fsgeom.js` | هندسهٔ مشترک: مسطح‌سازی درجه‌دو، مساحت، winding، خودبرخوردی، پروفایل جوهر (`FS.geo`) |
+| `subset.js` | Subsetter واقعی (`FS.subset.run`) |
+| `varfont.js` | Variable Font: مدل تغییر (معادل fontTools.varLib.models)، fvar/gvar/avar/HVAR/MVAR/STAT، درون‌یابی (`FS.vf`) |
+| `hint.js` | Auto Hinting عمودی: blue zone، cvt/prep/gasp، برنامهٔ هر گلیف (`FS.hint`) |
+| `engines.js` | Font Doctor، شباهت گلیف، Diff، کرنینگ نوری، Composite (`FS.eng`) |
+| `fea.js` | کامپایلر ویژگی‌ها (زیرمجموعهٔ FEA)، تولید خودکار اتصال حروف، موتور ساخت حروف فارسی (`FS.fea`) |
+| `ultrakit.js` | کمک‌کنندهٔ مشترک UI (`FS.kit`) |
+| `ultra5.js` | Variable Font Lab + Master/Designspace، ماتریس کرنینگ کلاس‌دار، Font Doctor، حروف فارسی |
+| `ultra6.js` | Subsetter، Composite، Font Diff، کرنینگ نوری، شباهت گلیف |
+| `ultra7.js` | Auto Hinting، Feature Compiler، دسترسی به مدیر Designspace |
 
 ## ۳) مدل داده
 - `S` (در `StudioApp.S` و `StudioDebug.S`): `font, name, meta, hist, redo, tab, dirty, ttf, origBytes, page, q, filter, ed, testGen`؛ `S.gi` اندیس گلیف فعلی.
@@ -78,7 +90,25 @@ Kotlin در محیط من هرگز کامپایل نشده؛ بعد از تغی�
 - هدر CSP نباید خط‌جدید داشته باشد (وگرنه ناوبری ERR_ABORTED می‌شود).
 - پس از `snap/restore` Undo فقط `contours/adv/unicodes/name` را برمی‌گرداند؛ تغییر جداول دیگر (hhea/os2/GPOS) با Undo برنمی‌گردد.
 - حذف همپوشانی با تلورانس‌های `VTOL/ETOL=0.3` و `DELTA=0.03` تنظیم شده و برای برخوردهای تقریباً مماس پل‌زدن شکاف دارد؛ نتیجه همیشه راستی‌آزمایی می‌شود. تغییر این اعداد را حتماً با تست تصادفی دوباره بسنجید.
-- Kerning/GPOS کلاس‌دار فقط خوانده می‌شود؛ ویرایش فقط روی جفت‌های ساده است.
+- (۲.۰.۰) Kerning کلاس‌دار (GPOS 2 قالب 2) اکنون خوانده و نوشته می‌شود (`rules.classKern`). `buildGlyf` می‌تواند composite واقعی (`g.comp`) و دستورهای hint (`g.hint`) بنویسد؛ هر دو فقط وقتی نوشته می‌شوند که با طرح فعلی گلیف هم‌خوان باشند (هش). برای Variable Font حالت `FS.sfnt.setNoCompact(true)` فشرده‌سازی نقطه‌ها را خاموش می‌کند.
 
 ## ۱۰) ایده‌های بعدی (هنوز ساخته نشده)
-Subset (نیازمند بازنویسی اندیس‌ها در GSUB/GPOS)، تولید سبک Italic/Oblique دسته‌ای، Variable instance، کلاس‌بندی Kerning، تولید حروف از اسکلت+نقطه برای فارسی، auto-hinting/gasp.
+hinting افقی (محور x) و دستورهای TrueType کامل‌تر (stem عمودی، diagonal)، GPOS single/cursive/mark در Feature Compiler، FeatureVariations، instancer (استخراج یک instance ثابت از VF)، shaping واقعی در پیش‌نمایش VF، پشتیبانی CFF2.
+
+
+## ۱۱) Ultra 5–7 (۲.۰.۰) — ابزارهای تازه و روش تست
+**ابزارها:** Variable Font Lab + Master/Designspace · ماتریس کرنینگ کلاس‌دار (تبدیل خودکار جفت‌ها به کلاس، حذف جفت‌های زائد) · Font Doctor با Fix All Safe · موتور ساخت حروف فارسی از اسکلت+نقطه (composite واقعی) · Subsetter با بازنویسی GSUB/GPOS/GDEF/kern · موتور Composite (accent دسته‌ای، همگام‌سازی) · Font Diff · کرنینگ نوری · یابندهٔ شباهت · Auto Hinting · Feature Compiler.
+
+**روش تست انجام‌شده (همه با ابزار مستقل):**
+- OTL: رفت‌وبرگشت GSUB/GPOS/GDEF/kern روی DejaVu Sans، FreeSerif، FreeSans و Cardo؛ مقایسهٔ معنایی با fontTools (۰ اختلاف). Subset مقایسه با `fontTools.subset`.
+- Variable Font: ساخته‌شده با `varfont.js` و درون‌یابی‌شده توسط `fontTools.varLib.instancer`؛ روی مسترها اختلاف ۰ و روی نقاط میانی ≤ ۰٫۰۱ واحد.
+- Hinting: رندر FreeType 2.14 (Pillow) — لبه‌های بالا/پایین E/H/x/o در ppem 9–17 دقیقاً روی پیکسل می‌نشینند.
+- Composite: خروجی با fontTools باز شد (`isComposite`, ترانسفورم، maxp).
+- UI: همهٔ پنل‌ها در Chromium بدون‌سر (Playwright) از ابتدا تا انتها اجرا شدند.
+
+**محدودیت‌های شناخته‌شده (صادقانه):**
+- hinting فقط محور y؛ بدون stem عمودی/diagonal. پس از ویرایش طرح یک گلیف، hint همان گلیف به‌صورت خودکار کنار گذاشته می‌شود.
+- Feature Compiler: sub/pos زوجی و کلاسی، lookup contextual با ورودی نشان‌دار؛ بدون GPOS single/cursive/mark (برای این‌ها ابزار Mark موجود را بزنید) و بدون `lookupflag`/`subtable`/lookup نام‌دار (نادیده گرفته می‌شود).
+- Variable Font: masterها باید توپولوژی کاملاً یکسان داشته باشند (ابزار فقط گزارش می‌دهد، تطبیق خودکار نقاط ندارد). پیش‌نمایش بدون shaping است. FeatureVariations ساخته نمی‌شود.
+- Subset: FeatureVariations، MATH، BASE، JSTF حذف می‌شوند؛ closure برای قواعد contextual محافظه‌کارانه (ممکن است چند گلیف اضافه نگه دارد، هیچ‌وقت کم نمی‌کند).
+- موتور فارسی: اسکلت‌ها باید با نام `uniXXXX.form` یا فرم‌های ارائهٔ عربی FE70–FEFC پیدا شوند؛ جای نقطه‌ها با «مرکز جرم» تخمین زده می‌شود و در فرم‌های دم‌دار (مثل fina) ممکن است نیاز به تنظیم dx داشته باشد (فیلدهای dx/dy هر فرم).
