@@ -1,11 +1,11 @@
 {
-  "version": 16,
-  "versionName": "2.2.0",
-  "sha256": "a3d17294d80effd482a05afad719ea8c689a8ee281f0561487cd3b74f6891fdd",
-  "size": 216336,
+  "version": 18,
+  "versionName": "2.2.2",
+  "sha256": "e98355f61952df0be01a85f1195f9e84fe2af094f06b717f26775c80299fdaa0",
+  "size": 221405,
   "zip": "font-studio.zip",
   "minAppVersionCode": 1,
   "releasedAt": "2026-11-28",
-  "notes": "2.2.0: پیش‌نمایش فونت در ویرایشگر (پشت طرح) و فهرست گلیف‌ها، رفع فونت پیش‌فرض اپ؛ قلم‌های آزاد (مداد، قلم‌مو، خوشنویسی، شکل آزاد)، اشکال هندسی، پاک‌کن مسیر و پاک‌کردن طراحی.",
-  "notesEn": "2.2.0: Font preview inside the editor and glyph grid, fixed app-default preview font; freehand pens (pencil, brush, calligraphy, freeform), geometric shapes, path eraser and Clear drawing."
+  "notes": "2.2.2: نمایش عنوان خط هر بازهٔ یونی‌کد در فونت اصلی اپلیکیشن (کیبورد) هنگام ساخت فونت؛ قابل خاموش/روشن.",
+  "notesEn": "2.2.2: Shows which script title each Unicode range gets in the app's main font (keyboard) when creating a font; can be toggled."
 }
