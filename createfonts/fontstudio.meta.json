@@ -1,11 +1,11 @@
 {
-  "version": 18,
-  "versionName": "2.2.2",
-  "sha256": "e98355f61952df0be01a85f1195f9e84fe2af094f06b717f26775c80299fdaa0",
-  "size": 221405,
+  "version": 20,
+  "versionName": "2.3.0",
+  "sha256": "24336a27b750bf9cdcbcba3d0e34614fddb1fa1343d7b48573cb9018711ddd0b",
+  "size": 224121,
   "zip": "font-studio.zip",
   "minAppVersionCode": 1,
   "releasedAt": "2026-11-28",
-  "notes": "2.2.2: نمایش عنوان خط هر بازهٔ یونی‌کد در فونت اصلی اپلیکیشن (کیبورد) هنگام ساخت فونت؛ قابل خاموش/روشن.",
-  "notesEn": "2.2.2: Shows which script title each Unicode range gets in the app's main font (keyboard) when creating a font; can be toggled."
+  "notes": "2.3.0: پیش‌نمایش با فونت‌های رمزنگاری‌شدهٔ اپ و فونت پیش‌فرض اپ از طریق تصویر نویسه‌ها (نیازمند اپ دارای appFonts.render)؛ روی اپ قدیمی هم کار می‌کند.",
+  "notesEn": "2.3.0: Preview with the app's encrypted fonts and default font via glyph images (needs an app with appFonts.render); still works on older apps."
 }
