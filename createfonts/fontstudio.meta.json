@@ -1,11 +1,11 @@
 {
-  "version": 14,
-  "versionName": "2.0.0",
-  "sha256": "88ce28839c54bd4774afab46a8eeaa80d442c9bf74c90a9655627805cc9a1fd6",
-  "size": 199751,
+  "version": 15,
+  "versionName": "2.1.0",
+  "sha256": "721157cbfb44565712a6da074db973597cb6f547f29db366b762e5aafddea2a0",
+  "size": 206370,
   "zip": "font-studio.zip",
   "minAppVersionCode": 1,
   "releasedAt": "2026-11-28",
-  "notes": "2.0.0: افزودن Ultra 5/6/7 — Variable Font Lab و Designspace، ماتریس کرنینگ کلاس‌دار، Font Doctor، موتور حروف فارسی، Subsetter کامل، Composite، Font Diff، کرنینگ نوری، شباهت گلیف، Auto Hinting و Feature Compiler.",
-  "notesEn": "2.0.0: Added Ultra 5/6/7 — Variable Font Lab & Designspace, class kerning matrix, Font Doctor, Persian glyph engine, full Subsetter, Composite engine, Font Diff, optical kerning, glyph similarity, Auto Hinting and Feature Compiler."
+  "notes": "2.1.0: پیش‌نمایش گلیف با فونت مرجع و انتخاب گسترده گروه‌های Unicode/Script/Block هنگام ساخت فونت جدید.",
+  "notesEn": "2.1.0: Added glyph preview using a reference font and broad Unicode/Script/Block selection when creating a new font."
 }
