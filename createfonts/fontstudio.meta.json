@@ -1,11 +1,11 @@
 {
-  "version": 21,
-  "versionName": "2.4.0",
-  "sha256": "816fb8148b5acc79eb1eda2b952c6ed99cb1b6f53523cd6d5afb9a9532351e51",
-  "size": 229473,
+  "version": 22,
+  "versionName": "2.5.0",
+  "sha256": "5d48f3ce7bd3b6f8362e7914346acc6d3f945f8a7ac03d16ef68cd4b150dcab0",
+  "size": 241225,
   "zip": "font-studio.zip",
   "minAppVersionCode": 1,
   "releasedAt": "2026-11-29",
-  "notes": "2.4.0: «مرکز ابزارها» — تب ابزارها در ۱۱ دسته با جستجو و میان‌بر مستقیم به هر ابزار مرتب شد؛ بازرس جدول‌های فونت (cmap/GSUB/GPOS/glyf/name…) اضافه شد.",
-  "notesEn": "2.4.0: Tools Hub — the Tools tab is now organised into 11 categories with search and direct shortcuts; added a font table inspector."
+  "notes": "2.5.0: Font Test Lab — موتور shaping واقعی (GSUB: single/multiple/alternate/ligature/context/chain/reverse؛ GPOS: single/pair/cursive/mark-base/mark-lig/mark-mark/context) با اتصال حروف عربی/فارسی، bidi، بازچینی اعراب؛ بررسی خودکار اتصال/اعراب/لیگاچر/کرنینگ و مقایسهٔ عرض با موتور مرورگر.",
+  "notesEn": "2.5.0: Font Test Lab — a real shaping engine (full GSUB/GPOS lookup types, Arabic/Persian joining, bidi, mark reordering) with automatic checks and width comparison against the browser engine."
 }
