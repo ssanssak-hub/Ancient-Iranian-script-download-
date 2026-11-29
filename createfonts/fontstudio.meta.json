@@ -1,11 +1,11 @@
 {
-  "version": 20,
-  "versionName": "2.3.0",
-  "sha256": "24336a27b750bf9cdcbcba3d0e34614fddb1fa1343d7b48573cb9018711ddd0b",
-  "size": 224121,
+  "version": 21,
+  "versionName": "2.4.0",
+  "sha256": "816fb8148b5acc79eb1eda2b952c6ed99cb1b6f53523cd6d5afb9a9532351e51",
+  "size": 229473,
   "zip": "font-studio.zip",
   "minAppVersionCode": 1,
-  "releasedAt": "2026-11-28",
-  "notes": "2.3.0: پیش‌نمایش با فونت‌های رمزنگاری‌شدهٔ اپ و فونت پیش‌فرض اپ از طریق تصویر نویسه‌ها (نیازمند اپ دارای appFonts.render)؛ روی اپ قدیمی هم کار می‌کند.",
-  "notesEn": "2.3.0: Preview with the app's encrypted fonts and default font via glyph images (needs an app with appFonts.render); still works on older apps."
+  "releasedAt": "2026-11-29",
+  "notes": "2.4.0: «مرکز ابزارها» — تب ابزارها در ۱۱ دسته با جستجو و میان‌بر مستقیم به هر ابزار مرتب شد؛ بازرس جدول‌های فونت (cmap/GSUB/GPOS/glyf/name…) اضافه شد.",
+  "notesEn": "2.4.0: Tools Hub — the Tools tab is now organised into 11 categories with search and direct shortcuts; added a font table inspector."
 }
