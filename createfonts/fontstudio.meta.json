@@ -1,11 +1,11 @@
 {
-  "version": 22,
-  "versionName": "2.5.0",
-  "sha256": "5d48f3ce7bd3b6f8362e7914346acc6d3f945f8a7ac03d16ef68cd4b150dcab0",
-  "size": 241225,
+  "version": 23,
+  "versionName": "2.6.0",
+  "sha256": "968d2353b98c66953e6fdfd01381166fea1fafff9a50372bb7a7038299ad2222",
+  "size": 254492,
   "zip": "font-studio.zip",
   "minAppVersionCode": 1,
   "releasedAt": "2026-11-29",
-  "notes": "2.5.0: Font Test Lab — موتور shaping واقعی (GSUB: single/multiple/alternate/ligature/context/chain/reverse؛ GPOS: single/pair/cursive/mark-base/mark-lig/mark-mark/context) با اتصال حروف عربی/فارسی، bidi، بازچینی اعراب؛ بررسی خودکار اتصال/اعراب/لیگاچر/کرنینگ و مقایسهٔ عرض با موتور مرورگر.",
-  "notesEn": "2.5.0: Font Test Lab — a real shaping engine (full GSUB/GPOS lookup types, Arabic/Persian joining, bidi, mark reordering) with automatic checks and width comparison against the browser engine."
+  "notes": "2.6.0: Glyph Pro (Boolean، چاقو، هم‌ترازی، گوشه) + shaper کامل‌تر: bidi کامل UAX#9، kern قدیمی، عمودی، هندی (دواناگری، بنگالی، گجراتی، گورمکھی، تامیلی، مالایالم…) و تایلندی/لائو.",
+  "notesEn": "2.6.0: Glyph Pro (boolean, knife, align, corners) + fuller shaper: UAX#9 bidi, legacy kern, vertical, Indic and Thai/Lao."
 }
