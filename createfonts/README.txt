@@ -1,3 +1,8 @@
+نسخه 2.7.0 (کد 24):
+- Feature Compiler 3: @class/بازه، markClass، anchorDef، script/language، lookup نام‌دار، lookupflag، sub (single/multiple/alternate/ligature/contextual/ignore/rsub)، pos (single/pair/class/enum/cursive/mark-base/mark-lig/mark-mark/contextual)، table GDEF.
+- Auto Hinting: محور X برای ساقه‌های عمودی (گزینهٔ «هینت افقی») + گرد کردن اختیاری advance.
+- shaper: ترکیب/تجزیهٔ کانونی یونیکد؛ رفع باگ جایگزینی چندگانه و زنجیرهٔ cursive.
+
 نسخه 2.6.0 (کد 23):
 - ویرایشگر گلیف ← «ابزارهای حرفه‌ای»: Boolean (اجتماع/تفریق/اشتراک/حذف مشترک) با حفظ منحنی، چاقو (ابزار روی بوم)، هم‌ترازی و توزیع کانتورها، گردکردن/پخ گوشه، صاف‌کردن نقطه، خط↔منحنی، تکثیر/حذف/معکوس کانتور، وسط‌چین در advance.
 - Font Test Lab: bidi کامل، kern قدیمی، حالت عمودی، shaper هندی و تایلندی/لائو.

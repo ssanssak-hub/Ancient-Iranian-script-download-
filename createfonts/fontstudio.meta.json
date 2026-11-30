@@ -1,11 +1,11 @@
 {
-  "version": 23,
-  "versionName": "2.6.0",
-  "sha256": "968d2353b98c66953e6fdfd01381166fea1fafff9a50372bb7a7038299ad2222",
-  "size": 254492,
+  "version": 24,
+  "versionName": "2.7.0",
+  "sha256": "17c02c6efdaf0c3849060a67431b77b9676e09ebadfddf5d5cc1108b876c7fe2",
+  "size": 274814,
   "zip": "font-studio.zip",
   "minAppVersionCode": 1,
   "releasedAt": "2026-11-29",
-  "notes": "2.6.0: Glyph Pro (Boolean، چاقو، هم‌ترازی، گوشه) + shaper کامل‌تر: bidi کامل UAX#9، kern قدیمی، عمودی، هندی (دواناگری، بنگالی، گجراتی، گورمکھی، تامیلی، مالایالم…) و تایلندی/لائو.",
-  "notesEn": "2.6.0: Glyph Pro (boolean, knife, align, corners) + fuller shaper: UAX#9 bidi, legacy kern, vertical, Indic and Thai/Lao."
+  "notes": "2.7.0: Feature Compiler 3 (کامپایلر کامل FEA: lookup نام‌دار، lookupflag، mark/cursive/mark-lig، contextual، rsub، GDEF) + Hinting افقی (محور X، قفل ساقه‌های هم‌راستا) + نرمال‌سازی یونیکد در shaper و رفع چند باگ.",
+  "notesEn": "2.7.0: Feature Compiler 3 (near-complete FEA), horizontal (X-axis) TrueType hinting, Unicode normalization in the shaper, bug fixes."
 }
