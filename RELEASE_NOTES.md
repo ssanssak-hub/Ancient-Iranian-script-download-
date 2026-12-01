@@ -31,6 +31,7 @@
 - 🌈 افزوده شدن پنج قلم ۳ بعدی ثابتِ تازه به «طراحی آزاد»: نئون تیلت‌براش، کروم آینه‌ای، بادکنکی، چاپ لایه‌ای (FDM) و ماینکرافت / وکسل؛ همه یک‌دست و بدون شکستگی کشیده می‌شوند
 - 🗨️ افزوده شدن آیتم تغییرات در نسخه های قبل
 - 🕹️ افزوده شدن دستخط و موتور صدا به متن به بازی واژگان 
+- 🔤 افزوده شدن انتخاب فونت (فونت برنامه یا فونت پیش‌فرض گوشی) برای واژه‌های کنارگذاشته‌شده و دلیلشان در بازی واژگان؛ پیش‌فرض: فونت برنامه
 ### 🐛 رفع باگ ها
 - 🛠 رفع شکستگی ها و ناهمواری ها در قلم های سه بعدی ثابت
 ### 🔧 بهبودها
@@ -44,6 +45,7 @@ Changes in App Version 2.6.5
 - 🌈 Added five new fixed 3D fonts to "Free Design": Neon Tilt Brush, Mirror Chrome, Balloon, Layered Print (FDM), and Minecraft / Voxel; all render uniformly without stretching artifacts
 - 🗨️ Added a changelog item for previous versions
 - 🕹️ Added handwriting and sound engine to Text-to-Game Vocabulary
+- 🔤 Added a font choice (app font or the phone's default font) for set-aside words and their reasons in the word game; default: app font
 
 🐛 Bug Fixes
 
