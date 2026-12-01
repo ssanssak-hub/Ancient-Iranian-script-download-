@@ -1,3 +1,8 @@
+نسخه 2.8.0 (کد 25):
+- shaper: bidi کامل با N0 (جفت‌کردن براکت‌ها)، ترکیب/تجزیهٔ کانونی یونیکد، خمر، سینهالا، سریانی (شامل شکل‌های آلاف)، مغولی و N'Ko، هانگول (ترکیب الگوریتمی جامو)، میانمار (فقط وقتی فونت mym2 دارد)، FeatureVariations/rvrn (با location و محورها)، فاصله مثل Blink با latn شکل می‌گیرد.
+- FEA: include (بخش‌های «### file: name»)، device table در anchor و ValueRecord، aalt خودکار، featureNames (ssXX)، پارامتر size، decompile کامل همهٔ انواع lookup + GDEF، حفظ FeatureParams هنگام بازسازی.
+- Hinting: ساقه‌های مورب (ضخامت عمودی ثابت)؛ گزینهٔ «ساقه‌های مورب» در Auto Hinting.
+
 نسخه 2.7.0 (کد 24):
 - Feature Compiler 3: @class/بازه، markClass، anchorDef، script/language، lookup نام‌دار، lookupflag، sub (single/multiple/alternate/ligature/contextual/ignore/rsub)، pos (single/pair/class/enum/cursive/mark-base/mark-lig/mark-mark/contextual)، table GDEF.
 - Auto Hinting: محور X برای ساقه‌های عمودی (گزینهٔ «هینت افقی») + گرد کردن اختیاری advance.

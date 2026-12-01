@@ -142,3 +142,17 @@ hinting افقی (محور x) و دستورهای TrueType کامل‌تر (stem
 - `fea3.js`: جایگزین `FS.fea.compile` (نسخهٔ قدیمی در `FS.fea.compile2`). توکن‌ساز ← parse ← compile. lookupهای جدید با `FS.layout.addLookup` ساخته می‌شوند و `layout.js` سریالایزرهای تازه دارد: GSUB 8، GPOS 1، 2 با ValueRecord کامل، 3، 5، 8 (`serSinglePos/serPairsV/serCursive/serMarkLig/serRev`). lookupflag و markSet در GDEF ثبت می‌شود. ویژگی با script/language از `attachLang` وصل می‌شود. اعتبارسنجی: فونت ساخته‌شده با fontTools خوانده شد و shaping آن با Chromium/HarfBuzz روی ۱۳ رشتهٔ آزمایشی (pixel ≤۳٪، عرض یکسان) یکی بود. محدودیت: include، device table، aalt/featureNames/size، و decompile (describe) فقط انواع قدیمی را بازمی‌گرداند.
 - `hint.js` v3: `hintX` — لبه‌های عمودی (تخت و گرد)، جفت‌کردن چپ/راست با winding، cvt ضخامت ساقهٔ X، قفل ساقه‌های هم‌راستا با SRP0+MDRP، گزینهٔ `advance` (پیش‌فرض خاموش). قاعدهٔ لبهٔ بالا/چپ = «حرکت به راست/بالا» (پر سمت راست) برای همهٔ کانتورها (خارجی و حفره). اعتبارسنجی با FreeType واقعی (ctypes، حالت PEDANTIC، v35 و v40): ۰ خطا روی DejaVu Sans و FreeSerif؛ ۸۲٪ لبه‌های عمودی روی شبکهٔ پیکسل (در برابر ۰٪)؛ بیشترین جابه‌جایی ≤۱٫۷۵px.
 - `shaper.js`: نرمال‌سازی کانونی (`normalizeCps`: تجزیهٔ نویسه‌های بدون گلیف، مرتب‌سازی ccc، ترکیب فقط در صورت وجود گلیف)؛ رفع باگ: گلیف‌های حاصل از جایگزینی چندگانه فیلد موقعیت نداشتند؛ ریشهٔ انتقال عمودی cursive.
+
+## ۱۷) نسخه ۲.۸.۰ — رفع محدودیت‌ها
+**shaper.js**
+- bidi: `bidiLevels` با N0 (BD16 براکت‌ها)، sos/eos از سطح صریح (نه سطح حل‌شده). فاز ۲۰۰۰ رشتهٔ تصادفی (شامل LRE/RLE/PDF/LRI/RLI): ≈۹۹٫۵٪ هم‌ترتیب با Chromium.
+- نرمال‌سازی: `normalizeCps` (تجزیهٔ نویسه‌های بدون گلیف، ccc، ترکیب فقط با وجود گلیف) + هانگول الگوریتمی.
+- خط‌ها: `scriptOf` → kind: arab (عربی، سریانی، مغولی، N'Ko با جدول اتصال و شکل‌های آلاف fin2/fin3)، indic (+ سینهالا، فقط اگر فونت جدول خط را دارد، مثل HarfBuzz)، khmer (`khmerReorder`: coeng+ro و ماترای پیش‌پایه)، myanmar (فقط با mym2؛ **با فونت واقعی تأیید نشده**)، hangul (ljmo/vjmo/tjmo)، thai.
+- FeatureVariations: `FS.shape.fv.{parse,select,normalize}` و stage `rvrn`؛ `run(font,text,{axes,avar,location|coords})`. استودیو fvar/avar را هنگام import نگه نمی‌دارد، پس axes باید داده شود.
+- فاصله (U+0020) مثل Blink با `latn` شکل می‌گیرد (`opts.spaceScript:'inherit'` برای رفتار HarfBuzz خالص).
+- `FS.shape.outline(font, gi)` کانتورهای composite را باز می‌کند (آزمایشگاه قبلاً آن‌ها را خالی می‌کشید).
+**fea3.js / layout.js / otl.js**
+- `include(...)` با فایل مجازی «### file: name»؛ device table در `<anchor …>` و ValueRecord (سریالایز: `devTable`, format 3 anchor، بیت‌های 0x10–0x80)؛ aalt خودکار (آخرین مرحله)؛ `featureNames` ← name table + FeatureParams؛ `parameters`/`sizemenuname` برای `size`. FeatureParams (`pbytes`) اکنون هنگام بازسازی جدول حفظ می‌شود (باگ قدیمی: ssXX/size/cvXX حذف می‌شد).
+- `describe3`: decompile همهٔ انواع (GSUB 1–6,8 و GPOS 1–8 با کلاس‌ها، markClass، زمینه‌ای، GDEF). رفت‌وبرگشت compile→decompile→compile روی ۱۷ رشته: ۱۷ مورد یکسان. محدودیت: deviceها در decompile حفظ نمی‌شوند؛ cvParameters فقط پارس/حفظ خام (کامپایل نمی‌شود).
+**hint.js**
+- `diagStems` + بخش مورب در `hintX`: SPVTL[1] عمود بر لبه، freedom vector=x، MDAP[0]/MDRP روی لبهٔ مرجع، MIRP با cvt ضخامت مورب روی لبهٔ دیگر. FreeType v35: ضخامت نزدیک عدد صحیح ۲۳٪ → ۷۰٪؛ بدون خطای pedantic در v35 و v40.

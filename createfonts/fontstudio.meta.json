@@ -1,11 +1,11 @@
 {
-  "version": 24,
-  "versionName": "2.7.0",
-  "sha256": "17c02c6efdaf0c3849060a67431b77b9676e09ebadfddf5d5cc1108b876c7fe2",
-  "size": 274814,
+  "version": 25,
+  "versionName": "2.8.0",
+  "sha256": "8bab27f1a30ee6fa5c5b612914ab2324cfff6903fdb9e3b7705e6e5531e49e93",
+  "size": 286417,
   "zip": "font-studio.zip",
   "minAppVersionCode": 1,
-  "releasedAt": "2026-11-29",
-  "notes": "2.7.0: Feature Compiler 3 (کامپایلر کامل FEA: lookup نام‌دار، lookupflag، mark/cursive/mark-lig، contextual، rsub، GDEF) + Hinting افقی (محور X، قفل ساقه‌های هم‌راستا) + نرمال‌سازی یونیکد در shaper و رفع چند باگ.",
-  "notesEn": "2.7.0: Feature Compiler 3 (near-complete FEA), horizontal (X-axis) TrueType hinting, Unicode normalization in the shaper, bug fixes."
+  "releasedAt": "2026-12-01",
+  "notes": "2.8.0: رفع محدودیت‌ها — shaper: خمر، میانمار، سینهالا، سریانی، مغولی، N'Ko، هانگول، FeatureVariations، bidi با N0 و ترکیب کانونی یونیکد؛ FEA: include، device table، aalt، featureNames/size و decompile کامل؛ Hinting: ساقه‌های مورب.",
+  "notesEn": "2.8.0: limitation fixes — shaper: Khmer, Myanmar, Sinhala, Syriac, Mongolian, N'Ko, Hangul, FeatureVariations, bidi N0, Unicode normalization; FEA: include, device tables, aalt, featureNames/size, full decompile; hinting: diagonal stems."
 }
