@@ -1,0 +1,40 @@
+### تغییرات در نسخه 2.6.5 اپلیکیشن 
+### ✨ ویژگی‌های جدید
+- 🌈 افزوده شدن پنج قلم ۳ بعدی ثابتِ تازه به «طراحی آزاد»: نئون تیلت‌براش، کروم آینه‌ای، بادکنکی، چاپ لایه‌ای (FDM) و ماینکرافت / وکسل؛ همه یک‌دست و بدون شکستگی کشیده می‌شوند
+- 🗨️ افزوده شدن آیتم تغییرات در نسخه های قبل
+- 🕹️ افزوده شدن دستخط و موتور صدا به متن به بازی واژگان 
+- 🔤 افزوده شدن انتخاب فونت (فونت برنامه یا فونت پیش‌فرض گوشی) برای واژه‌های کنارگذاشته‌شده و دلیلشان در بازی واژگان؛ پیش‌فرض: فونت برنامه
+- 🎛 افزوده شدن «افکت صدا» به «موتور گفتار» در فرهنگ واژگان: افکت انتخاب‌شده روی همهٔ جاهایی که موتور گفتار می‌خواند (جزئیات واژه، بازی واژه‌ها، پخش پشت‌سرهم، خواندن متن کیبورد و ساخت صدای ماشینی واژه) اعمال می‌شود
+- 🔄 فهرست افکت‌ها بین «تنظیم آهنگ ← افکت صدا» و «موتور گفتار ← افکت صدا» همگام است؛ هر افکتی که در یکی اضافه یا حذف شود، خودکار در دیگری هم هست
+- ➕ امکان ساختن افکت دلخواه (گام، سرعت، بیس، فضای استریو، ریورب و فیلتر FFmpeg) و ذخیرهٔ تنظیمات فعلی «تنظیم آهنگ» به‌عنوان افکت جدید؛ افکت‌های ساخته‌شده قابل حذف‌اند
+- ⚙️ سه گزینهٔ انتخابی (پیش‌فرض: خاموش) در صفحهٔ «موتور گفتار» برای اعمال افکت روی صدای ضبط‌شده و لینک صوتی واژه‌ها، تلفظ ماشینیِ تشخیص گفتار و راهنمای صوتی تالار VR
+- 🧹 افزوده شدن دکمهٔ «پاک کردن کش افکت» (با نمایش تعداد و حجم فایل‌ها) به صفحهٔ «موتور گفتار»
+### 🐛 رفع باگ ها
+- 🛠 رفع شکستگی ها و ناهمواری ها در قلم های سه بعدی ثابت
+- 💥 رفع باگ و کرش اپلیکشین هنگام استفاده از دستخط در ویرایشگر اصلی اپلیکیشن 
+### 🔧 بهبودها
+- ✅ بهبود در ساختار اپلیکیشن و UX و فونت پیشفرض اپلیکیشن
+
+## 🇬🇧 English
+Changes in App Version 2.6.5
+
+✨ New Features
+
+- 🌈 Added five new fixed 3D fonts to "Free Design": Neon Tilt Brush, Mirror Chrome, Balloon, Layered Print (FDM), and Minecraft / Voxel; all render uniformly without stretching artifacts
+- 🗨️ Added a changelog item for previous versions
+- 🕹️ Added handwriting and sound engine to Text-to-Game Vocabulary
+- 🔤 Added a font choice (app font or the phone's default font) for set-aside words and their reasons in the word game; default: app font
+- 🎛 Added “Sound effect” to the Dictionary's “Speech engine”: the chosen effect applies wherever the speech engine reads (word details, word game, continuous playback, keyboard text reading, and machine-voice creation for words)
+- 🔄 The effect list is synced between “Audio studio → Audio effect” and “Speech engine → Sound effect”; any effect added or deleted in one automatically appears in the other
+- ➕ You can create your own effects (pitch, speed, bass, stereo space, reverb, and an FFmpeg filter) and save the current audio studio settings as a new effect; effects you made can be deleted
+- ⚙️ Three optional switches (default: off) on the “Speech engine” page to also apply the effect to recorded audio and audio links of words, the machine pronunciation used by speech recognition, and the VR hall voice guide
+- 🧹 Added a “Clear effect cache” button (showing file count and size) to the “Speech engine” page
+
+🐛 Bug Fixes
+
+- 🛠 Fixed breaks and unevenness in fixed 3D fonts
+- 💥 Fixed bug a crash of handwriting in main editor
+
+🔧 Improvements
+
+- ✅ Improved app structure, UX, and default app font
