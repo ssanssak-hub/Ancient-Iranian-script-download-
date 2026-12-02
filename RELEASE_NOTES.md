@@ -38,6 +38,7 @@
 - ➕ امکان ساختن افکت دلخواه (گام، سرعت، بیس، فضای استریو، ریورب و فیلتر FFmpeg) و ذخیرهٔ تنظیمات فعلی «تنظیم آهنگ» به‌عنوان افکت جدید؛ افکت‌های ساخته‌شده قابل حذف‌اند
 - ⚙️ سه گزینهٔ انتخابی (پیش‌فرض: خاموش) در صفحهٔ «موتور گفتار» برای اعمال افکت روی صدای ضبط‌شده و لینک صوتی واژه‌ها، تلفظ ماشینیِ تشخیص گفتار و راهنمای صوتی تالار VR
 - 🧹 افزوده شدن دکمهٔ «پاک کردن کش افکت» (با نمایش تعداد و حجم فایل‌ها) به صفحهٔ «موتور گفتار»
+- 🖍️ افزوده شدن سیستم تبدیل خط برای نوشتن زبان فارسی با دبیره ایرانی 
 ### 🐛 رفع باگ ها
 - 🛠 رفع شکستگی ها و ناهمواری ها در قلم های سه بعدی ثابت
 - 💥 رفع باگ و کرش اپلیکشین هنگام استفاده از دستخط در ویرایشگر اصلی اپلیکیشن 
@@ -59,7 +60,7 @@ Changes in App Version 2.6.5
 - ➕ You can create your own effects (pitch, speed, bass, stereo space, reverb, and an FFmpeg filter) and save the current audio studio settings as a new effect; effects you made can be deleted
 - ⚙️ Three optional switches (default: off) on the “Speech engine” page to also apply the effect to recorded audio and audio links of words, the machine pronunciation used by speech recognition, and the VR hall voice guide
 - 🧹 Added a “Clear effect cache” button (showing file count and size) to the “Speech engine” page
-
+- 🖍️ Added converter script system to write Farsi language with Irani script 
 🐛 Bug Fixes
 
 - 🛠 Fixed breaks and unevenness in fixed 3D fonts
