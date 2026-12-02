@@ -43,6 +43,7 @@
 - 💥 رفع باگ و کرش اپلیکشین هنگام استفاده از دستخط در ویرایشگر اصلی اپلیکیشن 
 ### 🔧 بهبودها
 - ✅ بهبود در ساختار اپلیکیشن و UX و فونت پیشفرض اپلیکیشن
+- 📖 بهبود و افزایش ویژگی های پی دی اف خوان اپلیکیشن در کتابخانه اپلیکیشن 
 
 ## 🇬🇧 English
 Changes in App Version 2.6.5
@@ -67,3 +68,4 @@ Changes in App Version 2.6.5
 🔧 Improvements
 
 - ✅ Improved app structure, UX, and default app font
+- 📖 improved and added new options to pdf reader in library
