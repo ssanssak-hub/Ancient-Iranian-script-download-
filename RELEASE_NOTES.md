@@ -39,9 +39,13 @@
 - ⚙️ سه گزینهٔ انتخابی (پیش‌فرض: خاموش) در صفحهٔ «موتور گفتار» برای اعمال افکت روی صدای ضبط‌شده و لینک صوتی واژه‌ها، تلفظ ماشینیِ تشخیص گفتار و راهنمای صوتی تالار VR
 - 🧹 افزوده شدن دکمهٔ «پاک کردن کش افکت» (با نمایش تعداد و حجم فایل‌ها) به صفحهٔ «موتور گفتار»
 - 🖍️ افزوده شدن سیستم تبدیل خط برای نوشتن زبان فارسی با دبیره ایرانی 
+- 🔤 در بخش آموزش دبیره ایرانی و مبدل خط، حرف‌های بزرگ لاتین (کلیدهای دبیره مثل Z و P و G و K) در توضیح‌ها و نکته‌ها با فونت پیش‌فرض اپلیکیشن نشان داده می‌شوند
+- 🎆 انیمیشن‌های ویژهٔ پاسخ درست و غلط در آموزش دبیره ایرانی و «بازی‌های دیگر»: کارت جهنده با کاغذرنگی و شمارندهٔ درست‌های پیاپی، لرزش و بازخورد لرزشی برای پاسخ غلط، و صفحهٔ نتیجهٔ متحرک با ستاره (هماهنگ با کلیدهای «جلوه‌های تصویری» و «لرزش» بازی)
 ### 🐛 رفع باگ ها
 - 🛠 رفع شکستگی ها و ناهمواری ها در قلم های سه بعدی ثابت
 - 💥 رفع باگ و کرش اپلیکشین هنگام استفاده از دستخط در ویرایشگر اصلی اپلیکیشن 
+- 🧾 رفع باگ‌های خروجی PDF مبدل خط: واژه‌ها به همان ترتیبِ نوشته‌شده می‌مانند (بدون مرتب‌سازی الفبایی و عنوان‌های حرفی)، شمار واژه‌ها یک بار چاپ می‌شود و ردیف‌های خیلی بلند به‌جای بیرون‌زدن از صفحه، در همان صفحه بریده می‌شوند
+- 🧩 رفع جابه‌جاشدن ردیف‌های خروجی مبدل وقتی واژهٔ فرهنگ واژگان چند بخش دارد؛ و نپریدن مکان‌نما به پایان متن پس از تبدیل خودکار
 ### 🔧 بهبودها
 - ✅ بهبود در ساختار اپلیکیشن و UX و فونت پیشفرض اپلیکیشن
 - 📖 بهبود و افزایش ویژگی های پی دی اف خوان اپلیکیشن در کتابخانه اپلیکیشن 
@@ -61,10 +65,14 @@ Changes in App Version 2.6.5
 - ⚙️ Three optional switches (default: off) on the “Speech engine” page to also apply the effect to recorded audio and audio links of words, the machine pronunciation used by speech recognition, and the VR hall voice guide
 - 🧹 Added a “Clear effect cache” button (showing file count and size) to the “Speech engine” page
 - 🖍️ Added converter script system to write Farsi language with Irani script 
+- 🔤 In the Iranian script lessons and the script converter, capital Latin letters (script keys such as Z, P, G and K) inside descriptions and notes are now shown in the app's default font
+- 🎆 Special animations for right and wrong answers in the Iranian script lessons and in “More games”: pop-in card with confetti and a streak counter, shake with haptics on a wrong answer, and an animated result screen with stars (follows the game's “Visual effects” and “Vibration” switches)
 🐛 Bug Fixes
 
 - 🛠 Fixed breaks and unevenness in fixed 3D fonts
 - 💥 Fixed bug a crash of handwriting in main editor
+- 🧾 Fixed the converter's PDF export: words keep the order you typed (no more alphabetical re-sorting or letter headings), the word count is printed once, and very tall rows are trimmed to fit the page instead of running off it
+- 🧩 Fixed the converter's export rows going out of step when a dictionary word has more than one part; the caret no longer jumps to the end after an automatic conversion
 
 🔧 Improvements
 
