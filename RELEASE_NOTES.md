@@ -49,8 +49,8 @@
 - 🧩 رفع جابه‌جاشدن ردیف‌های خروجی مبدل وقتی واژهٔ فرهنگ واژگان چند بخش دارد؛ و نپریدن مکان‌نما به پایان متن پس از تبدیل خودکار
 ### 🔧 بهبودها
 - ✅ بهبود در ساختار اپلیکیشن و UX و فونت پیشفرض اپلیکیشن
-- 📖 بهبود و افزایش ویژگی های پی دی اف خوان اپلیکیشن در کتابخانه اپلیکیشن 
-
+- 📖 بهبود و افزایش ویژگی های پی دی اف خوان اپلیکیشن در کتابخانه اپلیکیشن
+- 🖌️ قلم‌های طراحی آزاد (ثابت، متحرک و سه‌بعدی) را اکنون می‌توانید روی حروف متن اعمال کنید و نتیجه را با همان ظاهر به ویرایشگر اصلی بفرستید.
 ## 🇬🇧 English
 Changes in App Version 2.6.5
 
@@ -80,3 +80,4 @@ Changes in App Version 2.6.5
 
 - ✅ Improved app structure, UX, and default app font
 - 📖 improved and added new options to pdf reader in library
+- 🖌️ apply Free Design pens (fixed, animated, and 3D) to the letters of your text, and send the result to the main editor with the same look.
