@@ -12,6 +12,7 @@
 - 🖍️ افزوده شدن سیستم تبدیل خط برای نوشتن زبان فارسی با دبیره ایرانی 
 - 🔤 در بخش آموزش دبیره ایرانی و مبدل خط، حرف‌های بزرگ لاتین (کلیدهای دبیره مثل Z و P و G و K) در توضیح‌ها و نکته‌ها با فونت پیش‌فرض اپلیکیشن نشان داده می‌شوند
 - 🎆 انیمیشن‌های ویژهٔ پاسخ درست و غلط در آموزش دبیره ایرانی و «بازی‌های دیگر»: کارت جهنده با کاغذرنگی و شمارندهٔ درست‌های پیاپی، لرزش و بازخورد لرزشی برای پاسخ غلط، و صفحهٔ نتیجهٔ متحرک با ستاره (هماهنگ با کلیدهای «جلوه‌های تصویری» و «لرزش» بازی)
+- 🎙️ موتور تبدیل صدا به متن: افزودن دستی فایل (gz، zip و …)، دانلود فایل انگلیسی–فارسی tinyasr، انتخاب یک یا چند فایل با تشخیص خودکار زبان و خط، و پوشهٔ فایل‌ها داخل خود اپلیکیشن
 ### 🐛 رفع باگ ها
 - 🛠 رفع شکستگی ها و ناهمواری ها در قلم های سه بعدی ثابت
 - 💥 رفع باگ و کرش اپلیکشین هنگام استفاده از دستخط در ویرایشگر اصلی اپلیکیشن 
@@ -38,6 +39,7 @@ Changes in App Version 2.6.5
 - 🖍️ Added converter script system to write Farsi language with Irani script 
 - 🔤 In the Iranian script lessons and the script converter, capital Latin letters (script keys such as Z, P, G and K) inside descriptions and notes are now shown in the app's default font
 - 🎆 Special animations for right and wrong answers in the Iranian script lessons and in “More games”: pop-in card with confetti and a streak counter, shake with haptics on a wrong answer, and an animated result screen with stars (follows the game's “Visual effects” and “Vibration” switches)
+- 🎙️ Speech-to-text engine: add files manually (gz, zip …), download the English–Persian tinyasr file, pick one or several files with automatic language and script detection, plus a files folder inside the app
 🐛 Bug Fixes
 
 - 🛠 Fixed breaks and unevenness in fixed 3D fonts
