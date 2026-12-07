@@ -1,11 +1,11 @@
 {
-  "version": 25,
-  "versionName": "2.8.0",
-  "sha256": "8bab27f1a30ee6fa5c5b612914ab2324cfff6903fdb9e3b7705e6e5531e49e93",
-  "size": 286417,
+  "version": 26,
+  "versionName": "2.9.0",
+  "sha256": "c836f6a5e0d4bb0b1a01742f26e1f39acfdc2970f4b57833648da6ae10697a4f",
+  "size": 372772,
   "zip": "font-studio.zip",
   "minAppVersionCode": 1,
   "releasedAt": "2026-12-01",
-  "notes": "2.8.0: رفع محدودیت‌ها — shaper: خمر، میانمار، سینهالا، سریانی، مغولی، N'Ko، هانگول، FeatureVariations، bidi با N0 و ترکیب کانونی یونیکد؛ FEA: include، device table، aalt، featureNames/size و decompile کامل؛ Hinting: ساقه‌های مورب.",
-  "notesEn": "2.8.0: limitation fixes — shaper: Khmer, Myanmar, Sinhala, Syriac, Mongolian, N'Ko, Hangul, FeatureVariations, bidi N0, Unicode normalization; FEA: include, device tables, aalt, featureNames/size, full decompile; hinting: diagonal stems."
+  "notes": "2.9.0: Font Rules، Inspector کامل، Unicode Manager، Persian Toolkit (ارقام locl، کشیده، بررسی کامل بودن)، Latin Features، Kerning Studio، مقایسه با فونت مرجع/آبشاری/پاراگراف، UFO، FeatureVariations، خروجی OTF/CFF با stem hint، Hint Inspector، Color Glyphs (COLR/CPAL)، Macro، Snapshots.",
+  "notesEn": "2.9.0: Font Rules, full Inspector, Unicode Manager, Persian Toolkit, Latin Features, Kerning Studio, reference-font compare, UFO, FeatureVariations authoring, OTF/CFF export with stem hints, Hint Inspector, Color Glyphs, Macro, Snapshots."
 }

@@ -1,3 +1,19 @@
+نسخه 2.9.0 (کد 26) — ابزارهای تازه در «مرکز ابزارها»:
+- Font Rules: قواعد سلامت فونت (name، متریک عمودی win/typo/hhea، سبک و وزن، نام گلیف، cmap، موارد خاص فارسی) با اصلاح خودکار موارد ایمن.
+- Inspector کامل: دیکود خوانای head/hhea/maxp/OS/2/post/name/cmap/GSUB/GPOS/GDEF/fvar/gasp/cvt + هگز.
+- Unicode Manager: ۳۲۷ بلوک، نام و دستهٔ نویسه‌ها، پوشش فونت، افزودن گلیف‌های مفقود (پیش‌تنظیم «فارسی ضروری»)، جستجوی نام.
+- Persian Toolkit: بررسی کامل بودن هر حرف و چهار شکل آن، لام‌الف، ZWNJ، اعراب؛ ساخت ارقام locl برای FAR/URD؛ کشیده‌سازی (jalt).
+- Latin Features: small caps، کسرها (frac/numr/dnom)، بالانویس/زیرنویس، ارقام جدولی/تناسبی.
+- Kerning Studio: کرنینگ دیداری با پیش‌نمایش زنده (RTL هم).
+- Font Test Lab: مقایسه با فونت مرجع، نمایش آبشاری، پاراگراف.
+- UFO 3 (.ufoz): خروجی و ورودی (features.fea، kerning، تبدیل مکعبی→درجه‌دو).
+- FeatureVariations: ساخت جایگزینی rvrn بر پایهٔ محور.
+- OTF (CFF): خروجی OpenType-CFF با stem hint پست‌اسکریپت.
+- Hint Inspector: دیس‌اسمبلر دستورهای TrueType، ویرایش CVT و دستور هر گلیف.
+- Color Glyphs: فونت رنگی COLR/CPAL v0 با پیش‌نمایش.
+- Macro: اسکریپت جاوااسکریپت روی مدل فونت با بازگشت خودکار؛ Snapshots: نسخه‌بندی پروژه و مقایسهٔ تغییرات.
+- پوشهٔ tests/: مجموعهٔ تست‌های خودکار (Chromium، fontTools، FreeType).
+
 نسخه 2.8.0 (کد 25):
 - shaper: bidi کامل با N0 (جفت‌کردن براکت‌ها)، ترکیب/تجزیهٔ کانونی یونیکد، خمر، سینهالا، سریانی (شامل شکل‌های آلاف)، مغولی و N'Ko، هانگول (ترکیب الگوریتمی جامو)، میانمار (فقط وقتی فونت mym2 دارد)، FeatureVariations/rvrn (با location و محورها)، فاصله مثل Blink با latn شکل می‌گیرد.
 - FEA: include (بخش‌های «### file: name»)، device table در anchor و ValueRecord، aalt خودکار، featureNames (ssXX)، پارامتر size، decompile کامل همهٔ انواع lookup + GDEF، حفظ FeatureParams هنگام بازسازی.

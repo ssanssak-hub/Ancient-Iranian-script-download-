@@ -156,3 +156,12 @@ hinting افقی (محور x) و دستورهای TrueType کامل‌تر (stem
 - `describe3`: decompile همهٔ انواع (GSUB 1–6,8 و GPOS 1–8 با کلاس‌ها، markClass، زمینه‌ای، GDEF). رفت‌وبرگشت compile→decompile→compile روی ۱۷ رشته: ۱۷ مورد یکسان. محدودیت: deviceها در decompile حفظ نمی‌شوند؛ cvParameters فقط پارس/حفظ خام (کامپایل نمی‌شود).
 **hint.js**
 - `diagStems` + بخش مورب در `hintX`: SPVTL[1] عمود بر لبه، freedom vector=x، MDAP[0]/MDRP روی لبهٔ مرجع، MIRP با cvt ضخامت مورب روی لبهٔ دیگر. FreeType v35: ضخامت نزدیک عدد صحیح ۲۳٪ → ۷۰٪؛ بدون خطای pedantic در v35 و v40.
+
+## ۱۸) نسخه ۲.۹.۰
+ماژول‌های تازه (همه در `web/js`، ثبت‌شده در `index.html` و `hub.js`):
+`rules.js` (FS.rules، FS.inspect) · `unidata.js`+`uniman.js` (FS.uni) · `persian.js` (FS.persian) · `latinfeat.js` (FS.latfeat) · `kernlab.js` (FS.kernlab) · `ufo.js` (FS.ufo) · `cffw.js` (FS.cff.build/toOTF؛ با `FS.cff.parse` ادغام می‌شود نه جایگزین) · `tools2.js` (FS.tt، FS.color، FS.snap، رابط Hint Inspector/Color/Macro/Snapshots/FeatureVariations).
+- `layout.js`: سریالایزر device table، `setFV`/`withFV`/`attachFV` (GSUB 1.1 FeatureVariations؛ پس از commit حفظ می‌شود)، حفظ FeatureParams.
+- `sfnt.js`: `buildFont` پیش از ساخت، `FS.color.sync(font)` را برای COLR/CPAL از `font.colorDefs` (نام‌محور) اجرا می‌کند.
+- `shaper.js`: نمای مقایسه با فونت مرجع/آبشاری/پاراگراف در آزمایشگاه.
+اعتبارسنجی: UFO را `fontTools.ufoLib.UFOReader(validate=True)` پذیرفت (۶۲۵۳ گلیف، ۰ خطا) و رفت‌وبرگشت UFO پیکسل‌به‌پیکسل یکسان بود؛ OTF: ۶۱۹۰ گلیف با TTF حداکثر ۰٫۴۶ واحد اختلاف، FreeType (موتور CFF با hint) ۴۴۷۰ بارگذاری بدون خطا، Chromium ۱–۲٪؛ COLR/CPAL را fontTools و Chromium درست خواندند؛ FeatureVariations را fontTools و shaper خواندند.
+محدودیت‌های شناخته‌شده: CFF2 و ویرایش بزیهٔ مکعبی در ویرایشگر؛ دیباگر گام‌به‌گام TrueType (فقط دیس‌اسمبلر)؛ COLR نسخهٔ ۱ (گرادیان)؛ `calt` خودکار دندانه‌های فارسی؛ کشیده‌سازی بر پایهٔ ساقهٔ نازک (ابتکاری و برای فونت‌های تزئینی نیاز به بازبینی دستی دارد)؛ نام یونیکد فقط برای بلوک‌های رایج (لاتین، یونانی، سیریلیک، عبری، عربی، علائم)؛ میانمار (mym2) بدون فونت مرجع تأیید نشده.
