@@ -1,11 +1,11 @@
 {
-  "version": 26,
-  "versionName": "2.9.0",
-  "sha256": "c836f6a5e0d4bb0b1a01742f26e1f39acfdc2970f4b57833648da6ae10697a4f",
-  "size": 372772,
+  "version": 28,
+  "versionName": "3.0.1",
+  "sha256": "7ca43997f417024f043d781336db85fa54418f8264e7b5c94936ddae4294a6af",
+  "size": 429282,
   "zip": "font-studio.zip",
   "minAppVersionCode": 1,
-  "releasedAt": "2026-12-01",
-  "notes": "2.9.0: Font Rules، Inspector کامل، Unicode Manager، Persian Toolkit (ارقام locl، کشیده، بررسی کامل بودن)، Latin Features، Kerning Studio، مقایسه با فونت مرجع/آبشاری/پاراگراف، UFO، FeatureVariations، خروجی OTF/CFF با stem hint، Hint Inspector، Color Glyphs (COLR/CPAL)، Macro، Snapshots.",
-  "notesEn": "2.9.0: Font Rules, full Inspector, Unicode Manager, Persian Toolkit, Latin Features, Kerning Studio, reference-font compare, UFO, FeatureVariations authoring, OTF/CFF export with stem hints, Hint Inspector, Color Glyphs, Macro, Snapshots."
+  "releasedAt": "2026-12-08",
+  "notes": "3.0.1: رفع باگ قلم خوشنویسی (قلم هنگام کشیدن روی طرح خودش بخشی از طرح را حذف می‌کرد؛ اکنون جاروب درست نوک قلم) و هفت قلم تازه: نسخ، نستعلیق، ثلث، ماژیک تخت، نوک‌تیز، مخروطی، دوسر (توخالی). — 3.0.0: ویرایش بزیهٔ مکعبی در ویرایشگر گلیف (و حفظ بزیهٔ اصلی OTF/UFO)، OpenType-CFF2 (خواندن و خروجی، شامل فونت متغیر با blend)، دیباگر گام‌به‌گام TrueType (مفسر کامل، مطابق FreeType)، رنگ COLR نسخهٔ ۱ (گرادیان خطی/شعاعی/جاروبی، ترنسفورم، composite، ClipList)، calt خودکار فارسی.",
+  "notesEn": "3.0.1: fixed the calligraphy pen eating its own drawing (proper nib sweep) and added seven pens: Naskh, Nastaliq, Thuluth, flat marker, pointed, taper, double-line (hollow). — 3.0.0: cubic Bézier editing in the glyph editor (native cubic outlines kept for OTF/UFO), OpenType-CFF2 (read and write, including variable fonts with blend), step-by-step TrueType debugger (full interpreter matching FreeType), COLR v1 color (linear/radial/sweep gradients, transforms, composite, ClipList), automatic Persian calt."
 }
