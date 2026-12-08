@@ -1,0 +1,304 @@
+diff -ru fs_orig/manifest.json fs/manifest.json
+--- fs_orig/manifest.json	2026-12-08 23:43:43.284429971 +0000
++++ fs/manifest.json	2026-12-08 23:47:53.028639065 +0000
+@@ -1,15 +1,15 @@
+ {
+   "id": "font-studio",
+   "applicationId": "irani.script.keyboards",
+-  "versionCode": 28,
+-  "versionName": "3.0.1",
++  "versionCode": 29,
++  "versionName": "3.0.2",
+   "minAppVersionCode": 1,
+   "hostApi": 1,
+   "entry": "web/index.html",
+   "files": {
+     "web/index.html": "922d316d11f00b3660f8566f7948e07fe133993443b4c71c872beb2449fe22d4",
+     "web/js/advanced.js": "75c139d98ec0e92a2ce5de0fd2c44b5c8ce20e1dad8ca9132d1f54d70a97c32f",
+-    "web/js/app.js": "d96df50e4ad8545da11b0363ff5caf0470f21230e2841a0a0f7c399c7c625fe7",
++    "web/js/app.js": "27810efc344a5443e059e802b00308ab637ad3ae767b789de0d8374a2369cd43",
+     "web/js/app2.js": "826501c0db410f0b70c06f40feca231ea596cc9f5821087131a20781953026a2",
+     "web/js/appscripts.js": "265def2da36faa289b4fbb9f3a09101a822d3817d4cafd757a0b0eedc17e19c7",
+     "web/js/calt.js": "b38e84fd04c9f5641e30a94327b859407b1446ba2cee96f83175103c344a64ab",
+@@ -18,7 +18,7 @@
+     "web/js/cffw.js": "53339bcb6058749117a47174c087f3ab27cd603bfe6865ef060b9c50dfbbdce1",
+     "web/js/colr1.js": "721b6c41b71877a2cd58204af20ab20cb74eb77207678bfc7c45359e485de7ec",
+     "web/js/cubic.js": "b745002996d29250d253ce6ba4c3d8cd6e2ef8e2c03bb51414ecb9104aebc75c",
+-    "web/js/editor.js": "73300b069b99230f75aa4e5c702b20a62a7aaf39f76a10fe86b1f3f0e9542a84",
++    "web/js/editor.js": "e62ee88f005366a729ef8359573fd31a47fea554aa5ae449f5169424ea095f1c",
+     "web/js/engines.js": "197636163d5c4c40133a31a26c5ba80469a8f98a26f26978af5811e03588eea9",
+     "web/js/export.js": "cb7d8a20c1d8147173da5a5037ee35c59f4f0f7f052b6672dff1c881127e35bd",
+     "web/js/fea.js": "afa262055f5664199e7e798b3b33ee8a841677c3283901a11ac4f871bc754a2c",
+@@ -38,7 +38,7 @@
+     "web/js/rules.js": "b38184a62a813c4ab69e3799fa6dfeb2ffb2848de25b4abde57f96be7fd0c808",
+     "web/js/sfnt.js": "5bba034bb30e9cfe29dac5863e43895749a7cab477ec4cafb16604b7418c21a9",
+     "web/js/shaper.js": "1c13d382745fd2d39f6b28ac202be9e560853f552d5249e7c3dd4c97928f6ff5",
+-    "web/js/shapes.js": "640460b255a368d19c811d5ce5f05bea334f4f5803cb6bd0182cb4fdd527e7bf",
++    "web/js/shapes.js": "8d9fb8013324af1b514f4d832eea2c1b8b4cb7fcad361a327ce4a5dcd026edf5",
+     "web/js/subset.js": "f8979d63a061ae4da52588b95c5aba7cf6be0518aeac14d24920accced17fe03",
+     "web/js/svgimport.js": "cbc842554eb52fa193cf55d4a18590453ad01861908b6ef0f852a59b9e2bc198",
+     "web/js/tools2.js": "95ef9be7880ad01561b95e9e1d0581417fb628d827e1999cec88bb761a0f536f",
+@@ -56,6 +56,6 @@
+     "web/js/unidata.js": "11c836fdf3447030a49e09cee0aac16cdd97d959560480477328967dcca0341e",
+     "web/js/uniman.js": "a0c95f3f94f751a14217117a175e4a6672a62754f7ed30d57f8a0242330fc438",
+     "web/js/varfont.js": "f4e277eeb08118b3a294bc05207c562a821ad6bd71e393effdf45cb3c84708ae",
+-    "web/style.css": "05681f8a6c91f5afb058dacf7ac5a0f4e5ec266350a671f826bc197d3b2e6907"
++    "web/style.css": "7939f9fa9b995c10281dfc5451b1a83644e5d955d2bb03e4c9a3372ad7a8f5c7"
+   }
+ }
+\ No newline at end of file
+diff -ru fs_orig/web/js/app.js fs/web/js/app.js
+--- fs_orig/web/js/app.js	2026-12-08 23:43:43.284537651 +0000
++++ fs/web/js/app.js	2026-12-08 23:44:59.750099361 +0000
+@@ -301,7 +301,8 @@
+   /* ---------- ناوبری ---------- */
+   var TABS = [['glyphs', '▦', 'گلیف‌ها', 'Glyphs'], ['edit', '✎', 'ویرایش', 'Edit'], ['test', 'Aa', 'آزمایش', 'Test'], ['layout', '⇄', 'چیدمان', 'Layout'], ['info', 'ℹ', 'اطلاعات', 'Info'], ['tools', '⚙', 'ابزارها', 'Tools'], ['export', '⇪', 'خروجی', 'Export']];
+   function go(tab) {
+-    S.tab = tab; var nav = $('nav'); nav.hidden = tab === 'start';
++    var prevTab = S.tab; S.tab = tab; var nav = $('nav'); nav.hidden = tab === 'start';
++    if (tab === 'glyphs' && prevTab === 'edit') S.reveal = true; /* برگشت از ویرایشگر: همان‌جا که گلیف آخر بود برگرد، نه اول فهرست */
+     nav.innerHTML = TABS.map(function (t) { return '<button data-t="' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '"><span>' + t[1] + '</span>' + T(t[2], t[3]) + '</button>'; }).join('');
+     nav.querySelectorAll('button').forEach(function (b) { b.onclick = function () { go(b.dataset.t); }; });
+     $('sub').textContent = S.font ? fam() + ' · ' + S.font.glyphs.length + ' ' + T('گلیف', 'glyphs') : '';
+@@ -367,7 +368,9 @@
+     return res;
+   }
+   function viewGlyphs() {
+-    var m = $('main'), list = matchGlyphs(), pages = Math.max(1, Math.ceil(list.length / PAGE)); S.page = Math.min(S.page, pages - 1);
++    var m = $('main'), list = matchGlyphs(), pages = Math.max(1, Math.ceil(list.length / PAGE)), keepTop = m.scrollTop, reveal = !!S.reveal; S.reveal = false;
++    if (reveal) { var rp = list.indexOf(S.gi); if (rp >= 0) S.page = Math.floor(rp / PAGE); } /* صفحهٔ گلیفِ آخر (با ‹ › ویرایشگر هم دنبال می‌شود) */
++    S.page = Math.min(S.page, pages - 1);
+     m.innerHTML = '<div class="row"><input id="gq" class="grow" placeholder="' + T('جستجو: نام، حرف، کد (مثلاً 0628) یا شمارهٔ گلیف', 'Search: name, char, hex code or glyph index') + '" value="' + esc(S.q) + '">' +
+       '<select id="gf"><option value="all">' + T('همه', 'All') + '</option><option value="mapped">' + T('دارای کد یونیکد', 'Mapped') + '</option><option value="unmapped">' + T('بدون کد', 'Unmapped') + '</option><option value="empty">' + T('خالی', 'Empty') + '</option><option value="filled">' + T('دارای طرح', 'Drawn') + '</option></select>' +
+       '<button class="b p" id="gAdd">＋</button></div><div class="muted" style="margin:6px 2px">' + list.length + ' ' + T('گلیف', 'glyphs') + '</div><div class="grid" id="gg"></div>' +
+@@ -383,6 +386,9 @@
+     $('gf').onchange = function () { S.filter = this.value; S.page = 0; viewGlyphs(); };
+     $('gp').onclick = function () { if (S.page > 0) { S.page--; viewGlyphs(); } }; $('gn').onclick = function () { if (S.page < pages - 1) { S.page++; viewGlyphs(); } };
+     $('gAdd').onclick = addGlyphDialog;
++    var cur = reveal ? $('cell' + S.gi) : null;
++    if (cur) { cur.classList.add('cur'); cur.scrollIntoView({ block: 'center' }); setTimeout(function () { if (cur.isConnected) cur.scrollIntoView({ block: 'center' }); }, 60); }
++    else if (!reveal && keepTop) m.scrollTop = keepTop; /* بازرسم‌های خودکار (پیش‌نمایش فونت…) جای اسکرول را نپرانند */
+   }
+   function addGlyphDialog() {
+     modal('<h3>' + T('افزودن گلیف', 'Add glyph') + '</h3><label class="f">' + T('کد یونیکد (هگز، مثل 0628) یا یک نویسه', 'Unicode (hex, e.g. 0628) or a character') + '<input id="agC"></label><label class="f">' + T('نام گلیف (اختیاری)', 'Glyph name (optional)') + '<input id="agN"></label><div class="row"><button class="b p" id="agOk">' + T('افزودن', 'Add') + '</button><button class="b" id="agNo">' + T('انصراف', 'Cancel') + '</button></div>', function (b) {
+@@ -427,7 +433,7 @@
+     function resize() { ed.resize(); } setTimeout(function () { ed.resize(); ed.open(S.gi); updateEdHeader(); }, 30); window.onresize = resize;
+     var tools = [['select', '⬚', 'انتخاب', 'Select'], ['hand', '✋', 'جابه‌جایی نما', 'Pan'], ['pen', '✒', 'قلم', 'Pen'], ['insert', '＋', 'افزودن نقطه', 'Add pt'], ['delete', '✖', 'حذف نقطه', 'Del pt']];
+     $('tl1').insertAdjacentHTML('afterend', '<div class="tools" id="tl1b"></div><div class="card tlopt" id="tl3" hidden></div>');
+-    var drawTools = [['pencil', '✏️', 'مداد', 'Pencil'], ['brush', '🖌', 'قلم‌مو', 'Brush'], ['calli', '🖋', 'خوشنویسی', 'Calligraphy'], ['naskh', '✒️', 'قلم نسخ', 'Naskh'], ['nastaliq', '🪶', 'قلم نستعلیق', 'Nastaliq'], ['thuluth', '🖊', 'قلم ثلث', 'Thuluth'], ['marker', '🖍', 'ماژیک تخت', 'Flat marker'], ['pointed', '📍', 'قلم نوک‌تیز', 'Pointed pen'], ['taper', '🔻', 'قلم مخروطی', 'Taper'], ['hollow', '⭕', 'قلم دوسر (توخالی)', 'Double-line'], ['lasso', '🫧', 'شکل آزاد توپر', 'Freeform fill'], ['shape', '△', 'اشکال هندسی', 'Shapes'], ['eraser', '🧽', 'پاک‌کن مسیر', 'Path eraser']];
++    var drawTools = [['pencil', '✏️', 'مداد', 'Pencil'], ['brush', '🖌', 'قلم‌مو', 'Brush'], ['calli', '🖋', 'خوشنویسی', 'Calligraphy'], ['naskh', '✒️', 'قلم نسخ', 'Naskh'], ['nastaliq', '🪶', 'قلم نستعلیق', 'Nastaliq'], ['thuluth', '🖊', 'قلم ثلث', 'Thuluth'], ['marker', '🖍', 'ماژیک تخت', 'Flat marker'], ['pointed', '📍', 'قلم نوک‌تیز', 'Pointed pen'], ['taper', '🔻', 'قلم مخروطی', 'Taper'], ['hollow', '⭕', 'قلم دوسر (توخالی)', 'Double-line'], ['inline', '🔘', 'قلم این‌لاین', 'Inline'], ['oval', '🥚', 'قلم بیضوی', 'Oval nib'], ['monoline', '〰️', 'تک‌ضخامت گرد (Monoline)', 'Monoline'], ['blackletter', '🏛', 'گوتیک (Blackletter)', 'Blackletter'], ['kufic', '🧱', 'قلم کوفی', 'Kufic'], ['diwani', '🌀', 'قلم دیوانی', 'Diwani'], ['shekasteh', '🌿', 'قلم شکسته', 'Shekasteh'], ['swell', '🐟', 'قلم دوکی (Swell)', 'Swell'], ['flare', '🎺', 'قلم گشاده‌سر (Flare)', 'Flare'], ['wedge', '🗡', 'قلم گوه‌ای (میخی)', 'Wedge'], ['lasso', '🫧', 'شکل آزاد توپر', 'Freeform fill'], ['shape', '△', 'اشکال هندسی', 'Shapes'], ['eraser', '🧽', 'پاک‌کن مسیر', 'Path eraser']];
+     $('tl1').innerHTML = tools.map(function (t) { return '<button class="b' + (ed.tool === t[0] ? ' on' : '') + '" data-t="' + t[0] + '">' + t[1] + ' ' + T(t[2], t[3]) + '</button>'; }).join('');
+     $('tl1b').innerHTML = drawTools.map(function (t) { return '<button class="b' + (ed.tool === t[0] ? ' on' : '') + '" data-t="' + t[0] + '">' + t[1] + ' ' + T(t[2], t[3]) + '</button>'; }).join('') +
+       '<button class="b d" id="btnClearDraw">🗑 ' + T('پاک‌کردن طراحی', 'Clear drawing') + '</button>';
+@@ -458,8 +464,12 @@
+           h += slider('boAng', T('زاویهٔ نوک قلم °', 'Nib angle °'), 0, 180, curA);
+           h += slider('boRat', T('ضخامت لبهٔ نوک % (کم = تیغه‌ای)', 'Nib edge thickness % (low = chisel)'), 2, 60, curR);
+         }
++        if (t === 'hollow' || t === 'inline') {
++          h += '<label class="chk"><input type="checkbox" id="boOU"' + (ed.brush.overUnder !== false ? ' checked' : '') + '> ' + T('عبور از روی/زیر هم (خط پایینی بریده شود)', 'Over/under crossings (cut the lower line)') + '</label>';
++          h += slider('boGap', T('فاصلهٔ زیرگذر', 'Under-pass gap'), 0, Math.max(4, Math.round((ed.brush.size || defS) * 0.3)), ed.brush.gap != null ? ed.brush.gap : Math.round((ed.brush.size || defS) * 0.14));
++        }
+         h += '<label class="chk"><input type="checkbox" id="boMerge"' + (ed.brush.merge ? ' checked' : '') + '> ' + T('ادغام خودکار با طرح‌های قبلی (حذف همپوشانی)', 'Auto-merge with existing outlines') + '</label>';
+-        h += '<div class="muted">' + (t === 'lasso' ? T('دور شکل مورد نظر را با انگشت بکشید؛ مسیر خودکار بسته و پر می‌شود.', 'Draw around a shape; it closes and fills automatically.') : (NB ? T('قلم نوک‌پهن: ضخامت خط به جهت حرکت نسبت به زاویهٔ نوک بستگی دارد؛ هر جاروب یک‌پارچه و بدون حذف طرح ساخته می‌شود.', 'Broad-nib pen: stroke width depends on movement relative to the nib angle; each sweep is built as a clean solid outline.') : t === 'pointed' ? T('قلم نوک‌تیز: کشیدن رو به پایین ضخیم، رو به بالا نازک (یا با فشار قلم).', 'Pointed pen: downstrokes thick, upstrokes thin (or pen pressure).') : t === 'taper' ? T('قلم مخروطی: از نازک شروع و به‌تدریج ضخیم می‌شود.', 'Taper: starts thin and grows thicker.') : t === 'hollow' ? T('قلم دوسر: خط توخالی (قاب) می‌کشد؛ ضخامت قلم = ضخامت کل قاب.', 'Double-line pen: draws a hollow outlined stroke.') : T('با انگشت یا قلم بکشید، نیازی به گذاشتن نقطه نیست. روی اسکرین قلم، فشار هم اثر دارد (قلم‌مو).', 'Just draw — no points needed. Pen pressure is used by the brush.'))) + '</div>';
++        h += '<div class="muted">' + (t === 'lasso' ? T('دور شکل مورد نظر را با انگشت بکشید؛ مسیر خودکار بسته و پر می‌شود.', 'Draw around a shape; it closes and fills automatically.') : (NB ? T('قلم نوک‌پهن: ضخامت خط به جهت حرکت نسبت به زاویهٔ نوک بستگی دارد؛ هر جاروب یک‌پارچه و بدون حذف طرح ساخته می‌شود.', 'Broad-nib pen: stroke width depends on movement relative to the nib angle; each sweep is built as a clean solid outline.') + ({ monoline: T(' تک‌ضخامت گرد: ضخامت یکنواخت با سر گرد؛ مناسب فونت‌های سن‌سریف و گرد.', ' Monoline: uniform width with round ends; ideal for sans and rounded fonts.'), oval: T(' بیضوی: برای سریف‌های انسان‌گرا (Humanist / Garamond).', ' Oval: for humanist / oldstyle serifs.'), blackletter: T(' گوتیک: نوک پهن و زاویه‌دار برای حروف شکسته.', ' Blackletter: broad angled nib for textura / fraktur.'), kufic: T(' کوفی: افقی‌ها ضخیم، عمودی‌ها نازک.', ' Kufic: thick horizontals, thin verticals.'), diwani: T(' دیوانی: نوک گرد با زاویهٔ تند.', ' Diwani: rounded nib at a steep angle.'), shekasteh: T(' شکسته: نوک بسیار باریک و تند.', ' Shekasteh: very fine, steep nib.') }[t] || '') : t === 'pointed' ? T('قلم نوک‌تیز: کشیدن رو به پایین ضخیم، رو به بالا نازک (یا با فشار قلم).', 'Pointed pen: downstrokes thick, upstrokes thin (or pen pressure).') : t === 'taper' ? T('قلم مخروطی: از نازک شروع و به‌تدریج ضخیم می‌شود.', 'Taper: starts thin and grows thicker.') : t === 'hollow' ? T('قلم دوسر: خط توخالی (قاب) می‌کشد؛ ضخامت قلم = ضخامت کل قاب. وقتی از روی خط قبلی (یا روی خودش) رد شوید، خط بالایی کامل می‌ماند و خط زیرین در محل عبور بریده می‌شود تا عبور دیده شود.', 'Double-line pen: draws a hollow outlined stroke. Crossing an earlier line (or itself) keeps the top line whole and cuts the lower one so the crossing is visible.') : t === 'inline' ? T('قلم این‌لاین: خط توپر با شکاف باریک در وسط (سبک نمایشی). عبور از روی هم مثل قلم دوسر است.', 'Inline pen: a solid stroke with a thin channel down the middle. Crossings behave like the double-line pen.') : t === 'swell' ? T('دوکی: از نازک شروع، وسط ضخیم، و دوباره نازک می‌شود (Lens/Swell).', 'Swell: thin at both ends, full in the middle.') : t === 'flare' ? T('گشاده‌سر: دو سر باز و وسط باریک (مثل Optima / گلیفیک).', 'Flare: wide ends, narrow waist (Optima / glyphic style).') : t === 'wedge' ? T('گوه‌ای: سر ضخیم و پایان نوک‌تیز، شبیه میخ خط میخی.', 'Wedge: heavy head tapering to a point, like a cuneiform stroke.') : T('با انگشت یا قلم بکشید، نیازی به گذاشتن نقطه نیست. روی اسکرین قلم، فشار هم اثر دارد (قلم‌مو).', 'Just draw — no points needed. Pen pressure is used by the brush.'))) + '</div>';
+       } else if (t === 'shape') {
+         h += '<div class="tools">' + FS.shapes.TYPES.map(function (s2) { return '<button class="b' + (ed.shape.type === s2[0] ? ' on' : '') + '" data-sh="' + s2[0] + '">' + s2[1] + ' ' + T(s2[2], s2[3]) + '</button>'; }).join('') + '</div>';
+         var st = ed.shape.type;
+@@ -475,7 +485,7 @@
+       } else h += '<div class="muted">' + T('روی هر مسیر بزنید تا همان مسیر حذف شود (با ↶ برگشت‌پذیر است).', 'Tap a path to delete it (undo with ↶).') + '</div>';
+       box.innerHTML = h;
+       function bind(id, fn) { var el = box.querySelector('#' + id); if (!el) return; el.oninput = el.onchange = function () { var v = el.type === 'checkbox' ? el.checked : +el.value; var lab = box.querySelector('#' + id + 'V'); if (lab) lab.textContent = v; fn(v); }; }
+-      bind('boSize', function (v) { ed.brush.size = v; }); bind('boSm', function (v) { ed.brush.smooth = v; }); bind('boAng', function (v) { ed.brush.angles = ed.brush.angles || {}; ed.brush.angles[t] = v; if (t === 'calli') ed.brush.angle = v; }); bind('boRat', function (v) { ed.brush.ratios = ed.brush.ratios || {}; ed.brush.ratios[t] = v / 100; }); bind('boMerge', function (v) { ed.brush.merge = v; });
++      bind('boSize', function (v) { ed.brush.size = v; }); bind('boSm', function (v) { ed.brush.smooth = v; }); bind('boAng', function (v) { ed.brush.angles = ed.brush.angles || {}; ed.brush.angles[t] = v; if (t === 'calli') ed.brush.angle = v; }); bind('boRat', function (v) { ed.brush.ratios = ed.brush.ratios || {}; ed.brush.ratios[t] = v / 100; }); bind('boMerge', function (v) { ed.brush.merge = v; }); bind('boOU', function (v) { ed.brush.overUnder = v; }); bind('boGap', function (v) { ed.brush.gap = v; });
+       bind('boThick', function (v) { if (t === 'shape') ed.shape.thick = v; }); bind('boHollow', function (v) { ed.shape.hollow = v; }); bind('boSquare', function (v) { ed.shape.square = v; });
+       bind('boSides', function (v) { ed.shape.sides = v; }); bind('boRound', function (v) { ed.shape.round = v; });
+       box.querySelectorAll('button[data-sh]').forEach(function (b) { b.onclick = function () { ed.shape.type = b.dataset.sh; toolOptions(); }; });
+diff -ru fs_orig/web/js/editor.js fs/web/js/editor.js
+--- fs_orig/web/js/editor.js	2026-12-08 23:43:43.284706102 +0000
++++ fs/web/js/editor.js	2026-12-08 23:44:24.972213165 +0000
+@@ -216,7 +216,7 @@
+   P.strokeOpts = function () {
+     var b = this.brush, f = this.font();
+     var ang = b.angles && b.angles[this.tool], rat = b.ratios && b.ratios[this.tool];
+-    return { kind: this.tool, size: b.size || this.defSize(), smooth: b.smooth, angle: ang != null ? ang : (this.tool === 'calli' ? b.angle : undefined), ratio: rat != null ? rat : undefined };
++    return { kind: this.tool, size: b.size || this.defSize(), smooth: b.smooth, angle: ang != null ? ang : (this.tool === 'calli' ? b.angle : undefined), ratio: rat != null ? rat : undefined, overUnder: b.overUnder !== false, gap: b.gap != null ? b.gap : undefined };
+   };
+   P.shapeRect = function () {
+     var q = this.sh; if (!q) return null;
+@@ -242,6 +242,18 @@
+     var U = root.StudioUltraPlus; if (!U || !U.removeOverlapGlyph || g.contours.length < 2) return;
+     try { U.removeOverlapGlyph(g, {}); } catch (e) {}
+   };
++  /* قلم دوسر/این‌لاین: بخش‌هایی از طرح موجود که زیرِ بدنهٔ خط تازه می‌افتند بریده می‌شوند (عبور از روی هم) */
++  P.knockOut = function (g, body) {
++    var U = root.StudioUltraPlus; if (!U || !U.unionContours || !g.contours.length || !body || !body.length) return false;
++    var bx0 = 1e18, by0 = 1e18, bx1 = -1e18, by1 = -1e18, hit = false;
++    body.forEach(function (c) { c.forEach(function (p) { if (p.x < bx0) bx0 = p.x; if (p.x > bx1) bx1 = p.x; if (p.y < by0) by0 = p.y; if (p.y > by1) by1 = p.y; }); });
++    g.contours.forEach(function (c) { var x0 = 1e18, y0 = 1e18, x1 = -1e18, y1 = -1e18; c.forEach(function (p) { if (p.x < x0) x0 = p.x; if (p.x > x1) x1 = p.x; if (p.y < y0) y0 = p.y; if (p.y > y1) y1 = p.y; }); if (!(x0 > bx1 || bx0 > x1 || y0 > by1 || by0 > y1)) hit = true; });
++    if (!hit) return false;
++    var E = JSON.parse(JSON.stringify(g.contours)), n = E.length, all = E.concat(JSON.parse(JSON.stringify(body))), r;
++    try { r = U.unionContours(all, { op: 'subtract', isB: function (cid) { return cid >= n; } }); } catch (e) { return false; }
++    if (!r || r.fail || !r.contours) return false;
++    g.contours = r.contours.filter(function (c) { return c.length >= 3; }); return true;
++  };
+   P.commitStroke = function () {
+     var pts = this.stroke; this.stroke = null; this.mode = null;
+     var g = this.glyph(); if (!g || !pts || !pts.length || !FS.shapes) { this.draw(); return; }
+@@ -250,8 +262,10 @@
+     if (cs.length > 1 && FS.shapes.NIBS && FS.shapes.NIBS[this.tool]) { /* جاروب نوک: ابتدا پوسته‌های همپوشان یک‌پارچه شوند */
+       var U = root.StudioUltraPlus; if (U && U.removeOverlapGlyph) { var tmp = { name: 'stroke', contours: cs }; try { var rr = U.removeOverlapGlyph(tmp, {}); if (rr.status === 'fixed' && tmp.contours.length) cs = tmp.contours; } catch (e) { } }
+     }
+-    this.begin(); cs.forEach(function (c) { g.contours.push(c); });
+-    normalizeGlyph(g); if (this.brush.merge) { this.mergeOverlap(g); normalizeGlyph(g); }
++    var ou = !!(cs.body && cs.body.length && this.brush.overUnder !== false && (this.tool === 'hollow' || this.tool === 'inline'));
++    this.begin(); if (ou) this.knockOut(g, cs.body);
++    cs.forEach(function (c) { g.contours.push(c); });
++    normalizeGlyph(g); if (this.brush.merge && !ou) { this.mergeOverlap(g); normalizeGlyph(g); } /* با «عبور از روی/زیر» ادغام نمی‌کنیم؛ وگرنه محل عبور دوباره یکی می‌شود */
+     this.sel = {}; this.end(); this.draw();
+   };
+   P.commitShape = function () {
+diff -ru fs_orig/web/js/shapes.js fs/web/js/shapes.js
+--- fs_orig/web/js/shapes.js	2026-12-08 23:43:43.285085259 +0000
++++ fs/web/js/shapes.js	2026-12-08 23:43:55.783802118 +0000
+@@ -194,13 +194,21 @@
+     naskh:    { a: 30, r: 0.17, sz: 1,    shape: 'stadium', fa: 'نسخ', en: 'Naskh' },
+     nastaliq: { a: 62, r: 0.1,  sz: 1,    shape: 'rect',    fa: 'نستعلیق', en: 'Nastaliq' },
+     thuluth:  { a: 45, r: 0.08, sz: 1.45, shape: 'rect',    fa: 'ثلث', en: 'Thuluth' },
+-    marker:   { a: 0,  r: 0.38, sz: 1,    shape: 'rect',    fa: 'ماژیک تخت', en: 'Flat marker' }
++    marker:   { a: 0,  r: 0.38, sz: 1,    shape: 'rect',    fa: 'ماژیک تخت', en: 'Flat marker' },
++    oval:        { a: 35, r: 0.5,  sz: 1,   shape: 'ellipse', fa: 'قلم بیضوی', en: 'Oval nib' },
++    monoline:    { a: 0,  r: 1,    sz: 1,   shape: 'ellipse', fa: 'تک‌ضخامت گرد', en: 'Monoline (round)' },
++    blackletter: { a: 40, r: 0.22, sz: 1.2, shape: 'rect',    fa: 'گوتیک (بلک‌لتر)', en: 'Blackletter' },
++    kufic:       { a: 90, r: 0.16, sz: 1.1, shape: 'rect',    fa: 'کوفی', en: 'Kufic' },
++    diwani:      { a: 50, r: 0.14, sz: 1,   shape: 'stadium', fa: 'دیوانی', en: 'Diwani' },
++    shekasteh:   { a: 72, r: 0.07, sz: 1,   shape: 'stadium', fa: 'شکسته نستعلیق', en: 'Shekasteh' }
+   };
+-  var RIBBON_PENS = { pointed: { fa: 'نوک‌تیز', en: 'Pointed pen' }, taper: { fa: 'مخروطی', en: 'Taper' }, hollow: { fa: 'دوسر (توخالی)', en: 'Double-line (hollow)' } };
++  var RIBBON_PENS = { pointed: { fa: 'نوک‌تیز', en: 'Pointed pen' }, taper: { fa: 'مخروطی', en: 'Taper' }, hollow: { fa: 'دوسر (توخالی)', en: 'Double-line (hollow)' },
++    swell: { fa: 'دوکی', en: 'Swell (lens)' }, flare: { fa: 'گشاده‌سر', en: 'Flare' }, wedge: { fa: 'گوه‌ای (میخی)', en: 'Wedge' }, inline: { fa: 'این‌لاین', en: 'Inline' } };
+   function nibPoly(L, T, aDeg, shape) { /* چندضلعی محدب نوک حول مبدأ */
+     var a = aDeg * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), pts = [], hl = L / 2, ht = Math.max(0.5, T / 2), k;
+     function add(x, y) { pts.push({ x: x * ca - y * sa, y: x * sa + y * ca }); }
+-    if (shape === 'stadium') { var r = ht, cx = Math.max(0, hl - r); for (k = 0; k <= 8; k++) { var t = -Math.PI / 2 + Math.PI * k / 8; add(cx + r * Math.cos(t), r * Math.sin(t)); } for (k = 0; k <= 8; k++) { var t2 = Math.PI / 2 + Math.PI * k / 8; add(-cx + r * Math.cos(t2), r * Math.sin(t2)); } }
++    if (shape === 'ellipse') { for (k = 0; k < 20; k++) { var te = 2 * Math.PI * k / 20; add(hl * Math.cos(te), ht * Math.sin(te)); } }
++    else if (shape === 'stadium') { var r = ht, cx = Math.max(0, hl - r); for (k = 0; k <= 8; k++) { var t = -Math.PI / 2 + Math.PI * k / 8; add(cx + r * Math.cos(t), r * Math.sin(t)); } for (k = 0; k <= 8; k++) { var t2 = Math.PI / 2 + Math.PI * k / 8; add(-cx + r * Math.cos(t2), r * Math.sin(t2)); } }
+     else { add(hl, ht); add(-hl, ht); add(-hl, -ht); add(hl, -ht); }
+     return pts;
+   }
+@@ -231,6 +239,58 @@
+     return c;
+   }
+ 
++  /* ---------- قلم دوسر: عبور از روی/زیر ----------
++     مسیر به تکه‌های کوتاه (chunk) شکسته می‌شود. هر تکه دو نوار (چپ و راست) + بدنهٔ بزرگ‌شده با «فاصلهٔ زیرگذر» دارد.
++     هر تکه از بدنهٔ تکه‌های «بعدی و غیرمجاور» تفریق می‌شود؛ پس بخش پایینی در محل عبور بریده می‌شود و بخش بالایی کامل می‌ماند
++     (مثل گره‌ی روی‌هم‌رفتهٔ نوار). همهٔ تکه‌ها در پایان اجتماع می‌شوند. اگر هیچ عبوری نبود، ring = null. */
++  function bboxOf(c) { var x0 = 1e18, y0 = 1e18, x1 = -1e18, y1 = -1e18; c.forEach(function (p) { if (p.x < x0) x0 = p.x; if (p.x > x1) x1 = p.x; if (p.y < y0) y0 = p.y; if (p.y > y1) y1 = p.y; }); return { x0: x0, y0: y0, x1: x1, y1: y1 }; }
++  function boxHit(a, b) { return !(a.x0 > b.x1 || b.x0 > a.x1 || a.y0 > b.y1 || b.y0 > a.y1); }
++  function circlePoly(x, y, r, n) { var c = []; for (var i = 0; i < n; i++) { var a = 2 * Math.PI * i / n; c.push(P(x + r * Math.cos(a), y + r * Math.sin(a), true)); } return c; }
++  function hollowLayers(rs, tg, hw, hi, gap, cum, size, capR) {
++    var n = rs.length, U = root.StudioUltraPlus, hwG = hw.map(function (h) { return h + gap; });
++    function off(i, h, sg) { return P(rs[i].x - sg * tg[i].y * h, rs[i].y + sg * tg[i].x * h, true); }
++    function strip(a, b, H0, H1, s0, s1) { var pts = [], i; for (i = a; i <= b; i++) pts.push(off(i, H0[i], s0)); for (i = b; i >= a; i--) pts.push(off(i, H1[i], s1)); return pts; }
++    function capPts(i, h, angs) { var t = Math.atan2(tg[i].y, tg[i].x), r = Math.max(1, h) * capR; return angs.map(function (dg) { var a = t + dg * Math.PI / 180; return P(rs[i].x + r * Math.cos(a), rs[i].y + r * Math.sin(a), true); }); }
++    var chunkLen = Math.max(size * 0.9, 1), idx = [0], i, k, j;
++    for (i = 1; i < n - 1; i++) if (cum[i] - cum[idx[idx.length - 1]] >= chunkLen) idx.push(i);
++    if (idx[idx.length - 1] !== n - 1) idx.push(n - 1);
++    var K = idx.length - 1, pieces = [], bodies = [];
++    for (k = 0; k < K; k++) {
++      var a = idx[k], b = idx[k + 1], ps = [orient(strip(a, b, hw, hi, 1, 1), true), orient(strip(a, b, hw, hi, -1, -1), true)];
++      if (k === 0) { var S = [-135, -180, -225]; ps.push(orient([off(0, hw[0], -1)].concat(capPts(0, hw[0], S), [off(0, hw[0], 1), off(0, hi[0], 1)], capPts(0, hi[0], S).reverse(), [off(0, hi[0], -1)]), true)); }
++      if (k === K - 1) { var E = [45, 0, -45]; ps.push(orient([off(n - 1, hw[n - 1], 1)].concat(capPts(n - 1, hw[n - 1], E), [off(n - 1, hw[n - 1], -1), off(n - 1, hi[n - 1], -1)], capPts(n - 1, hi[n - 1], E).reverse(), [off(n - 1, hi[n - 1], 1)]), true)); }
++      pieces.push(ps); bodies.push(orient(strip(a, b, hwG, hwG, 1, -1), true));
++    }
++    bodies.push(orient(circlePoly(rs[0].x, rs[0].y, Math.max(1, hwG[0]) * capR, 14), true));
++    bodies.push(orient(circlePoly(rs[n - 1].x, rs[n - 1].y, Math.max(1, hwG[n - 1]) * capR, 14), true));
++    var out = { ring: null, body: bodies };
++    if (!U || !U.unionContours || K < 4) return out;
++    var pb = pieces.map(function (ps) { return ps.map(bboxOf).reduce(function (m, q) { return { x0: Math.min(m.x0, q.x0), y0: Math.min(m.y0, q.y0), x1: Math.max(m.x1, q.x1), y1: Math.max(m.y1, q.y1) }; }); });
++    var bb = bodies.map(bboxOf), res = [], any = false;
++    for (k = 0; k < K; k++) {
++      var J = [];
++      for (j = k + 3; j < K; j++) if (cum[idx[j]] - cum[idx[k + 1]] >= size && boxHit(pb[k], bb[j])) J.push(j);
++      var last = k === K - 1;
++      if (last || !J.length) { res = res.concat(pieces[k]); continue; }
++      var inp = pieces[k].concat(J.map(function (q) { return bodies[q]; })), np = pieces[k].length;
++      if (boxHit(pb[k], bb[K + 1]) && J.indexOf(K - 1) >= 0) inp.push(bodies[K + 1]);
++      var r = U.unionContours(inp, { op: 'subtract', isB: function (cid) { return cid >= np; } });
++      if (!r || r.fail) throw new Error('subtract');
++      any = true; res = res.concat(r.contours || []);
++    }
++    if (!any) return out;
++    var u = U.unionContours(res); if (u && u.fail) throw new Error('union');
++    var fin = (u && !u.same && u.contours) ? u.contours : res;
++    fin = fin.filter(function (c) { return c.length >= 3; });
++    if (!fin.length) return out;
++    out.ring = fin.map(rnd); return out;
++  }
++
++  function dotShape(kind, x, y, h) { /* ضربهٔ کوتاه: دوسر/این‌لاین حلقه می‌دهد، بقیه دایرهٔ توپر */
++    var out = [rnd(orient(ellipse(x, y, h, h), true))];
++    if (kind === 'hollow' || kind === 'inline') { var hi = Math.max(1, h * (kind === 'inline' ? 0.2 : 0.5)); out.push(rnd(orient(ellipse(x, y, hi, hi), false))); }
++    return out;
++  }
+   /* pts: [{x,y,p?,t?}] با مختصات فونت. o: { kind:'pencil'|'brush'|'calli'|'lasso', size, smooth(0..5), angle(°) } */
+   function stroke(raw, o) {
+     o = o || {};
+@@ -254,7 +314,7 @@
+     function nibDot(px, py) { var nb = NIBS[kind], Ln = size * nb.sz, poly = nibPoly(Ln, Math.max(1, Ln * (o.ratio == null ? nb.r : o.ratio)), o.angle == null ? nb.a : o.angle, nb.shape); return [rnd(orient(hull(poly.map(function (q) { return { x: px + q.x, y: py + q.y }; })).map(function (p) { return P(p.x, p.y, true); }), true))]; }
+     if (!closed && pts.length < 2) {
+       if (NIBS[kind]) return nibDot(cx, cy);
+-      var h0 = size / 2 * (pts[0].w || 1); return [rnd(orient(ellipse(cx, cy, h0, h0), true))];
++      var h0 = size / 2 * (pts[0].w || 1); return dotShape(kind, cx, cy, h0);
+     }
+     pts = smoothPts(pts, Math.round(sm * 1.5), closed);
+     var L = pathLen(pts) + (closed ? dist(pts[pts.length - 1], pts[0]) : 0);
+@@ -265,7 +325,7 @@
+       if (rp.length < 3) return [];
+       return [rnd(orient(rp.map(function (p) { return P(p.x, p.y, false); }), true))];
+     }
+-    if (L < size * 0.4) { var mid = pts[Math.floor(pts.length / 2)]; if (NIBS[kind]) return nibDot(mid.x, mid.y); var hh = size / 2; return [rnd(orient(ellipse(mid.x, mid.y, hh, hh), true))]; }
++    if (L < size * 0.4) { var mid = pts[Math.floor(pts.length / 2)]; if (NIBS[kind]) return nibDot(mid.x, mid.y); var hh = size / 2; return dotShape(kind, mid.x, mid.y, hh); }
+     var rs = NIBS[kind] ? resample(pts, Math.max(size * 0.15, L / 140), false) : resample(pts, Math.max(size * 0.4, L / 60), false), n = rs.length;
+     if (n < 2) return [];
+     /* مماس‌ها */
+@@ -290,17 +350,27 @@
+         if (raw[0].p != null && raw[0].p > 0 && raw[0].p !== 0.5) w = Math.max(w, 0.1 + 0.9 * clamp(raw[Math.min(raw.length - 1, Math.round(i / (n - 1) * (raw.length - 1)))].p || 0.5, 0, 1));
+         var e2 = Math.min(cum[i], Lr - cum[i]); w *= 0.2 + 0.8 * Math.min(1, e2 / (size * 1.2));
+       } else if (kind === 'taper') w = 0.1 + 0.9 * (Lr > 0 ? cum[i] / Lr : 1);
++      else if (kind === 'wedge') w = 1 - 0.92 * (Lr > 0 ? cum[i] / Lr : 0);
++      else if (kind === 'swell') w = 0.1 + 0.9 * Math.sin(Math.PI * (Lr > 0 ? cum[i] / Lr : 0.5));
++      else if (kind === 'flare') w = 0.38 + 0.62 * Math.pow(Math.abs(2 * (Lr > 0 ? cum[i] / Lr : 0.5) - 1), 1.5);
+       return Math.max(1, size / 2 * w);
+     });
+     if (kind === 'pointed') for (var it = 0; it < 3; it++) hw = hw.map(function (h, i) { return (hw[Math.max(0, i - 1)] + 2 * h + hw[Math.min(n - 1, i + 1)]) / 4; });
+     var c = ribbonContour(rs, tg, hw, 1.08);
+-    if (kind === 'hollow') {
+-      var hi = hw.map(function (h) { return Math.max(1, h * 0.5); }), inner = ribbonContour(rs, tg, hi, 1.08);
+-      return [rnd(orient(c, true)), rnd(orient(inner, false))];
++    if (kind === 'hollow' || kind === 'inline') {
++      var hi = hw.map(function (h) { return Math.max(1, h * (kind === 'inline' ? 0.2 : 0.5)); }), inner = ribbonContour(rs, tg, hi, 1.08);
++      var ring = [rnd(orient(c, true)), rnd(orient(inner, false))];
++      if (o.overUnder !== false) { /* عبور از روی/زیر: بخش زیرین بریده می‌شود و فاصلهٔ دیداری می‌ماند */
++        try {
++          var gap = o.gap != null ? o.gap : Math.round(size * 0.14), L2 = hollowLayers(rs, tg, hw, hi, gap, cum, size, 1.08);
++          if (L2.ring) ring = L2.ring; ring.body = L2.body;
++        } catch (e) { }
++      }
++      return ring;
+     }
+     return [rnd(orient(c, true))];
+   }
+ 
+-  FS.shapes = { NIBS: NIBS, RIBBON_PENS: RIBBON_PENS, nibPoly: nibPoly, sweepNib: sweepNib, build: build, stroke: stroke, capsule: capsule, ellipse: ellipse, TYPES: TYPES, area: area };
++  FS.shapes = { hollowLayers: hollowLayers, NIBS: NIBS, RIBBON_PENS: RIBBON_PENS, nibPoly: nibPoly, sweepNib: sweepNib, build: build, stroke: stroke, capsule: capsule, ellipse: ellipse, TYPES: TYPES, area: area };
+   if (typeof module !== 'undefined') module.exports = FS;
+ })(typeof window !== 'undefined' ? window : globalThis);
+diff -ru fs_orig/web/style.css fs/web/style.css
+--- fs_orig/web/style.css	2026-12-08 23:43:43.285376847 +0000
++++ fs/web/style.css	2026-12-08 23:45:08.945429580 +0000
+@@ -51,3 +51,4 @@
+ .sh{display:block;font-size:.78em;color:#0369a1;margin-top:1px}[data-dark] .sh{color:#7dd3fc}.nohint .sh,.nohint .nfT{display:none}.nfT{padding:4px 2px;line-height:1.7}
+ 
+ .hub-cat>summary{font-size:14px}.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:6px 0}.hub-tool{text-align:start;line-height:1.5;margin:0!important}.hub-tool small{font-size:11px}.hub-body>details{margin-top:8px}.hub input[type=search]{width:100%}
++.cell.cur{outline:2px solid var(--accent,#6d28d9);outline-offset:1px}

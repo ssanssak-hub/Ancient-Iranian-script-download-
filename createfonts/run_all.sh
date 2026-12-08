@@ -33,5 +33,6 @@ echo "== COLR v1 (fontTools + Chromium)";             node t_colr1.js && python3
 echo "== calt خودکار در برابر HarfBuzz";              python3 t_calt.py
 echo "== پروژه، UFO، رگرسیون";                        node t_project_rt.js; python3 t_ufo_cubic.py; node t_regress.js
 echo "== قلم خوشنویسی و قلم‌های تازه";                 node t_pens.js && python3 t_pens_ui.py
+echo "== قلم دوسر: عبور از روی/زیر + بازگشت به گلیف";   node t_hollow_ou.js && python3 t_ui_grid_return.py
 echo "== رابط ۳٫۰٫۰ (Chromium)";                       python3 t_ui_smoke.py
 
