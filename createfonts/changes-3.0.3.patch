@@ -1,0 +1,142 @@
+diff -ru fs_orig/manifest.json fs/manifest.json
+--- fs_orig/manifest.json	2026-12-09 09:29:01.750786802 +0000
++++ fs/manifest.json	2026-12-09 09:29:01.753075226 +0000
+@@ -1,15 +1,15 @@
+ {
+   "id": "font-studio",
+   "applicationId": "irani.script.keyboards",
+-  "versionCode": 29,
+-  "versionName": "3.0.2",
++  "versionCode": 30,
++  "versionName": "3.0.3",
+   "minAppVersionCode": 1,
+   "hostApi": 1,
+   "entry": "web/index.html",
+   "files": {
+     "web/index.html": "922d316d11f00b3660f8566f7948e07fe133993443b4c71c872beb2449fe22d4",
+     "web/js/advanced.js": "75c139d98ec0e92a2ce5de0fd2c44b5c8ce20e1dad8ca9132d1f54d70a97c32f",
+-    "web/js/app.js": "27810efc344a5443e059e802b00308ab637ad3ae767b789de0d8374a2369cd43",
++    "web/js/app.js": "3a2c624c9f39af8c7d30158dc6ee0c3f9fc46fe967be7ba3c6360af7190091c2",
+     "web/js/app2.js": "826501c0db410f0b70c06f40feca231ea596cc9f5821087131a20781953026a2",
+     "web/js/appscripts.js": "265def2da36faa289b4fbb9f3a09101a822d3817d4cafd757a0b0eedc17e19c7",
+     "web/js/calt.js": "b38e84fd04c9f5641e30a94327b859407b1446ba2cee96f83175103c344a64ab",
+@@ -18,7 +18,7 @@
+     "web/js/cffw.js": "53339bcb6058749117a47174c087f3ab27cd603bfe6865ef060b9c50dfbbdce1",
+     "web/js/colr1.js": "721b6c41b71877a2cd58204af20ab20cb74eb77207678bfc7c45359e485de7ec",
+     "web/js/cubic.js": "b745002996d29250d253ce6ba4c3d8cd6e2ef8e2c03bb51414ecb9104aebc75c",
+-    "web/js/editor.js": "e62ee88f005366a729ef8359573fd31a47fea554aa5ae449f5169424ea095f1c",
++    "web/js/editor.js": "982cdfb72c506a9a17cbf700450bc8f6534f856d1d378ff9690373bc71b697c3",
+     "web/js/engines.js": "197636163d5c4c40133a31a26c5ba80469a8f98a26f26978af5811e03588eea9",
+     "web/js/export.js": "cb7d8a20c1d8147173da5a5037ee35c59f4f0f7f052b6672dff1c881127e35bd",
+     "web/js/fea.js": "afa262055f5664199e7e798b3b33ee8a841677c3283901a11ac4f871bc754a2c",
+@@ -38,7 +38,7 @@
+     "web/js/rules.js": "b38184a62a813c4ab69e3799fa6dfeb2ffb2848de25b4abde57f96be7fd0c808",
+     "web/js/sfnt.js": "5bba034bb30e9cfe29dac5863e43895749a7cab477ec4cafb16604b7418c21a9",
+     "web/js/shaper.js": "1c13d382745fd2d39f6b28ac202be9e560853f552d5249e7c3dd4c97928f6ff5",
+-    "web/js/shapes.js": "8d9fb8013324af1b514f4d832eea2c1b8b4cb7fcad361a327ce4a5dcd026edf5",
++    "web/js/shapes.js": "2c149edc6638f7c38682d39445208d793f2f9b4c14d416412050844f6e7bb6d2",
+     "web/js/subset.js": "f8979d63a061ae4da52588b95c5aba7cf6be0518aeac14d24920accced17fe03",
+     "web/js/svgimport.js": "cbc842554eb52fa193cf55d4a18590453ad01861908b6ef0f852a59b9e2bc198",
+     "web/js/tools2.js": "95ef9be7880ad01561b95e9e1d0581417fb628d827e1999cec88bb761a0f536f",
+diff -ru fs_orig/web/js/app.js fs/web/js/app.js
+--- fs_orig/web/js/app.js	2026-12-09 09:29:01.750903253 +0000
++++ fs/web/js/app.js	2026-12-09 09:29:01.753165204 +0000
+@@ -491,6 +491,11 @@
+       box.querySelectorAll('button[data-sh]').forEach(function (b) { b.onclick = function () { ed.shape.type = b.dataset.sh; toolOptions(); }; });
+     }
+     function tg(id, label, get, set) { var b = document.createElement('button'); b.className = 'b' + (get() ? ' on' : ''); b.textContent = label; b.onclick = function () { set(!get()); b.classList.toggle('on', get()); ed.draw(); }; $('tl2').appendChild(b); }
++    (function () { /* آشکار/پنهان نقطه‌ها (مربع‌ها و دایره‌ها و دستگیره‌ها)؛ وضعیت در S.hidePts می‌ماند */
++      ed.hidePts = !!S.hidePts; var b = document.createElement('button'); b.id = 'btnHidePts';
++      function lab() { b.className = 'b' + (ed.hidePts ? ' on' : ''); b.textContent = ed.hidePts ? '🙈 ' + T('نقطه‌ها: پنهان', 'Points: hidden') : '👁 ' + T('نقطه‌ها: آشکار', 'Points: shown'); }
++      b.onclick = function () { ed.hidePts = !ed.hidePts; S.hidePts = ed.hidePts; lab(); ed.draw(); }; lab(); $('tl2').appendChild(b);
++    })();
+     tg('multi', T('چندانتخابی', 'Multi'), function () { return ed.multi; }, function (v) { ed.multi = v; });
+     tg('off', T('قلم: نقطهٔ کنترل', 'Pen: off-curve'), function () { return ed.penOff; }, function (v) { ed.penOff = v; });
+     tg('snap', T('چسبیدن به شبکه', 'Snap'), function () { return ed.snapOn; }, function (v) { ed.snapOn = v; });
+diff -ru fs_orig/web/js/editor.js fs/web/js/editor.js
+--- fs_orig/web/js/editor.js	2026-12-09 09:29:01.751064702 +0000
++++ fs/web/js/editor.js	2026-12-09 09:29:01.753323683 +0000
+@@ -16,7 +16,7 @@
+     this.cv = canvas; this.host = host; this.ctx = canvas.getContext('2d');
+     this.gi = 0; this.sel = {}; this.tool = 'select'; this.multi = false; this.penOff = false; this.pen = null;
+     this.brush = { size: 0, smooth: 2, angle: 35, merge: true }; this.shape = { type: 'rect', hollow: false, thick: 0, sides: 5, round: 25, square: false }; this.stroke = null; this.sh = null;
+-    this.showOrig = false; this.showGrid = true; this.snapOn = false; this.gridSize = 10; this.showNums = false;
++    this.showOrig = false; this.showGrid = true; this.snapOn = false; this.gridSize = 10; this.showNums = false; this.hidePts = false;
+     this.v = { s: 0.2, ox: 40, oy: 300 }; this.ptrs = {}; this.mode = null; this.dirty = false;
+     var self = this;
+     canvas.style.touchAction = 'none';
+@@ -262,10 +262,14 @@
+     if (cs.length > 1 && FS.shapes.NIBS && FS.shapes.NIBS[this.tool]) { /* جاروب نوک: ابتدا پوسته‌های همپوشان یک‌پارچه شوند */
+       var U = root.StudioUltraPlus; if (U && U.removeOverlapGlyph) { var tmp = { name: 'stroke', contours: cs }; try { var rr = U.removeOverlapGlyph(tmp, {}); if (rr.status === 'fixed' && tmp.contours.length) cs = tmp.contours; } catch (e) { } }
+     }
+-    var ou = !!(cs.body && cs.body.length && this.brush.overUnder !== false && (this.tool === 'hollow' || this.tool === 'inline'));
++    var ring = this.tool === 'hollow' || this.tool === 'inline';
++    var ou = !!(cs.body && cs.body.length && this.brush.overUnder !== false && ring);
+     this.begin(); if (ou) this.knockOut(g, cs.body);
+     cs.forEach(function (c) { g.contours.push(c); });
+-    normalizeGlyph(g); if (this.brush.merge && !ou) { this.mergeOverlap(g); normalizeGlyph(g); } /* با «عبور از روی/زیر» ادغام نمی‌کنیم؛ وگرنه محل عبور دوباره یکی می‌شود */
++    normalizeGlyph(g);
++    /* ۳.۰.۳: قلم دوسر/این‌لاین همیشه با طرح قبلی یک‌پارچه می‌شود (اتصال سر و ته، سر خط به خط دیگر)؛ فقط اگر «فاصلهٔ زیرگذر» صفر باشد ادغام نمی‌کنیم تا محل عبور دوباره یکی نشود. زیرگذر واقعی با فاصلهٔ > ۰ از هم جداست و ادغام آن را برنمی‌گرداند. */
++    var keepApart = ou && this.brush.gap === 0;
++    if ((this.brush.merge || ring) && !keepApart) { this.mergeOverlap(g); normalizeGlyph(g); }
+     this.sel = {}; this.end(); this.draw();
+   };
+   P.commitShape = function () {
+@@ -349,6 +353,7 @@
+     /* دستگیره‌ها و نقطه‌ها */
+     ctx.lineWidth = 1;
+     g.contours.forEach(function (c, ci) {
++      if (self.hidePts) return; /* آشکار/پنهان نقطه‌ها: فقط رسم؛ ابزارها دست‌نخورده */
+       var n = c.length;
+       ctx.strokeStyle = 'rgba(120,120,255,.6)'; ctx.beginPath();
+       c.forEach(function (p, pi) { if (!p.on) { [c[(pi + n - 1) % n], c[(pi + 1) % n]].forEach(function (q) { if (q.on) { ctx.moveTo(self.X(p.x), self.Y(p.y)); ctx.lineTo(self.X(q.x), self.Y(q.y)); } }); } });
+diff -ru fs_orig/web/js/shapes.js fs/web/js/shapes.js
+--- fs_orig/web/js/shapes.js	2026-12-09 09:29:01.751437573 +0000
++++ fs/web/js/shapes.js	2026-12-09 09:29:01.753633762 +0000
+@@ -252,9 +252,11 @@
+     function strip(a, b, H0, H1, s0, s1) { var pts = [], i; for (i = a; i <= b; i++) pts.push(off(i, H0[i], s0)); for (i = b; i >= a; i--) pts.push(off(i, H1[i], s1)); return pts; }
+     function capPts(i, h, angs) { var t = Math.atan2(tg[i].y, tg[i].x), r = Math.max(1, h) * capR; return angs.map(function (dg) { var a = t + dg * Math.PI / 180; return P(rs[i].x + r * Math.cos(a), rs[i].y + r * Math.sin(a), true); }); }
+     var chunkLen = Math.max(size * 0.9, 1), idx = [0], i, k, j;
++    var Ltot = cum[n - 1], Zend = size * 1.6; /* ۳.۰.۳: ابتدا و انتهای خط «اتصال» است نه «زیرگذر»؛ بریده نمی‌شود و با خط دیگر یک‌پارچه می‌شود */
+     for (i = 1; i < n - 1; i++) if (cum[i] - cum[idx[idx.length - 1]] >= chunkLen) idx.push(i);
+     if (idx[idx.length - 1] !== n - 1) idx.push(n - 1);
+     var K = idx.length - 1, pieces = [], bodies = [];
++    function endZ(q) { return cum[idx[q + 1]] <= Zend || cum[idx[q]] >= Ltot - Zend; }
+     for (k = 0; k < K; k++) {
+       var a = idx[k], b = idx[k + 1], ps = [orient(strip(a, b, hw, hi, 1, 1), true), orient(strip(a, b, hw, hi, -1, -1), true)];
+       if (k === 0) { var S = [-135, -180, -225]; ps.push(orient([off(0, hw[0], -1)].concat(capPts(0, hw[0], S), [off(0, hw[0], 1), off(0, hi[0], 1)], capPts(0, hi[0], S).reverse(), [off(0, hi[0], -1)]), true)); }
+@@ -263,13 +265,14 @@
+     }
+     bodies.push(orient(circlePoly(rs[0].x, rs[0].y, Math.max(1, hwG[0]) * capR, 14), true));
+     bodies.push(orient(circlePoly(rs[n - 1].x, rs[n - 1].y, Math.max(1, hwG[n - 1]) * capR, 14), true));
+-    var out = { ring: null, body: bodies };
++    var keepB = []; for (k = 0; k < K; k++) if (!endZ(k)) keepB.push(bodies[k]);
++    var out = { ring: null, body: keepB };
+     if (!U || !U.unionContours || K < 4) return out;
+     var pb = pieces.map(function (ps) { return ps.map(bboxOf).reduce(function (m, q) { return { x0: Math.min(m.x0, q.x0), y0: Math.min(m.y0, q.y0), x1: Math.max(m.x1, q.x1), y1: Math.max(m.y1, q.y1) }; }); });
+     var bb = bodies.map(bboxOf), res = [], any = false;
+     for (k = 0; k < K; k++) {
+       var J = [];
+-      for (j = k + 3; j < K; j++) if (cum[idx[j]] - cum[idx[k + 1]] >= size && boxHit(pb[k], bb[j])) J.push(j);
++      if (!endZ(k)) for (j = k + 3; j < K; j++) if (!endZ(j) && cum[idx[j]] - cum[idx[k + 1]] >= size && boxHit(pb[k], bb[j])) J.push(j);
+       var last = k === K - 1;
+       if (last || !J.length) { res = res.concat(pieces[k]); continue; }
+       var inp = pieces[k].concat(J.map(function (q) { return bodies[q]; })), np = pieces[k].length;
+@@ -318,6 +321,9 @@
+     }
+     pts = smoothPts(pts, Math.round(sm * 1.5), closed);
+     var L = pathLen(pts) + (closed ? dist(pts[pts.length - 1], pts[0]) : 0);
++    /* ۳.۰.۳: اگر انتهای خط نزدیک ابتدای همان خط رها شد، حلقه بسته می‌شود (بدون درز و بریدگی) */
++    var loop = !closed && pts.length >= 4 && L > size * 3.5 && dist(pts[0], pts[pts.length - 1]) < size * 0.9;
++    if (loop) { pts.push({ x: pts[0].x, y: pts[0].y, w: pts[0].w }); L = pathLen(pts); }
+     if (closed) {
+       if (pts.length < 3 || L < size) return [];
+       var step = Math.max(size * 0.35, L / 60);
+@@ -332,6 +338,7 @@
+     var tg = rs.map(function (p, i) {
+       var a = rs[Math.max(0, i - 1)], b = rs[Math.min(n - 1, i + 1)], dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1; return { x: dx / l, y: dy / l };
+     });
++    if (loop) { var ax = tg[0].x + tg[n - 1].x, ay = tg[0].y + tg[n - 1].y, al = Math.hypot(ax, ay) || 1; tg[0] = tg[n - 1] = { x: ax / al, y: ay / al }; } /* مماس یکسان در درز حلقه */
+     var cum = [0]; for (var i = 1; i < n; i++) cum.push(cum[i - 1] + dist(rs[i], rs[i - 1]));
+     var Lr = cum[n - 1];
+     /* قلم‌های نوک‌پهن: جاروب نوک (بدون وارونگی و بدون حذف طرح) */
