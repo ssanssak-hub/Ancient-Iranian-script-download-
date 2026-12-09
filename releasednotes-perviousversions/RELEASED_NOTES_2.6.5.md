@@ -21,12 +21,15 @@
 - 🗑 هر چیزی که از «طراحی آزاد» به ویرایشگر اصلی فرستاده می‌شود قابل حذف است: با نگه‌داشتن انگشت روی متن مستقل یا طراحی، منوی حذف باز می‌شود (حذف همان مورد، تبدیل متن مستقل به متن ساده، حذف همهٔ موارد، بی‌صدا کردن صدای قلم و حذف پس‌زمینه)
 - 🎨 پس از انتخاب هر «پس‌زمینهٔ آماده»، می‌توانید انتخاب کنید روی بوم طراحی آزاد، ویرایشگر اصلی یا هر دو اعمال شود؛ جلوه، چه انتخاب شود چه نشود، روی هر جایی که تیک خورده اعمال می‌شود
 - ✨ ۱۴ جلوهٔ متحرک تازه برای پس‌زمینه‌های آماده: ستاره‌های چشمک‌زن، کرم شب‌تاب، حباب، زرق‌وبرق، گلبرگ، جرقه و اخگر، مه روان، پرتوهای نور، موج شفق، کنفتی، شهاب، قلب‌های شناور، درخشش نفس‌کش و نورهای بوکه؛ همه روی بوم طراحی آزاد و ویرایشگر اصلی کار می‌کنند و جلوهٔ بوم همراه پروژه ذخیره می‌شود
+- 🧩 افزوده شدن بازی پازل و تنظیمات دلخواه برای تصاویر تاریخی و دلخواه
+   
 ### 🐛 رفع باگ ها
 - 🛠 رفع شکستگی ها و ناهمواری ها در قلم های سه بعدی ثابت
 - 💥 رفع باگ و کرش اپلیکشین هنگام استفاده از دستخط در ویرایشگر اصلی اپلیکیشن 
 - 🧾 رفع باگ‌های خروجی PDF مبدل خط: واژه‌ها به همان ترتیبِ نوشته‌شده می‌مانند (بدون مرتب‌سازی الفبایی و عنوان‌های حرفی)، شمار واژه‌ها یک بار چاپ می‌شود و ردیف‌های خیلی بلند به‌جای بیرون‌زدن از صفحه، در همان صفحه بریده می‌شوند
-- 🧩 رفع جابه‌جاشدن ردیف‌های خروجی مبدل وقتی واژهٔ فرهنگ واژگان چند بخش دارد؛ و نپریدن مکان‌نما به پایان متن پس از تبدیل خودکار
+- 🧮 رفع جابه‌جاشدن ردیف‌های خروجی مبدل وقتی واژهٔ فرهنگ واژگان چند بخش دارد؛ و نپریدن مکان‌نما به پایان متن پس از تبدیل خودکار
 - 🖼 رفع ماندن پس‌زمینهٔ قبلی روی ویرایشگر اصلی پس از «حذف پس‌زمینه»؛ اکنون ظاهر اصلی برمی‌گردد و طرح، جلوه و غلظت هم پاک می‌شوند
+  
 ### 🔧 بهبودها
 - ✅ بهبود در ساختار اپلیکیشن و UX و فونت پیشفرض اپلیکیشن
 - 📖 بهبود و افزایش ویژگی های پی دی اف خوان اپلیکیشن در کتابخانه اپلیکیشن
@@ -65,13 +68,13 @@ Changes in App Version 2.6.5
 - 🗑 Everything sent from “Free Design” to the main editor can be deleted: press and hold an independent text or a design to open a menu (delete that item, turn an independent text into plain text, delete all items, mute the pen sound, and remove the background)
 - 🎨 After choosing any “Ready background”, you can choose whether it is applied to the Free Design canvas, the main editor, or both; the effect, whether you choose one or not, is applied wherever the box is ticked
 - ✨ 14 new animated effects for ready backgrounds: twinkling stars, fireflies, bubbles, glitter, petals, rising embers, drifting mist, light rays, aurora waves, confetti, shooting stars, floating hearts, breathing glow and bokeh lights; all work on the Free Design canvas and the main editor, and the canvas effect is saved with the project
-
+- 🧩 Added puzzle game of historical & favorital photos 
 🐛 Bug Fixes
 
 - 🛠 Fixed breaks and unevenness in fixed 3D fonts
 - 💥 Fixed bug a crash of handwriting in main editor
 - 🧾 Fixed the converter's PDF export: words keep the order you typed (no more alphabetical re-sorting or letter headings), the word count is printed once, and very tall rows are trimmed to fit the page instead of running off it
-- 🧩 Fixed the converter's export rows going out of step when a dictionary word has more than one part; the caret no longer jumps to the end after an automatic conversion
+- 🧮 Fixed the converter's export rows going out of step when a dictionary word has more than one part; the caret no longer jumps to the end after an automatic conversion
 - 🖼 Fixed the old background staying on the main editor after “Remove background”; the original look now returns and the design, effect and strength are cleared too
 
 🔧 Improvements
