@@ -1,0 +1,115 @@
+diff -ru fs_orig/manifest.json fs/manifest.json
+--- fs_orig/manifest.json	2026-12-09 09:44:45.073412506 +0000
++++ fs/manifest.json	2026-12-09 09:45:37.763033238 +0000
+@@ -1,15 +1,15 @@
+ {
+   "id": "font-studio",
+   "applicationId": "irani.script.keyboards",
+-  "versionCode": 30,
+-  "versionName": "3.0.3",
++  "versionCode": 31,
++  "versionName": "3.0.4",
+   "minAppVersionCode": 1,
+   "hostApi": 1,
+   "entry": "web/index.html",
+   "files": {
+     "web/index.html": "922d316d11f00b3660f8566f7948e07fe133993443b4c71c872beb2449fe22d4",
+     "web/js/advanced.js": "75c139d98ec0e92a2ce5de0fd2c44b5c8ce20e1dad8ca9132d1f54d70a97c32f",
+-    "web/js/app.js": "3a2c624c9f39af8c7d30158dc6ee0c3f9fc46fe967be7ba3c6360af7190091c2",
++    "web/js/app.js": "f426670542ffa1d94780d0f456c82f0deef01bd5b414d1cafbf2da2b83469410",
+     "web/js/app2.js": "826501c0db410f0b70c06f40feca231ea596cc9f5821087131a20781953026a2",
+     "web/js/appscripts.js": "265def2da36faa289b4fbb9f3a09101a822d3817d4cafd757a0b0eedc17e19c7",
+     "web/js/calt.js": "b38e84fd04c9f5641e30a94327b859407b1446ba2cee96f83175103c344a64ab",
+@@ -38,7 +38,7 @@
+     "web/js/rules.js": "b38184a62a813c4ab69e3799fa6dfeb2ffb2848de25b4abde57f96be7fd0c808",
+     "web/js/sfnt.js": "5bba034bb30e9cfe29dac5863e43895749a7cab477ec4cafb16604b7418c21a9",
+     "web/js/shaper.js": "1c13d382745fd2d39f6b28ac202be9e560853f552d5249e7c3dd4c97928f6ff5",
+-    "web/js/shapes.js": "2c149edc6638f7c38682d39445208d793f2f9b4c14d416412050844f6e7bb6d2",
++    "web/js/shapes.js": "1735c008e470cd4f422dd70d5bdd5d310aa7a6a641fb3a36f657c8ccc81391dd",
+     "web/js/subset.js": "f8979d63a061ae4da52588b95c5aba7cf6be0518aeac14d24920accced17fe03",
+     "web/js/svgimport.js": "cbc842554eb52fa193cf55d4a18590453ad01861908b6ef0f852a59b9e2bc198",
+     "web/js/tools2.js": "95ef9be7880ad01561b95e9e1d0581417fb628d827e1999cec88bb761a0f536f",
+diff -ru fs_orig/web/js/app.js fs/web/js/app.js
+--- fs_orig/web/js/app.js	2026-12-09 09:44:45.073594091 +0000
++++ fs/web/js/app.js	2026-12-09 09:45:22.989045680 +0000
+@@ -433,7 +433,7 @@
+     function resize() { ed.resize(); } setTimeout(function () { ed.resize(); ed.open(S.gi); updateEdHeader(); }, 30); window.onresize = resize;
+     var tools = [['select', '⬚', 'انتخاب', 'Select'], ['hand', '✋', 'جابه‌جایی نما', 'Pan'], ['pen', '✒', 'قلم', 'Pen'], ['insert', '＋', 'افزودن نقطه', 'Add pt'], ['delete', '✖', 'حذف نقطه', 'Del pt']];
+     $('tl1').insertAdjacentHTML('afterend', '<div class="tools" id="tl1b"></div><div class="card tlopt" id="tl3" hidden></div>');
+-    var drawTools = [['pencil', '✏️', 'مداد', 'Pencil'], ['brush', '🖌', 'قلم‌مو', 'Brush'], ['calli', '🖋', 'خوشنویسی', 'Calligraphy'], ['naskh', '✒️', 'قلم نسخ', 'Naskh'], ['nastaliq', '🪶', 'قلم نستعلیق', 'Nastaliq'], ['thuluth', '🖊', 'قلم ثلث', 'Thuluth'], ['marker', '🖍', 'ماژیک تخت', 'Flat marker'], ['pointed', '📍', 'قلم نوک‌تیز', 'Pointed pen'], ['taper', '🔻', 'قلم مخروطی', 'Taper'], ['hollow', '⭕', 'قلم دوسر (توخالی)', 'Double-line'], ['inline', '🔘', 'قلم این‌لاین', 'Inline'], ['oval', '🥚', 'قلم بیضوی', 'Oval nib'], ['monoline', '〰️', 'تک‌ضخامت گرد (Monoline)', 'Monoline'], ['blackletter', '🏛', 'گوتیک (Blackletter)', 'Blackletter'], ['kufic', '🧱', 'قلم کوفی', 'Kufic'], ['diwani', '🌀', 'قلم دیوانی', 'Diwani'], ['shekasteh', '🌿', 'قلم شکسته', 'Shekasteh'], ['swell', '🐟', 'قلم دوکی (Swell)', 'Swell'], ['flare', '🎺', 'قلم گشاده‌سر (Flare)', 'Flare'], ['wedge', '🗡', 'قلم گوه‌ای (میخی)', 'Wedge'], ['lasso', '🫧', 'شکل آزاد توپر', 'Freeform fill'], ['shape', '△', 'اشکال هندسی', 'Shapes'], ['eraser', '🧽', 'پاک‌کن مسیر', 'Path eraser']];
++    var drawTools = [['pencil', '✏️', 'مداد', 'Pencil'], ['brush', '🖌', 'قلم‌مو', 'Brush'], ['calli', '🖋', 'خوشنویسی', 'Calligraphy'], ['naskh', '✒️', 'قلم نسخ', 'Naskh'], ['nastaliq', '🪶', 'قلم نستعلیق', 'Nastaliq'], ['thuluth', '🖊', 'قلم ثلث', 'Thuluth'], ['marker', '🖍', 'ماژیک تخت', 'Flat marker'], ['pointed', '📍', 'قلم نوک‌تیز', 'Pointed pen'], ['taper', '🔻', 'قلم مخروطی', 'Taper'], ['hollow', '⭕', 'قلم دوسر (توخالی)', 'Double-line'], ['inline', '🔘', 'قلم این‌لاین', 'Inline'], ['oval', '🥚', 'قلم بیضوی', 'Oval nib'], ['monoline', '〰️', 'تک‌ضخامت گرد (Monoline)', 'Monoline'], ['blackletter', '🏛', 'گوتیک (Blackletter)', 'Blackletter'], ['kufic', '🧱', 'قلم کوفی', 'Kufic'], ['diwani', '🌀', 'قلم دیوانی', 'Diwani'], ['shekasteh', '🌿', 'قلم شکسته', 'Shekasteh'], ['swell', '🐟', 'قلم دوکی (Swell)', 'Swell'], ['flare', '🎺', 'قلم گشاده‌سر (Flare)', 'Flare'], ['wedge', '🗡', 'قلم گوه‌ای (میخی)', 'Wedge'], ['leaf', '🍃', 'قلم برگ', 'Leaf'], ['blade', '🌱', 'قلم تیغهٔ سبز', 'Grass blade'], ['twig', '🌿', 'قلم شاخه', 'Twig'], ['root', '🪴', 'قلم ریشه', 'Root'], ['quill', '🪶', 'قلم پر (Quill)', 'Quill'], ['reed', '🎋', 'قلم نی', 'Reed'], ['inkbrush', '🖌', 'قلم‌موی مرکب', 'Ink brush'], ['wave', '🌊', 'قلم موج', 'Wave'], ['lasso', '🫧', 'شکل آزاد توپر', 'Freeform fill'], ['shape', '△', 'اشکال هندسی', 'Shapes'], ['eraser', '🧽', 'پاک‌کن مسیر', 'Path eraser']];
+     $('tl1').innerHTML = tools.map(function (t) { return '<button class="b' + (ed.tool === t[0] ? ' on' : '') + '" data-t="' + t[0] + '">' + t[1] + ' ' + T(t[2], t[3]) + '</button>'; }).join('');
+     $('tl1b').innerHTML = drawTools.map(function (t) { return '<button class="b' + (ed.tool === t[0] ? ' on' : '') + '" data-t="' + t[0] + '">' + t[1] + ' ' + T(t[2], t[3]) + '</button>'; }).join('') +
+       '<button class="b d" id="btnClearDraw">🗑 ' + T('پاک‌کردن طراحی', 'Clear drawing') + '</button>';
+@@ -469,7 +469,7 @@
+           h += slider('boGap', T('فاصلهٔ زیرگذر', 'Under-pass gap'), 0, Math.max(4, Math.round((ed.brush.size || defS) * 0.3)), ed.brush.gap != null ? ed.brush.gap : Math.round((ed.brush.size || defS) * 0.14));
+         }
+         h += '<label class="chk"><input type="checkbox" id="boMerge"' + (ed.brush.merge ? ' checked' : '') + '> ' + T('ادغام خودکار با طرح‌های قبلی (حذف همپوشانی)', 'Auto-merge with existing outlines') + '</label>';
+-        h += '<div class="muted">' + (t === 'lasso' ? T('دور شکل مورد نظر را با انگشت بکشید؛ مسیر خودکار بسته و پر می‌شود.', 'Draw around a shape; it closes and fills automatically.') : (NB ? T('قلم نوک‌پهن: ضخامت خط به جهت حرکت نسبت به زاویهٔ نوک بستگی دارد؛ هر جاروب یک‌پارچه و بدون حذف طرح ساخته می‌شود.', 'Broad-nib pen: stroke width depends on movement relative to the nib angle; each sweep is built as a clean solid outline.') + ({ monoline: T(' تک‌ضخامت گرد: ضخامت یکنواخت با سر گرد؛ مناسب فونت‌های سن‌سریف و گرد.', ' Monoline: uniform width with round ends; ideal for sans and rounded fonts.'), oval: T(' بیضوی: برای سریف‌های انسان‌گرا (Humanist / Garamond).', ' Oval: for humanist / oldstyle serifs.'), blackletter: T(' گوتیک: نوک پهن و زاویه‌دار برای حروف شکسته.', ' Blackletter: broad angled nib for textura / fraktur.'), kufic: T(' کوفی: افقی‌ها ضخیم، عمودی‌ها نازک.', ' Kufic: thick horizontals, thin verticals.'), diwani: T(' دیوانی: نوک گرد با زاویهٔ تند.', ' Diwani: rounded nib at a steep angle.'), shekasteh: T(' شکسته: نوک بسیار باریک و تند.', ' Shekasteh: very fine, steep nib.') }[t] || '') : t === 'pointed' ? T('قلم نوک‌تیز: کشیدن رو به پایین ضخیم، رو به بالا نازک (یا با فشار قلم).', 'Pointed pen: downstrokes thick, upstrokes thin (or pen pressure).') : t === 'taper' ? T('قلم مخروطی: از نازک شروع و به‌تدریج ضخیم می‌شود.', 'Taper: starts thin and grows thicker.') : t === 'hollow' ? T('قلم دوسر: خط توخالی (قاب) می‌کشد؛ ضخامت قلم = ضخامت کل قاب. وقتی از روی خط قبلی (یا روی خودش) رد شوید، خط بالایی کامل می‌ماند و خط زیرین در محل عبور بریده می‌شود تا عبور دیده شود.', 'Double-line pen: draws a hollow outlined stroke. Crossing an earlier line (or itself) keeps the top line whole and cuts the lower one so the crossing is visible.') : t === 'inline' ? T('قلم این‌لاین: خط توپر با شکاف باریک در وسط (سبک نمایشی). عبور از روی هم مثل قلم دوسر است.', 'Inline pen: a solid stroke with a thin channel down the middle. Crossings behave like the double-line pen.') : t === 'swell' ? T('دوکی: از نازک شروع، وسط ضخیم، و دوباره نازک می‌شود (Lens/Swell).', 'Swell: thin at both ends, full in the middle.') : t === 'flare' ? T('گشاده‌سر: دو سر باز و وسط باریک (مثل Optima / گلیفیک).', 'Flare: wide ends, narrow waist (Optima / glyphic style).') : t === 'wedge' ? T('گوه‌ای: سر ضخیم و پایان نوک‌تیز، شبیه میخ خط میخی.', 'Wedge: heavy head tapering to a point, like a cuneiform stroke.') : T('با انگشت یا قلم بکشید، نیازی به گذاشتن نقطه نیست. روی اسکرین قلم، فشار هم اثر دارد (قلم‌مو).', 'Just draw — no points needed. Pen pressure is used by the brush.'))) + '</div>';
++        h += '<div class="muted">' + (t === 'lasso' ? T('دور شکل مورد نظر را با انگشت بکشید؛ مسیر خودکار بسته و پر می‌شود.', 'Draw around a shape; it closes and fills automatically.') : (NB ? T('قلم نوک‌پهن: ضخامت خط به جهت حرکت نسبت به زاویهٔ نوک بستگی دارد؛ هر جاروب یک‌پارچه و بدون حذف طرح ساخته می‌شود.', 'Broad-nib pen: stroke width depends on movement relative to the nib angle; each sweep is built as a clean solid outline.') + ({ monoline: T(' تک‌ضخامت گرد: ضخامت یکنواخت با سر گرد؛ مناسب فونت‌های سن‌سریف و گرد.', ' Monoline: uniform width with round ends; ideal for sans and rounded fonts.'), oval: T(' بیضوی: برای سریف‌های انسان‌گرا (Humanist / Garamond).', ' Oval: for humanist / oldstyle serifs.'), blackletter: T(' گوتیک: نوک پهن و زاویه‌دار برای حروف شکسته.', ' Blackletter: broad angled nib for textura / fraktur.'), kufic: T(' کوفی: افقی‌ها ضخیم، عمودی‌ها نازک.', ' Kufic: thick horizontals, thin verticals.'), diwani: T(' دیوانی: نوک گرد با زاویهٔ تند.', ' Diwani: rounded nib at a steep angle.'), shekasteh: T(' شکسته: نوک بسیار باریک و تند.', ' Shekasteh: very fine, steep nib.'), quill: T(' پر: نوک باریک و زاویه‌دار برای خط‌های ظریف و موی‌نازک.', ' Quill: fine angled nib for delicate hairlines.'), reed: T(' نی: نوک تخت و نسبتاً پهن، حالت قلم‌نی سنتی.', ' Reed: broad flat nib like a traditional reed pen.') }[t] || '') : t === 'pointed' ? T('قلم نوک‌تیز: کشیدن رو به پایین ضخیم، رو به بالا نازک (یا با فشار قلم).', 'Pointed pen: downstrokes thick, upstrokes thin (or pen pressure).') : t === 'taper' ? T('قلم مخروطی: از نازک شروع و به‌تدریج ضخیم می‌شود.', 'Taper: starts thin and grows thicker.') : t === 'hollow' ? T('قلم دوسر: خط توخالی (قاب) می‌کشد؛ ضخامت قلم = ضخامت کل قاب. وقتی از روی خط قبلی (یا روی خودش) رد شوید، خط بالایی کامل می‌ماند و خط زیرین در محل عبور بریده می‌شود تا عبور دیده شود.', 'Double-line pen: draws a hollow outlined stroke. Crossing an earlier line (or itself) keeps the top line whole and cuts the lower one so the crossing is visible.') : t === 'inline' ? T('قلم این‌لاین: خط توپر با شکاف باریک در وسط (سبک نمایشی). عبور از روی هم مثل قلم دوسر است.', 'Inline pen: a solid stroke with a thin channel down the middle. Crossings behave like the double-line pen.') : t === 'swell' ? T('دوکی: از نازک شروع، وسط ضخیم، و دوباره نازک می‌شود (Lens/Swell).', 'Swell: thin at both ends, full in the middle.') : t === 'flare' ? T('گشاده‌سر: دو سر باز و وسط باریک (مثل Optima / گلیفیک).', 'Flare: wide ends, narrow waist (Optima / glyphic style).') : t === 'leaf' ? T('برگ: از نازک شروع، نزدیک یک‌سوم مسیر به بیشترین ضخامت می‌رسد و دوباره نوک‌تیز می‌شود.', 'Leaf: starts thin, swells near the first third and tapers to a point.') : t === 'blade' ? T('تیغهٔ سبز: ته ضخیم و به‌تدریج نوک‌تیز، مثل برگ علف.', 'Grass blade: thick base tapering to a sharp tip.') : t === 'twig' ? T('شاخه: ضخامت با نوسان آرام و نامنظم کم می‌شود و انتها نازک است.', 'Twig: gently irregular width that thins toward a fine end.') : t === 'root' ? T('ریشه: شروع ضخیم، افت سریع و دنبالهٔ نازک با لرزش جزئی.', 'Root: heavy start, quick falloff and a thin trailing hair with slight wobble.') : t === 'inkbrush' ? T('قلم‌موی مرکب: حملهٔ سریع، بدنهٔ پرفشار و پایان خشک؛ به فشار/سرعت حساس است.', 'Ink brush: fast attack, full body and a dry-brush exit; responds to pressure/speed.') : t === 'wave' ? T('موج: ضخامت روی طول مسیر به‌صورت موج تغییر می‌کند.', 'Wave: width oscillates along the stroke.') : t === 'wedge' ? T('گوه‌ای: سر ضخیم و پایان نوک‌تیز، شبیه میخ خط میخی.', 'Wedge: heavy head tapering to a point, like a cuneiform stroke.') : T('با انگشت یا قلم بکشید، نیازی به گذاشتن نقطه نیست. روی اسکرین قلم، فشار هم اثر دارد (قلم‌مو).', 'Just draw — no points needed. Pen pressure is used by the brush.'))) + '</div>';
+       } else if (t === 'shape') {
+         h += '<div class="tools">' + FS.shapes.TYPES.map(function (s2) { return '<button class="b' + (ed.shape.type === s2[0] ? ' on' : '') + '" data-sh="' + s2[0] + '">' + s2[1] + ' ' + T(s2[2], s2[3]) + '</button>'; }).join('') + '</div>';
+         var st = ed.shape.type;
+diff -ru fs_orig/web/js/shapes.js fs/web/js/shapes.js
+--- fs_orig/web/js/shapes.js	2026-12-09 09:44:45.074409329 +0000
++++ fs/web/js/shapes.js	2026-12-09 09:45:22.986834813 +0000
+@@ -200,10 +200,14 @@
+     blackletter: { a: 40, r: 0.22, sz: 1.2, shape: 'rect',    fa: 'گوتیک (بلک‌لتر)', en: 'Blackletter' },
+     kufic:       { a: 90, r: 0.16, sz: 1.1, shape: 'rect',    fa: 'کوفی', en: 'Kufic' },
+     diwani:      { a: 50, r: 0.14, sz: 1,   shape: 'stadium', fa: 'دیوانی', en: 'Diwani' },
+-    shekasteh:   { a: 72, r: 0.07, sz: 1,   shape: 'stadium', fa: 'شکسته نستعلیق', en: 'Shekasteh' }
++    shekasteh:   { a: 72, r: 0.07, sz: 1,   shape: 'stadium', fa: 'شکسته نستعلیق', en: 'Shekasteh' },
++    quill:       { a: 35, r: 0.09, sz: 1.1, shape: 'stadium', fa: 'قلم پر', en: 'Quill' },
++    reed:        { a: 45, r: 0.22, sz: 1.2, shape: 'rect',    fa: 'قلم نی', en: 'Reed' }
+   };
+   var RIBBON_PENS = { pointed: { fa: 'نوک‌تیز', en: 'Pointed pen' }, taper: { fa: 'مخروطی', en: 'Taper' }, hollow: { fa: 'دوسر (توخالی)', en: 'Double-line (hollow)' },
+-    swell: { fa: 'دوکی', en: 'Swell (lens)' }, flare: { fa: 'گشاده‌سر', en: 'Flare' }, wedge: { fa: 'گوه‌ای (میخی)', en: 'Wedge' }, inline: { fa: 'این‌لاین', en: 'Inline' } };
++    swell: { fa: 'دوکی', en: 'Swell (lens)' }, flare: { fa: 'گشاده‌سر', en: 'Flare' }, wedge: { fa: 'گوه‌ای (میخی)', en: 'Wedge' }, inline: { fa: 'این‌لاین', en: 'Inline' },
++    leaf: { fa: 'برگ', en: 'Leaf' }, blade: { fa: 'تیغهٔ سبز', en: 'Grass blade' }, twig: { fa: 'شاخه', en: 'Twig' }, root: { fa: 'ریشه', en: 'Root' },
++    inkbrush: { fa: 'قلم‌موی مرکب', en: 'Ink brush' }, wave: { fa: 'موج', en: 'Wave' } };
+   function nibPoly(L, T, aDeg, shape) { /* چندضلعی محدب نوک حول مبدأ */
+     var a = aDeg * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), pts = [], hl = L / 2, ht = Math.max(0.5, T / 2), k;
+     function add(x, y) { pts.push({ x: x * ca - y * sa, y: x * sa + y * ca }); }
+@@ -289,6 +293,31 @@
+     out.ring = fin.map(rnd); return out;
+   }
+ 
++  /* ---------- قلم‌های طبیعت: نیم‌عرض نسبی (۰..۱) در هر نقطه از مسیر ----------
++     t = نسبت طول پیموده‌شده، s = طول به واحد فونت. نوسان‌ها قطعی‌اند (بدون Math.random)؛ فاز از نقطهٔ شروع می‌آید
++     تا هر خط کمی با دیگری فرق کند ولی با تکرار همان خط، همان نتیجه بیاید. */
++  var NATURE = { leaf: { soft: 0 }, blade: { soft: 0 }, twig: { soft: 2 }, root: { soft: 2 }, inkbrush: { soft: 1 }, wave: { soft: 0 } };
++  function natureW(kind, i, cum, Lr, size, p0, pw) {
++    var s = cum[i], t = Lr > 0 ? s / Lr : 0.5, ph = ((p0.x * 0.013 + p0.y * 0.017) % 6.2832), w, e;
++    function ss(a, b, x) { var u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); }
++    if (kind === 'leaf') { w = Math.pow(Math.sin(Math.PI * Math.pow(t, 0.65)), 0.9); return Math.max(0.07, w); } /* اوج حدود ۳۴٪ مسیر؛ دو سر نوک‌تیز */
++    if (kind === 'blade') return 0.06 + 0.94 * Math.pow(1 - t, 0.8); /* ته ضخیم، نوک تیز */
++    if (kind === 'twig') {
++      w = (1 - 0.75 * t) * (1 + 0.12 * (Math.sin(s / (size * 1.7) + ph) + 0.5 * Math.sin(s / (size * 0.6) + 2 * ph)));
++      return Math.max(0.08, w * (0.35 + 0.65 * Math.min(1, (1 - t) / 0.12)));
++    }
++    if (kind === 'root') {
++      w = (0.08 + 0.92 * Math.exp(-3.2 * t)) * (1 + 0.1 * Math.sin(s / (size * 0.45) + ph));
++      return Math.max(0.06, w);
++    }
++    if (kind === 'inkbrush') { /* حملهٔ سریع، بدنهٔ پرفشار، پایان خشک؛ فشار/سرعت (p.w) هم اثر دارد */
++      e = 1 - Math.exp(-s / (size * 0.6)); w = (0.3 + 0.7 * e) * (0.88 + 0.12 * Math.sin(s / (size * 2.2) + ph)) * (0.25 + 0.75 * (1 - ss(0.72, 1, t)));
++      return Math.max(0.08, w * (pw || 1));
++    }
++    e = 0.3 + 0.7 * Math.min(1, Math.min(s, Lr - s) / (size * 1.2)); /* wave */
++    return Math.max(0.1, (0.65 + 0.35 * Math.sin(2 * Math.PI * s / (size * 3.2) + ph)) * e);
++  }
++
+   function dotShape(kind, x, y, h) { /* ضربهٔ کوتاه: دوسر/این‌لاین حلقه می‌دهد، بقیه دایرهٔ توپر */
+     var out = [rnd(orient(ellipse(x, y, h, h), true))];
+     if (kind === 'hollow' || kind === 'inline') { var hi = Math.max(1, h * (kind === 'inline' ? 0.2 : 0.5)); out.push(rnd(orient(ellipse(x, y, hi, hi), false))); }
+@@ -360,8 +389,10 @@
+       else if (kind === 'wedge') w = 1 - 0.92 * (Lr > 0 ? cum[i] / Lr : 0);
+       else if (kind === 'swell') w = 0.1 + 0.9 * Math.sin(Math.PI * (Lr > 0 ? cum[i] / Lr : 0.5));
+       else if (kind === 'flare') w = 0.38 + 0.62 * Math.pow(Math.abs(2 * (Lr > 0 ? cum[i] / Lr : 0.5) - 1), 1.5);
++      else if (NATURE[kind]) w = natureW(kind, i, cum, Lr, size, rs[0], p.w);
+       return Math.max(1, size / 2 * w);
+     });
++    if (NATURE[kind] && NATURE[kind].soft) for (var it2 = 0; it2 < NATURE[kind].soft; it2++) hw = hw.map(function (h, i) { return (hw[Math.max(0, i - 1)] + 2 * h + hw[Math.min(n - 1, i + 1)]) / 4; });
+     if (kind === 'pointed') for (var it = 0; it < 3; it++) hw = hw.map(function (h, i) { return (hw[Math.max(0, i - 1)] + 2 * h + hw[Math.min(n - 1, i + 1)]) / 4; });
+     var c = ribbonContour(rs, tg, hw, 1.08);
+     if (kind === 'hollow' || kind === 'inline') {
