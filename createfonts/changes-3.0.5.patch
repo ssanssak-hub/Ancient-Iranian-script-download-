@@ -1,0 +1,506 @@
+diff -ru fs_304/manifest.json fs/manifest.json
+--- fs_304/manifest.json	2026-12-09 00:00:00.000000000 +0000
++++ fs/manifest.json	2026-12-09 21:13:29.677252373 +0000
+@@ -1,15 +1,15 @@
+ {
+   "id": "font-studio",
+   "applicationId": "irani.script.keyboards",
+-  "versionCode": 31,
+-  "versionName": "3.0.4",
++  "versionCode": 32,
++  "versionName": "3.0.5",
+   "minAppVersionCode": 1,
+   "hostApi": 1,
+   "entry": "web/index.html",
+   "files": {
+     "web/index.html": "922d316d11f00b3660f8566f7948e07fe133993443b4c71c872beb2449fe22d4",
+     "web/js/advanced.js": "75c139d98ec0e92a2ce5de0fd2c44b5c8ce20e1dad8ca9132d1f54d70a97c32f",
+-    "web/js/app.js": "f426670542ffa1d94780d0f456c82f0deef01bd5b414d1cafbf2da2b83469410",
++    "web/js/app.js": "d91b3a4ddc2d1d42d6d412dfdd92c08232d57fa26ae2225fc0889d0efa230f90",
+     "web/js/app2.js": "826501c0db410f0b70c06f40feca231ea596cc9f5821087131a20781953026a2",
+     "web/js/appscripts.js": "265def2da36faa289b4fbb9f3a09101a822d3817d4cafd757a0b0eedc17e19c7",
+     "web/js/calt.js": "b38e84fd04c9f5641e30a94327b859407b1446ba2cee96f83175103c344a64ab",
+@@ -18,7 +18,7 @@
+     "web/js/cffw.js": "53339bcb6058749117a47174c087f3ab27cd603bfe6865ef060b9c50dfbbdce1",
+     "web/js/colr1.js": "721b6c41b71877a2cd58204af20ab20cb74eb77207678bfc7c45359e485de7ec",
+     "web/js/cubic.js": "b745002996d29250d253ce6ba4c3d8cd6e2ef8e2c03bb51414ecb9104aebc75c",
+-    "web/js/editor.js": "982cdfb72c506a9a17cbf700450bc8f6534f856d1d378ff9690373bc71b697c3",
++    "web/js/editor.js": "efa4427222c877ed279223cef482b6d27903324b07d69d3f0dfe4be81250bcac",
+     "web/js/engines.js": "197636163d5c4c40133a31a26c5ba80469a8f98a26f26978af5811e03588eea9",
+     "web/js/export.js": "cb7d8a20c1d8147173da5a5037ee35c59f4f0f7f052b6672dff1c881127e35bd",
+     "web/js/fea.js": "afa262055f5664199e7e798b3b33ee8a841677c3283901a11ac4f871bc754a2c",
+@@ -38,7 +38,7 @@
+     "web/js/rules.js": "b38184a62a813c4ab69e3799fa6dfeb2ffb2848de25b4abde57f96be7fd0c808",
+     "web/js/sfnt.js": "5bba034bb30e9cfe29dac5863e43895749a7cab477ec4cafb16604b7418c21a9",
+     "web/js/shaper.js": "1c13d382745fd2d39f6b28ac202be9e560853f552d5249e7c3dd4c97928f6ff5",
+-    "web/js/shapes.js": "1735c008e470cd4f422dd70d5bdd5d310aa7a6a641fb3a36f657c8ccc81391dd",
++    "web/js/shapes.js": "4d30003c086031c5823c03e35ddaab5961c6573d71c8bbdbda0646541d466603",
+     "web/js/subset.js": "f8979d63a061ae4da52588b95c5aba7cf6be0518aeac14d24920accced17fe03",
+     "web/js/svgimport.js": "cbc842554eb52fa193cf55d4a18590453ad01861908b6ef0f852a59b9e2bc198",
+     "web/js/tools2.js": "95ef9be7880ad01561b95e9e1d0581417fb628d827e1999cec88bb761a0f536f",
+@@ -56,6 +56,6 @@
+     "web/js/unidata.js": "11c836fdf3447030a49e09cee0aac16cdd97d959560480477328967dcca0341e",
+     "web/js/uniman.js": "a0c95f3f94f751a14217117a175e4a6672a62754f7ed30d57f8a0242330fc438",
+     "web/js/varfont.js": "f4e277eeb08118b3a294bc05207c562a821ad6bd71e393effdf45cb3c84708ae",
+-    "web/style.css": "7939f9fa9b995c10281dfc5451b1a83644e5d955d2bb03e4c9a3372ad7a8f5c7"
++    "web/style.css": "ef020aa182d72481e2bbc2c064ad359938d51081f5e13a9841e5f3d4108911c6"
+   }
+ }
+\ No newline at end of file
+diff -ru fs_304/web/js/app.js fs/web/js/app.js
+--- fs_304/web/js/app.js	2026-12-09 00:00:00.000000000 +0000
++++ fs/web/js/app.js	2026-12-09 15:26:35.006016503 +0000
+@@ -431,12 +431,22 @@
+       '<div class="row"><button class="b" id="trFH">⇆ ' + T('قرینه افقی', 'Flip H') + '</button><button class="b" id="trFV">⇅ ' + T('قرینه عمودی', 'Flip V') + '</button><button class="b" id="trRev">↻ ' + T('معکوس جهت', 'Reverse') + '</button><button class="b" id="trRound">' + T('گردکردن', 'Round') + '</button><button class="b" id="trExt">' + T('نقاط حدی', 'Extrema') + '</button></div></details>';
+     var cv = $('cv'), ed = S.ed = new FS.editor.GlyphEditor(cv, { font: function () { return S.font; }, colors: colors, changed: changed, pushHistory: pushHistory, advChanged: function (a) { $('edAdv').value = a; }, selChanged: function () { updateEdHeader(); } });
+     function resize() { ed.resize(); } setTimeout(function () { ed.resize(); ed.open(S.gi); updateEdHeader(); }, 30); window.onresize = resize;
++    /* ۳.۰.۵: ترجیحات قلم (ساده‌سازی، زبری، مهر) و قلم‌های شخصی در localStorage می‌مانند */
++    var PREF_KEY = 'fs.penPrefs', CP_KEY = 'fs.customPens';
++    function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
++    function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
++    (function () { var pr = lsGet(PREF_KEY); if (pr) ['simplify', 'curve', 'roughs', 'stamp'].forEach(function (k) { if (pr[k] != null) ed.brush[k] = pr[k]; }); })();
++    function savePrefs() { lsSet(PREF_KEY, { simplify: ed.brush.simplify, curve: ed.brush.curve, roughs: ed.brush.roughs, stamp: ed.brush.stamp }); }
++    (lsGet(CP_KEY) || []).forEach(function (c) { if (c && c.id && String(c.id).indexOf('cp_') === 0 && c.pts && c.pts.length > 1) FS.shapes.setCustom(c.id, { fa: String(c.name || ''), en: String(c.name || ''), pts: c.pts }); });
++    function saveCustoms() { lsSet(CP_KEY, FS.shapes.customList().map(function (c) { return { id: c.id, name: c.fa, pts: c.pts }; })); }
++    function stampDef() { var sp = ed.brush.stamp = ed.brush.stamp || {}; var d = { motif: 'leaf', gap: 110, scale: 100, rot: 40, jit: 12, alt: true, stem: true }; for (var k in d) if (sp[k] == null) sp[k] = d[k]; return sp; }
+     var tools = [['select', '⬚', 'انتخاب', 'Select'], ['hand', '✋', 'جابه‌جایی نما', 'Pan'], ['pen', '✒', 'قلم', 'Pen'], ['insert', '＋', 'افزودن نقطه', 'Add pt'], ['delete', '✖', 'حذف نقطه', 'Del pt']];
+     $('tl1').insertAdjacentHTML('afterend', '<div class="tools" id="tl1b"></div><div class="card tlopt" id="tl3" hidden></div>');
+-    var drawTools = [['pencil', '✏️', 'مداد', 'Pencil'], ['brush', '🖌', 'قلم‌مو', 'Brush'], ['calli', '🖋', 'خوشنویسی', 'Calligraphy'], ['naskh', '✒️', 'قلم نسخ', 'Naskh'], ['nastaliq', '🪶', 'قلم نستعلیق', 'Nastaliq'], ['thuluth', '🖊', 'قلم ثلث', 'Thuluth'], ['marker', '🖍', 'ماژیک تخت', 'Flat marker'], ['pointed', '📍', 'قلم نوک‌تیز', 'Pointed pen'], ['taper', '🔻', 'قلم مخروطی', 'Taper'], ['hollow', '⭕', 'قلم دوسر (توخالی)', 'Double-line'], ['inline', '🔘', 'قلم این‌لاین', 'Inline'], ['oval', '🥚', 'قلم بیضوی', 'Oval nib'], ['monoline', '〰️', 'تک‌ضخامت گرد (Monoline)', 'Monoline'], ['blackletter', '🏛', 'گوتیک (Blackletter)', 'Blackletter'], ['kufic', '🧱', 'قلم کوفی', 'Kufic'], ['diwani', '🌀', 'قلم دیوانی', 'Diwani'], ['shekasteh', '🌿', 'قلم شکسته', 'Shekasteh'], ['swell', '🐟', 'قلم دوکی (Swell)', 'Swell'], ['flare', '🎺', 'قلم گشاده‌سر (Flare)', 'Flare'], ['wedge', '🗡', 'قلم گوه‌ای (میخی)', 'Wedge'], ['leaf', '🍃', 'قلم برگ', 'Leaf'], ['blade', '🌱', 'قلم تیغهٔ سبز', 'Grass blade'], ['twig', '🌿', 'قلم شاخه', 'Twig'], ['root', '🪴', 'قلم ریشه', 'Root'], ['quill', '🪶', 'قلم پر (Quill)', 'Quill'], ['reed', '🎋', 'قلم نی', 'Reed'], ['inkbrush', '🖌', 'قلم‌موی مرکب', 'Ink brush'], ['wave', '🌊', 'قلم موج', 'Wave'], ['lasso', '🫧', 'شکل آزاد توپر', 'Freeform fill'], ['shape', '△', 'اشکال هندسی', 'Shapes'], ['eraser', '🧽', 'پاک‌کن مسیر', 'Path eraser']];
++    var drawTools = [['pencil', '✏️', 'مداد', 'Pencil'], ['brush', '🖌', 'قلم‌مو', 'Brush'], ['calli', '🖋', 'خوشنویسی', 'Calligraphy'], ['naskh', '✒️', 'قلم نسخ', 'Naskh'], ['nastaliq', '🪶', 'قلم نستعلیق', 'Nastaliq'], ['thuluth', '🖊', 'قلم ثلث', 'Thuluth'], ['marker', '🖍', 'ماژیک تخت', 'Flat marker'], ['pointed', '📍', 'قلم نوک‌تیز', 'Pointed pen'], ['taper', '🔻', 'قلم مخروطی', 'Taper'], ['hollow', '⭕', 'قلم دوسر (توخالی)', 'Double-line'], ['inline', '🔘', 'قلم این‌لاین', 'Inline'], ['oval', '🥚', 'قلم بیضوی', 'Oval nib'], ['monoline', '〰️', 'تک‌ضخامت گرد (Monoline)', 'Monoline'], ['blackletter', '🏛', 'گوتیک (Blackletter)', 'Blackletter'], ['kufic', '🧱', 'قلم کوفی', 'Kufic'], ['diwani', '🌀', 'قلم دیوانی', 'Diwani'], ['shekasteh', '🌿', 'قلم شکسته', 'Shekasteh'], ['swell', '🐟', 'قلم دوکی (Swell)', 'Swell'], ['flare', '🎺', 'قلم گشاده‌سر (Flare)', 'Flare'], ['wedge', '🗡', 'قلم گوه‌ای (میخی)', 'Wedge'], ['leaf', '🍃', 'قلم برگ', 'Leaf'], ['blade', '🌱', 'قلم تیغهٔ سبز', 'Grass blade'], ['twig', '🌿', 'قلم شاخه', 'Twig'], ['root', '🪴', 'قلم ریشه', 'Root'], ['quill', '🪶', 'قلم پر (Quill)', 'Quill'], ['reed', '🎋', 'قلم نی', 'Reed'], ['inkbrush', '🖌', 'قلم‌موی مرکب', 'Ink brush'], ['wave', '🌊', 'قلم موج', 'Wave'], ['stamp', '🍂', 'قلم مهر (نقش‌چین)', 'Stamp pen'], ['lasso', '🫧', 'شکل آزاد توپر', 'Freeform fill'], ['shape', '△', 'اشکال هندسی', 'Shapes'], ['eraser', '🧽', 'پاک‌کن مسیر', 'Path eraser']];
++    FS.shapes.customList().forEach(function (c) { drawTools.splice(drawTools.length - 3, 0, [c.id, '✨', esc(c.fa), esc(c.en)]); });
+     $('tl1').innerHTML = tools.map(function (t) { return '<button class="b' + (ed.tool === t[0] ? ' on' : '') + '" data-t="' + t[0] + '">' + t[1] + ' ' + T(t[2], t[3]) + '</button>'; }).join('');
+     $('tl1b').innerHTML = drawTools.map(function (t) { return '<button class="b' + (ed.tool === t[0] ? ' on' : '') + '" data-t="' + t[0] + '">' + t[1] + ' ' + T(t[2], t[3]) + '</button>'; }).join('') +
+-      '<button class="b d" id="btnClearDraw">🗑 ' + T('پاک‌کردن طراحی', 'Clear drawing') + '</button>';
++      '<button class="b" id="btnNewPen">＋ ' + T('قلم شخصی', 'Custom pen') + '</button><button class="b d" id="btnClearDraw">🗑 ' + T('پاک‌کردن طراحی', 'Clear drawing') + '</button>';
+     function pickTool(name) {
+       ed.setTool(name);
+       document.querySelectorAll('#tl1 button,#tl1b button[data-t]').forEach(function (x) { x.classList.toggle('on', x.dataset.t === name); });
+@@ -449,6 +459,73 @@
+       if (!(await ask(T('همهٔ طراحی این گلیف پاک شود؟ (با ↶ برگشت‌پذیر است)', 'Clear the whole drawing of this glyph? (undo with ↶)')))) return;
+       if (ed.clearAll()) { updateEdHeader(); toast(T('طراحی پاک شد', 'Drawing cleared')); }
+     };
++    /* ---------- ۳.۰.۵: آیکن پیش‌نمایش هر قلم و ساخت قلم شخصی ---------- */
++    var penNames = {}; drawTools.forEach(function (t) { penNames[t[0]] = T(t[2], t[3]); });
++    function penIcon(btn) {
++      var k = btn.dataset.t; if (!k || !ed.isFree(k) || k === 'lasso') return;
++      var pv = FS.shapes.previewPath(k); if (!pv) return;
++      var lab = document.createElement('span'); lab.textContent = penNames[k] || k;
++      btn.innerHTML = '<svg class="pv" viewBox="' + pv.x + ' ' + pv.y + ' ' + pv.w + ' ' + pv.h + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="' + pv.d + '"/></svg> ';
++      btn.appendChild(lab);
++    }
++    setTimeout(function () { document.querySelectorAll('#tl1b button[data-t]').forEach(penIcon); }, 0);
++    function penButton(id, name) {
++      var bar = $('tl1b'), bt = bar.querySelector('button[data-t="' + id + '"]');
++      if (!bt) { bt = document.createElement('button'); bt.dataset.t = id; bt.onclick = function () { pickTool(id); }; bar.insertBefore(bt, bar.querySelector('button[data-t="lasso"]')); }
++      bt.className = 'b' + (ed.tool === id ? ' on' : ''); penNames[id] = name; bt.textContent = name; penIcon(bt);
++    }
++    $('btnNewPen').onclick = function () { profileEditor(null); };
++    function profileEditor(id) {
++      var cur = id ? FS.shapes.CUSTOM[id] : null, pts = cur ? cur.pts.map(function (a) { return [a[0], a[1]]; }) : FS.shapes.presetProfile('leaf'), sel = -1, drag = false;
++      var presets = [['leaf', 'برگ', 'Leaf'], ['blade', 'تیغه', 'Blade'], ['root', 'ریشه', 'Root'], ['swell', 'دوکی', 'Swell'], ['taper', 'مخروطی', 'Taper'], ['flare', 'گشاده‌سر', 'Flare']];
++      modal('<h3>' + (id ? T('ویرایش قلم شخصی', 'Edit custom pen') : T('ساخت قلم شخصی', 'New custom pen')) + '</h3>' +
++        '<div class="muted">' + T('محور افقی = طول خط (از ابتدا تا انتها)، محور عمودی = ضخامت. روی نمودار بزنید تا نقطه اضافه شود، نقطه‌ها را بکشید، و نقطهٔ انتخاب‌شده را با «حذف نقطه» پاک کنید. نقطهٔ اول و آخر فقط بالا و پایین می‌روند.', 'Horizontal = stroke length (start to end), vertical = width. Tap the graph to add a point, drag points, delete the selected one with “Delete point”. The first and last points only move up/down.') + '</div>' +
++        '<canvas id="pfC" width="600" height="240" style="width:100%;max-width:440px;height:auto;touch-action:none;border:1px solid #8886;border-radius:8px;display:block;margin:6px 0"></canvas>' +
++        '<div class="tools">' + presets.map(function (p) { return '<button class="b" data-pp="' + p[0] + '">' + T(p[1], p[2]) + '</button>'; }).join('') + '</div>' +
++        '<div class="row"><button class="b" id="pfDel">✖ ' + T('حذف نقطه', 'Delete point') + '</button><button class="b" id="pfMir">⇋ ' + T('قرینه', 'Mirror') + '</button><button class="b" id="pfRev">↔ ' + T('برعکس', 'Reverse') + '</button></div>' +
++        '<div class="pfpv" id="pfPv"></div>' +
++        '<label class="f">' + T('نام قلم', 'Pen name') + '<input id="pfName" maxlength="40" value="' + esc(cur ? cur.fa : '') + '"></label>' +
++        '<div class="row"><button class="b p" id="pfOk">' + T('ذخیره', 'Save') + '</button><button class="b" id="pfNo">' + T('انصراف', 'Cancel') + '</button></div>', function (b) {
++          var cv2 = b.querySelector('#pfC'), cx = cv2.getContext('2d'), W = cv2.width, H = cv2.height, pad = 24, hh = H / 2 - 18;
++          function X(t) { return pad + t * (W - 2 * pad); } function Y(w) { return H / 2 - w * hh; }
++          function wAt(t) { return FS.shapes.profileW(pts, t); }
++          function clamp2(v, a, c) { return Math.max(a, Math.min(c, v)); }
++          function paintPv() {
++            FS.shapes.CUSTOM.__pv = { fa: '', en: '', pts: pts }; var pv = FS.shapes.previewPath('__pv', {}, true), box = b.querySelector('#pfPv');
++            box.innerHTML = pv ? '<svg class="pv big" viewBox="' + pv.x + ' ' + pv.y + ' ' + pv.w + ' ' + pv.h + '" preserveAspectRatio="xMidYMid meet"><path d="' + pv.d + '"/></svg>' : '';
++          }
++          function paint() {
++            cx.clearRect(0, 0, W, H); cx.lineWidth = 1; cx.strokeStyle = 'rgba(128,128,128,.35)'; cx.beginPath(); cx.moveTo(X(0), H / 2); cx.lineTo(X(1), H / 2);
++            for (var g = 0; g <= 4; g++) { cx.moveTo(X(g / 4), 10); cx.lineTo(X(g / 4), H - 10); } cx.stroke();
++            cx.beginPath(); var i, t; for (i = 0; i <= 160; i++) { t = i / 160; i ? cx.lineTo(X(t), Y(wAt(t))) : cx.moveTo(X(t), Y(wAt(t))); }
++            for (i = 160; i >= 0; i--) { t = i / 160; cx.lineTo(X(t), H - Y(wAt(t))); } cx.closePath(); cx.fillStyle = 'rgba(47,133,90,.28)'; cx.fill(); cx.strokeStyle = '#2f855a'; cx.lineWidth = 2; cx.stroke();
++            pts.forEach(function (q, k) { cx.beginPath(); cx.arc(X(q[0]), Y(q[1]), 9, 0, 6.2832); cx.fillStyle = k === sel ? '#f59e0b' : '#fff'; cx.fill(); cx.lineWidth = 2; cx.strokeStyle = '#2f855a'; cx.stroke(); });
++            paintPv();
++          }
++          function pos(e) { var r = cv2.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; }
++          cv2.onpointerdown = function (e) {
++            var q = pos(e), best = -1, bd = 26, i; pts.forEach(function (p, k) { var d = Math.hypot(X(p[0]) - q.x, Y(p[1]) - q.y); if (d < bd) { bd = d; best = k; } });
++            if (best < 0) { var t = clamp2((q.x - pad) / (W - 2 * pad), 0.02, 0.98), w = clamp2(Math.abs(H / 2 - q.y) / hh, 0.03, 1); i = 1; while (i < pts.length - 1 && pts[i][0] < t) i++; pts.splice(i, 0, [t, w]); best = i; }
++            sel = best; drag = true; try { cv2.setPointerCapture(e.pointerId); } catch (x) { } paint(); e.preventDefault();
++          };
++          cv2.onpointermove = function (e) {
++            if (!drag || sel < 0) return; var q = pos(e), p = pts[sel]; p[1] = clamp2(Math.abs(H / 2 - q.y) / hh, 0.03, 1);
++            if (sel > 0 && sel < pts.length - 1) p[0] = clamp2((q.x - pad) / (W - 2 * pad), pts[sel - 1][0] + 0.02, pts[sel + 1][0] - 0.02); paint();
++          };
++          cv2.onpointerup = cv2.onpointercancel = function () { drag = false; };
++          b.querySelectorAll('button[data-pp]').forEach(function (x) { x.onclick = function () { pts = FS.shapes.presetProfile(x.dataset.pp); sel = -1; paint(); }; });
++          b.querySelector('#pfDel').onclick = function () { if (sel > 0 && sel < pts.length - 1 && pts.length > 2) { pts.splice(sel, 1); sel = -1; paint(); } else toast(T('نقطهٔ میانی را انتخاب کنید', 'Select a middle point')); };
++          b.querySelector('#pfMir').onclick = function () { var left = pts.filter(function (p) { return p[0] < 0.49; }), mid = [0.5, wAt(0.5)]; pts = left.concat([mid], left.slice().reverse().map(function (p) { return [1 - p[0], p[1]]; })); sel = -1; paint(); };
++          b.querySelector('#pfRev').onclick = function () { pts = pts.map(function (p) { return [1 - p[0], p[1]]; }).reverse(); sel = -1; paint(); };
++          b.querySelector('#pfNo').onclick = function () { delete FS.shapes.CUSTOM.__pv; closeModal(); };
++          b.querySelector('#pfOk').onclick = function () {
++            var name = b.querySelector('#pfName').value.trim() || T('قلم شخصی', 'Custom pen'), nid = id || 'cp_' + Date.now().toString(36);
++            var clean = pts.map(function (p) { return [Math.round(p[0] * 1000) / 1000, Math.round(p[1] * 100) / 100]; }); clean[0][0] = 0; clean[clean.length - 1][0] = 1;
++            FS.shapes.setCustom(nid, { fa: name, en: name, pts: clean }); delete FS.shapes.CUSTOM.__pv; saveCustoms(); closeModal(); penButton(nid, name); pickTool(nid); toast(T('قلم ذخیره شد', 'Pen saved'));
++          };
++          paint();
++        });
++    }
+     function toolOptions() {
+       var box = $('tl3'), t = ed.tool, defS = ed.defSize();
+       if (!(ed.isFree(t) || t === 'shape' || t === 'eraser')) { box.hidden = true; box.innerHTML = ''; return; }
+@@ -468,8 +545,24 @@
+           h += '<label class="chk"><input type="checkbox" id="boOU"' + (ed.brush.overUnder !== false ? ' checked' : '') + '> ' + T('عبور از روی/زیر هم (خط پایینی بریده شود)', 'Over/under crossings (cut the lower line)') + '</label>';
+           h += slider('boGap', T('فاصلهٔ زیرگذر', 'Under-pass gap'), 0, Math.max(4, Math.round((ed.brush.size || defS) * 0.3)), ed.brush.gap != null ? ed.brush.gap : Math.round((ed.brush.size || defS) * 0.14));
+         }
++        if (t === 'stamp') {
++          var sp = stampDef();
++          h += '<div class="tools">' + FS.shapes.STAMP_MOTIFS.map(function (m) { return '<button class="b' + (sp.motif === m[0] ? ' on' : '') + '" data-mo="' + m[0] + '">' + m[1] + ' ' + T(m[2], m[3]) + '</button>'; }).join('') + '</div>';
++          h += slider('stGap', T('فاصلهٔ موتیف‌ها %', 'Spacing %'), 40, 300, sp.gap) + slider('stSc', T('اندازهٔ موتیف %', 'Motif size %'), 30, 250, sp.scale) + slider('stRot', T('زاویه نسبت به خط °', 'Angle to the line °'), 0, 90, sp.rot) + slider('stJit', T('تنوع اندازه و زاویه %', 'Size/angle variation %'), 0, 40, sp.jit);
++          h += '<label class="chk"><input type="checkbox" id="stAlt"' + (sp.alt ? ' checked' : '') + '> ' + T('یک‌درمیان دو طرف خط', 'Alternate sides') + '</label>';
++          h += '<label class="chk"><input type="checkbox" id="stStem"' + (sp.stem ? ' checked' : '') + '> ' + T('ساقهٔ اصلی (خط نازک زیر موتیف‌ها)', 'Main stem (thin line under the motifs)') + '</label>';
++        }
++        if (t !== 'lasso' && t !== 'stamp') {
++          ed.brush.roughs = ed.brush.roughs || {};
++          h += slider('boRough', T('زبری لبه %', 'Edge roughness %'), 0, 100, ed.brush.roughs[t] != null ? ed.brush.roughs[t] : Math.round((FS.shapes.ROUGH0[t] || 0) * 100));
++        }
++        h += slider('boSimp', T('ساده‌سازی نقاط (۰ = خاموش)', 'Point simplification (0 = off)'), 0, 10, ed.brush.simplify == null ? 2 : ed.brush.simplify);
++        h += '<label class="chk"><input type="checkbox" id="boCurve"' + (ed.brush.curve !== false ? ' checked' : '') + '> ' + T('تبدیل لبه‌ها به منحنی (نقطهٔ کمتر)', 'Fit curves (fewer points)') + '</label>';
++        if (t.indexOf('cp_') === 0 && FS.shapes.CUSTOM[t]) h += '<div class="row"><button class="b" id="cpEdit">✎ ' + T('ویرایش پروفیل', 'Edit profile') + '</button><button class="b d" id="cpDel">🗑 ' + T('حذف این قلم', 'Delete this pen') + '</button></div>';
+         h += '<label class="chk"><input type="checkbox" id="boMerge"' + (ed.brush.merge ? ' checked' : '') + '> ' + T('ادغام خودکار با طرح‌های قبلی (حذف همپوشانی)', 'Auto-merge with existing outlines') + '</label>';
+         h += '<div class="muted">' + (t === 'lasso' ? T('دور شکل مورد نظر را با انگشت بکشید؛ مسیر خودکار بسته و پر می‌شود.', 'Draw around a shape; it closes and fills automatically.') : (NB ? T('قلم نوک‌پهن: ضخامت خط به جهت حرکت نسبت به زاویهٔ نوک بستگی دارد؛ هر جاروب یک‌پارچه و بدون حذف طرح ساخته می‌شود.', 'Broad-nib pen: stroke width depends on movement relative to the nib angle; each sweep is built as a clean solid outline.') + ({ monoline: T(' تک‌ضخامت گرد: ضخامت یکنواخت با سر گرد؛ مناسب فونت‌های سن‌سریف و گرد.', ' Monoline: uniform width with round ends; ideal for sans and rounded fonts.'), oval: T(' بیضوی: برای سریف‌های انسان‌گرا (Humanist / Garamond).', ' Oval: for humanist / oldstyle serifs.'), blackletter: T(' گوتیک: نوک پهن و زاویه‌دار برای حروف شکسته.', ' Blackletter: broad angled nib for textura / fraktur.'), kufic: T(' کوفی: افقی‌ها ضخیم، عمودی‌ها نازک.', ' Kufic: thick horizontals, thin verticals.'), diwani: T(' دیوانی: نوک گرد با زاویهٔ تند.', ' Diwani: rounded nib at a steep angle.'), shekasteh: T(' شکسته: نوک بسیار باریک و تند.', ' Shekasteh: very fine, steep nib.'), quill: T(' پر: نوک باریک و زاویه‌دار برای خط‌های ظریف و موی‌نازک.', ' Quill: fine angled nib for delicate hairlines.'), reed: T(' نی: نوک تخت و نسبتاً پهن، حالت قلم‌نی سنتی.', ' Reed: broad flat nib like a traditional reed pen.') }[t] || '') : t === 'pointed' ? T('قلم نوک‌تیز: کشیدن رو به پایین ضخیم، رو به بالا نازک (یا با فشار قلم).', 'Pointed pen: downstrokes thick, upstrokes thin (or pen pressure).') : t === 'taper' ? T('قلم مخروطی: از نازک شروع و به‌تدریج ضخیم می‌شود.', 'Taper: starts thin and grows thicker.') : t === 'hollow' ? T('قلم دوسر: خط توخالی (قاب) می‌کشد؛ ضخامت قلم = ضخامت کل قاب. وقتی از روی خط قبلی (یا روی خودش) رد شوید، خط بالایی کامل می‌ماند و خط زیرین در محل عبور بریده می‌شود تا عبور دیده شود.', 'Double-line pen: draws a hollow outlined stroke. Crossing an earlier line (or itself) keeps the top line whole and cuts the lower one so the crossing is visible.') : t === 'inline' ? T('قلم این‌لاین: خط توپر با شکاف باریک در وسط (سبک نمایشی). عبور از روی هم مثل قلم دوسر است.', 'Inline pen: a solid stroke with a thin channel down the middle. Crossings behave like the double-line pen.') : t === 'swell' ? T('دوکی: از نازک شروع، وسط ضخیم، و دوباره نازک می‌شود (Lens/Swell).', 'Swell: thin at both ends, full in the middle.') : t === 'flare' ? T('گشاده‌سر: دو سر باز و وسط باریک (مثل Optima / گلیفیک).', 'Flare: wide ends, narrow waist (Optima / glyphic style).') : t === 'leaf' ? T('برگ: از نازک شروع، نزدیک یک‌سوم مسیر به بیشترین ضخامت می‌رسد و دوباره نوک‌تیز می‌شود.', 'Leaf: starts thin, swells near the first third and tapers to a point.') : t === 'blade' ? T('تیغهٔ سبز: ته ضخیم و به‌تدریج نوک‌تیز، مثل برگ علف.', 'Grass blade: thick base tapering to a sharp tip.') : t === 'twig' ? T('شاخه: ضخامت با نوسان آرام و نامنظم کم می‌شود و انتها نازک است.', 'Twig: gently irregular width that thins toward a fine end.') : t === 'root' ? T('ریشه: شروع ضخیم، افت سریع و دنبالهٔ نازک با لرزش جزئی.', 'Root: heavy start, quick falloff and a thin trailing hair with slight wobble.') : t === 'inkbrush' ? T('قلم‌موی مرکب: حملهٔ سریع، بدنهٔ پرفشار و پایان خشک؛ به فشار/سرعت حساس است.', 'Ink brush: fast attack, full body and a dry-brush exit; responds to pressure/speed.') : t === 'wave' ? T('موج: ضخامت روی طول مسیر به‌صورت موج تغییر می‌کند.', 'Wave: width oscillates along the stroke.') : t === 'wedge' ? T('گوه‌ای: سر ضخیم و پایان نوک‌تیز، شبیه میخ خط میخی.', 'Wedge: heavy head tapering to a point, like a cuneiform stroke.') : T('با انگشت یا قلم بکشید، نیازی به گذاشتن نقطه نیست. روی اسکرین قلم، فشار هم اثر دارد (قلم‌مو).', 'Just draw — no points needed. Pen pressure is used by the brush.'))) + '</div>';
++        if (t === 'stamp') h += '<div class="muted">' + T('قلم مهر: روی مسیر شما برگ، گلبرگ، خار و… می‌چیند؛ با یک ضربهٔ کوتاه فقط یک موتیف گذاشته می‌شود. خروجی یک‌پارچه و قابل ویرایش است.', 'Stamp pen: lays leaves, petals, thorns… along your path; a short tap places a single motif. The result is merged and editable.') + '</div>';
++        else if (t.indexOf('cp_') === 0) h += '<div class="muted">' + T('قلم شخصی: ضخامت از ابتدا تا انتهای هر خط طبق پروفیلی که کشیده‌اید تغییر می‌کند.', 'Custom pen: the width follows your profile from the start to the end of each stroke.') + '</div>';
+       } else if (t === 'shape') {
+         h += '<div class="tools">' + FS.shapes.TYPES.map(function (s2) { return '<button class="b' + (ed.shape.type === s2[0] ? ' on' : '') + '" data-sh="' + s2[0] + '">' + s2[1] + ' ' + T(s2[2], s2[3]) + '</button>'; }).join('') + '</div>';
+         var st = ed.shape.type;
+@@ -488,6 +581,17 @@
+       bind('boSize', function (v) { ed.brush.size = v; }); bind('boSm', function (v) { ed.brush.smooth = v; }); bind('boAng', function (v) { ed.brush.angles = ed.brush.angles || {}; ed.brush.angles[t] = v; if (t === 'calli') ed.brush.angle = v; }); bind('boRat', function (v) { ed.brush.ratios = ed.brush.ratios || {}; ed.brush.ratios[t] = v / 100; }); bind('boMerge', function (v) { ed.brush.merge = v; }); bind('boOU', function (v) { ed.brush.overUnder = v; }); bind('boGap', function (v) { ed.brush.gap = v; });
+       bind('boThick', function (v) { if (t === 'shape') ed.shape.thick = v; }); bind('boHollow', function (v) { ed.shape.hollow = v; }); bind('boSquare', function (v) { ed.shape.square = v; });
+       bind('boSides', function (v) { ed.shape.sides = v; }); bind('boRound', function (v) { ed.shape.round = v; });
++      bind('boRough', function (v) { ed.brush.roughs = ed.brush.roughs || {}; ed.brush.roughs[t] = v; savePrefs(); });
++      bind('boSimp', function (v) { ed.brush.simplify = v; savePrefs(); }); bind('boCurve', function (v) { ed.brush.curve = v; savePrefs(); });
++      bind('stGap', function (v) { stampDef().gap = v; savePrefs(); }); bind('stSc', function (v) { stampDef().scale = v; savePrefs(); }); bind('stRot', function (v) { stampDef().rot = v; savePrefs(); }); bind('stJit', function (v) { stampDef().jit = v; savePrefs(); });
++      bind('stAlt', function (v) { stampDef().alt = v; savePrefs(); }); bind('stStem', function (v) { stampDef().stem = v; savePrefs(); });
++      box.querySelectorAll('button[data-mo]').forEach(function (b) { b.onclick = function () { stampDef().motif = b.dataset.mo; savePrefs(); toolOptions(); }; });
++      var cpE = box.querySelector('#cpEdit'), cpD = box.querySelector('#cpDel');
++      if (cpE) cpE.onclick = function () { profileEditor(t); };
++      if (cpD) cpD.onclick = async function () {
++        if (!(await ask(T('این قلم شخصی حذف شود؟', 'Delete this custom pen?')))) return;
++        FS.shapes.removeCustom(t); saveCustoms(); var bt = $('tl1b').querySelector('button[data-t="' + t + '"]'); if (bt) bt.remove(); pickTool('pencil'); toast(T('قلم حذف شد', 'Pen deleted'));
++      };
+       box.querySelectorAll('button[data-sh]').forEach(function (b) { b.onclick = function () { ed.shape.type = b.dataset.sh; toolOptions(); }; });
+     }
+     function tg(id, label, get, set) { var b = document.createElement('button'); b.className = 'b' + (get() ? ' on' : ''); b.textContent = label; b.onclick = function () { set(!get()); b.classList.toggle('on', get()); ed.draw(); }; $('tl2').appendChild(b); }
+diff -ru fs_304/web/js/editor.js fs/web/js/editor.js
+--- fs_304/web/js/editor.js	2026-12-09 00:00:00.000000000 +0000
++++ fs/web/js/editor.js	2026-12-09 09:53:02.733899821 +0000
+@@ -203,7 +203,7 @@
+   /* ---------- طراحی آزاد، اشکال هندسی و پاک‌کن ---------- */
+   var FREE = { pencil: 1, brush: 1, calli: 1, lasso: 1 };
+   if (FS.shapes) Object.keys(FS.shapes.NIBS || {}).concat(Object.keys(FS.shapes.RIBBON_PENS || {})).forEach(function (k) { FREE[k] = 1; }); /* قلم‌های نوک‌پهن و نواری */
+-  P.isFree = function (t) { return !!FREE[t]; };
++  P.isFree = function (t) { return !!FREE[t] || !!(FS.shapes && FS.shapes.isPen && FS.shapes.isPen(t)); }; /* قلم‌های شخصی و مهر در زمان اجرا ثبت می‌شوند */
+   P.defSize = function () { var f = this.font(); return Math.round((f ? f.upm : 1000) * 0.06); };
+   P.fpt = function (e, px, py) {
+     var pr = (e.pointerType === 'pen' && e.pressure > 0) ? e.pressure : null;
+@@ -216,7 +216,7 @@
+   P.strokeOpts = function () {
+     var b = this.brush, f = this.font();
+     var ang = b.angles && b.angles[this.tool], rat = b.ratios && b.ratios[this.tool];
+-    return { kind: this.tool, size: b.size || this.defSize(), smooth: b.smooth, angle: ang != null ? ang : (this.tool === 'calli' ? b.angle : undefined), ratio: rat != null ? rat : undefined, overUnder: b.overUnder !== false, gap: b.gap != null ? b.gap : undefined };
++    return { kind: this.tool, size: b.size || this.defSize(), smooth: b.smooth, angle: ang != null ? ang : (this.tool === 'calli' ? b.angle : undefined), ratio: rat != null ? rat : undefined, overUnder: b.overUnder !== false, gap: b.gap != null ? b.gap : undefined, rough: b.roughs && b.roughs[this.tool] != null ? b.roughs[this.tool] / 100 : undefined, stamp: this.tool === 'stamp' ? b.stamp : undefined };
+   };
+   P.shapeRect = function () {
+     var q = this.sh; if (!q) return null;
+@@ -259,9 +259,12 @@
+     var g = this.glyph(); if (!g || !pts || !pts.length || !FS.shapes) { this.draw(); return; }
+     var cs = FS.shapes.stroke(pts, this.strokeOpts());
+     if (!cs.length) { this.draw(); return; }
+-    if (cs.length > 1 && FS.shapes.NIBS && FS.shapes.NIBS[this.tool]) { /* جاروب نوک: ابتدا پوسته‌های همپوشان یک‌پارچه شوند */
++    if (cs.length > 1 && ((FS.shapes.NIBS && FS.shapes.NIBS[this.tool]) || this.tool === 'stamp')) { /* جاروب نوک: ابتدا پوسته‌های همپوشان یک‌پارچه شوند */
+       var U = root.StudioUltraPlus; if (U && U.removeOverlapGlyph) { var tmp = { name: 'stroke', contours: cs }; try { var rr = U.removeOverlapGlyph(tmp, {}); if (rr.status === 'fixed' && tmp.contours.length) cs = tmp.contours; } catch (e) { } }
+     }
++    /* ۳.۰.۵: ساده‌سازی نقاط (پس از یک‌پارچه‌شدن پوسته‌ها)؛ سطح ۰ = خاموش. خطا حداکثر حدود tol واحد فونت است */
++    var simL = this.brush.simplify == null ? 2 : this.brush.simplify;
++    if (simL > 0 && FS.shapes.simplify) { var fU = this.font(), upm = fU && fU.upm ? fU.upm : 1000; try { cs = FS.shapes.simplify(cs, { tol: simL * upm / 2000, curve: this.brush.curve !== false }); } catch (e) { } }
+     var ring = this.tool === 'hollow' || this.tool === 'inline';
+     var ou = !!(cs.body && cs.body.length && this.brush.overUnder !== false && ring);
+     this.begin(); if (ou) this.knockOut(g, cs.body);
+diff -ru fs_304/web/js/shapes.js fs/web/js/shapes.js
+--- fs_304/web/js/shapes.js	2026-12-09 00:00:00.000000000 +0000
++++ fs/web/js/shapes.js	2026-12-09 15:28:16.714482547 +0000
+@@ -207,7 +207,8 @@
+   var RIBBON_PENS = { pointed: { fa: 'نوک‌تیز', en: 'Pointed pen' }, taper: { fa: 'مخروطی', en: 'Taper' }, hollow: { fa: 'دوسر (توخالی)', en: 'Double-line (hollow)' },
+     swell: { fa: 'دوکی', en: 'Swell (lens)' }, flare: { fa: 'گشاده‌سر', en: 'Flare' }, wedge: { fa: 'گوه‌ای (میخی)', en: 'Wedge' }, inline: { fa: 'این‌لاین', en: 'Inline' },
+     leaf: { fa: 'برگ', en: 'Leaf' }, blade: { fa: 'تیغهٔ سبز', en: 'Grass blade' }, twig: { fa: 'شاخه', en: 'Twig' }, root: { fa: 'ریشه', en: 'Root' },
+-    inkbrush: { fa: 'قلم‌موی مرکب', en: 'Ink brush' }, wave: { fa: 'موج', en: 'Wave' } };
++    inkbrush: { fa: 'قلم‌موی مرکب', en: 'Ink brush' }, wave: { fa: 'موج', en: 'Wave' },
++    stamp: { fa: 'قلم مهر (نقش‌چین)', en: 'Stamp pen' } };
+   function nibPoly(L, T, aDeg, shape) { /* چندضلعی محدب نوک حول مبدأ */
+     var a = aDeg * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), pts = [], hl = L / 2, ht = Math.max(0.5, T / 2), k;
+     function add(x, y) { pts.push({ x: x * ca - y * sa, y: x * sa + y * ca }); }
+@@ -318,6 +319,205 @@
+     return Math.max(0.1, (0.65 + 0.35 * Math.sin(2 * Math.PI * s / (size * 3.2) + ph)) * e);
+   }
+ 
++  /* ---------- ۳.۰.۵: ابزارهای مشترک قلم‌ها ----------
++     noise1: نوفهٔ قطعی (بدون Math.random) برای زبری لبه؛ roughenPath: لرزش جانبی مسیر؛
++     simplify: ساده‌سازی نقاط و تبدیل به منحنی درجه‌دو با خطای محدود؛ stampContours: قلم مهر؛
++     CUSTOM/profileW: قلم‌های شخصی با پروفیل ضخامت؛ previewPath: نمونهٔ کوچک هر قلم برای دکمه. */
++  function noise1(s, size, ph) {
++    return 0.5 * Math.sin(s / (size * 0.5) + ph) + 0.35 * Math.sin(s / (size * 0.2) + 2.3 * ph + 1) + 0.15 * Math.sin(s / (size * 0.11) + 4.1 * ph + 2);
++  }
++  var ROUGH0 = { twig: 0.3, root: 0.2, reed: 0.25 }; /* زبری پیش‌فرض (۰..۱) */
++  function phaseOf(p) { return (p.x * 0.013 + p.y * 0.017) % 6.2832; }
++  function roughenPath(rs, size, rough) {
++    var n = rs.length; if (n < 3 || !(rough > 0)) return rs;
++    var ph = phaseOf(rs[0]) + 1.7, cum = [0], i;
++    for (i = 1; i < n; i++) cum.push(cum[i - 1] + dist(rs[i], rs[i - 1]));
++    var Lr = cum[n - 1], amp = size * 0.08 * rough;
++    return rs.map(function (p, i) {
++      var a = rs[Math.max(0, i - 1)], b = rs[Math.min(n - 1, i + 1)], dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1;
++      var e = Math.min(1, cum[i] / (size * 0.6), (Lr - cum[i]) / (size * 0.6)), off = amp * noise1(cum[i], size, ph) * e; /* سر و ته ثابت می‌ماند */
++      return { x: p.x - dy / l * off, y: p.y + dx / l * off, w: p.w };
++    });
++  }
++
++  /* --- ساده‌سازی: فقط کانتورهای «همه روی‌منحنی» (چندضلعی‌های جاروب نوک) --- */
++  function allOn(c) { for (var i = 0; i < c.length; i++) if (!c[i].on) return false; return true; }
++  function lineDist(p, a, b) { var dx = b.x - a.x, dy = b.y - a.y, l2 = dx * dx + dy * dy; if (l2 < 1e-9) return dist(p, a); return Math.abs((p.x - a.x) * dy - (p.y - a.y) * dx) / Math.sqrt(l2); }
++  function fitRun(pts, a, b, tol, curve, out) { /* از pts[a] تا pts[b) را می‌سازد؛ نقطهٔ b را فراخوان بعدی می‌نویسد */
++    var A = pts[a], B = pts[b], i, worst = -1, wd = 0;
++    for (i = a + 1; i < b; i++) { var d = lineDist(pts[i], A, B); if (d > wd) { wd = d; worst = i; } }
++    if (wd <= tol || b - a < 2) { out.push(P(A.x, A.y, true)); return; }
++    if (curve && b - a >= 3) { /* یک بزیهٔ درجه‌دو؛ نقطهٔ کنترل با کمترین مربعات روی پارامتر طول‌کمان */
++      var cum = [0]; for (i = a + 1; i <= b; i++) cum.push(cum[cum.length - 1] + dist(pts[i], pts[i - 1]));
++      var Lc = cum[cum.length - 1];
++      if (Lc > 1e-6) {
++        var nx = 0, ny = 0, dd = 0, t, u, w;
++        for (i = a + 1; i < b; i++) { t = cum[i - a] / Lc; u = 1 - t; w = 2 * t * u; nx += w * (pts[i].x - u * u * A.x - t * t * B.x); ny += w * (pts[i].y - u * u * A.y - t * t * B.y); dd += w * w; }
++        if (dd > 1e-9) {
++          var C = { x: nx / dd, y: ny / dd }, me = 0, mi = -1;
++          for (i = a + 1; i < b; i++) { t = cum[i - a] / Lc; u = 1 - t; var e = Math.hypot(pts[i].x - (u * u * A.x + 2 * t * u * C.x + t * t * B.x), pts[i].y - (u * u * A.y + 2 * t * u * C.y + t * t * B.y)); if (e > me) { me = e; mi = i; } }
++          if (me <= tol) { out.push(P(A.x, A.y, true)); out.push(P(C.x, C.y, false)); return; }
++          if (mi > a && mi < b) worst = mi;
++        }
++      }
++    }
++    fitRun(pts, a, worst, tol, curve, out); fitRun(pts, worst, b, tol, curve, out);
++  }
++  function simplifyContour(c, tol, curve) {
++    var n = c.length; if (n < 8 || !allOn(c)) return c;
++    var sp = Math.max(tol * 1.2, 1.5), dn = [], a0, l0, m0, z, w; /* نقطه‌چینی لبه‌های بلند تا برازش بین رأس‌ها قوس نزند */
++    for (z = 0; z < n; z++) { a0 = c[z]; w = c[(z + 1) % n]; dn.push(a0); l0 = dist(a0, w); m0 = Math.floor(l0 / sp); for (var y = 1; y < m0; y++) dn.push({ x: a0.x + (w.x - a0.x) * y / m0, y: a0.y + (w.y - a0.y) * y / m0, on: true }); }
++    c = dn; n = c.length;
++    var cum = [0], i, j, k, q;
++    for (i = 1; i <= n; i++) cum.push(cum[i - 1] + dist(c[i % n], c[i - 1]));
++    var per = cum[n], R = Math.max(6, tol * 4), ang = [];
++    for (i = 0; i < n; i++) { /* زاویهٔ چرخش در پنجرهٔ R (برای یافتن گوشه‌های واقعی) */
++      var d = 0; j = i; while (d < R && j - i < n / 2) { d += dist(c[(j + 1) % n], c[j % n]); j++; }
++      d = 0; k = i; while (d < R && i - k < n / 2) { d += dist(c[((k - 1) % n + n) % n], c[((k % n) + n) % n]); k--; }
++      var f = c[j % n], bk = c[((k % n) + n) % n], v1x = c[i].x - bk.x, v1y = c[i].y - bk.y, v2x = f.x - c[i].x, v2y = f.y - c[i].y, l1 = Math.hypot(v1x, v1y), l2 = Math.hypot(v2x, v2y);
++      ang.push(l1 < 1e-6 || l2 < 1e-6 ? 0 : Math.acos(clamp((v1x * v2x + v1y * v2y) / (l1 * l2), -1, 1)));
++    }
++    var order = []; for (i = 0; i < n; i++) if (ang[i] > 0.87) order.push(i);
++    order.sort(function (a, b) { return ang[b] - ang[a]; });
++    var corners = [];
++    order.forEach(function (ix) {
++      for (var z = 0; z < corners.length; z++) { var dd = Math.abs(cum[ix] - cum[corners[z]]); if (Math.min(dd, per - dd) < R) return; }
++      corners.push(ix);
++    });
++    function far(ix) { var bi = 0, bd = -1; for (var z = 0; z < n; z++) { var dz = dist(c[z], c[ix]); if (dz > bd) { bd = dz; bi = z; } } return bi; }
++    if (corners.length === 0) { corners = [0, far(0)]; } else if (corners.length === 1) corners.push(far(corners[0]));
++    corners.sort(function (a, b) { return a - b; });
++    var out = [];
++    for (q = 0; q < corners.length; q++) {
++      var s0 = corners[q], e0 = corners[(q + 1) % corners.length], run = [c[s0]], ix = s0;
++      while (ix !== e0) { ix = (ix + 1) % n; run.push(c[ix]); }
++      fitRun(run, 0, run.length - 1, tol, curve, out);
++    }
++    if (out.length < 3) return c;
++    return out.map(function (p) { return { x: Math.round(p.x), y: Math.round(p.y), on: p.on }; });
++  }
++  function flattenContour(c) { /* کانتور TrueType (روی/خارج منحنی) → چندضلعی متراکم همه‌روی‌منحنی */
++    var n = c.length, s = -1, i, out = [], cur, seq = [];
++    for (i = 0; i < n; i++) if (c[i].on) { s = i; break; }
++    if (s < 0) { c = [{ x: (c[n - 1].x + c[0].x) / 2, y: (c[n - 1].y + c[0].y) / 2, on: true }].concat(c); n = c.length; s = 0; }
++    for (i = 0; i <= n; i++) seq.push(c[(s + i) % n]);
++    cur = seq[0]; out.push({ x: cur.x, y: cur.y, on: true });
++    for (i = 1; i < seq.length; i++) {
++      var p = seq[i];
++      if (p.on) { out.push({ x: p.x, y: p.y, on: true }); cur = p; }
++      else {
++        var nx = seq[i + 1], e = nx.on ? nx : { x: (p.x + nx.x) / 2, y: (p.y + nx.y) / 2 };
++        for (var k = 1; k <= 6; k++) { var t = k / 6, u = 1 - t; out.push({ x: u * u * cur.x + 2 * t * u * p.x + t * t * e.x, y: u * u * cur.y + 2 * t * u * p.y + t * t * e.y, on: true }); }
++        cur = e; if (nx.on) i++;
++      }
++    }
++    out.pop(); /* نقطهٔ بستن تکراری است */
++    return out;
++  }
++  function simplify(cs, o) {
++    o = o || {}; var tol = o.tol == null ? 1 : o.tol; if (!(tol > 0)) return cs;
++    var out = cs.map(function (c) {
++      if (allOn(c)) { var r = simplifyContour(c, tol, o.curve !== false); return r.length >= 3 ? r : c; }
++      if (c.length < 12 || o.curve === false) return c; /* منحنی‌های کوچک (برگ/نقطهٔ مهر) دست‌نخورده می‌مانند */
++      var f = simplifyContour(flattenContour(c), tol, true); return (f.length >= 3 && f.length < c.length * 0.8) ? f : c;
++    });
++    if (cs.body) out.body = cs.body;
++    return out;
++  }
++
++  /* --- قلم مهر: موتیف‌ها روی مسیر چیده می‌شوند --- */
++  var STAMP_MOTIFS = [['leaf', '🍃', 'برگ', 'Leaf'], ['petal', '🌸', 'گلبرگ', 'Petal'], ['thorn', '🌵', 'خار', 'Thorn'], ['seed', '🫘', 'دانه', 'Seed'], ['dot', '⚫', 'نقطه', 'Dot'], ['diamond', '◆', 'لوزی', 'Diamond']];
++  var CENTERED = { dot: 1, diamond: 1 };
++  function motifPoly(m, L) { /* مختصات محلی: پایه در (0,0)، نوک در (L,0) */
++    if (m === 'leaf') return [P(0, 0, 1), P(L * 0.5, L * 0.5, 0), P(L, 0, 1), P(L * 0.5, -L * 0.5, 0)];
++    if (m === 'petal') return [P(0, 0, 1), P(L * 0.45, L * 0.85, 0), P(L, 0, 1), P(L * 0.45, -L * 0.85, 0)];
++    if (m === 'thorn') { var h = L * 0.22; return [P(0, -h, 1), P(L * 0.55, -h * 0.2, 0), P(L, 0, 1), P(L * 0.55, h * 0.2, 0), P(0, h, 1)]; }
++    if (m === 'seed') return ellipse(L / 2, 0, L / 2, L * 0.28);
++    if (m === 'dot') return ellipse(L / 2, 0, L / 2, L / 2);
++    return [P(0, 0, 1), P(L / 2, L * 0.3, 1), P(L, 0, 1), P(L / 2, -L * 0.3, 1)];
++  }
++  function stampContours(rs, tg, cum, size, o) {
++    var st = o.stamp || {}, motif = st.motif || 'leaf', gap = (st.gap == null ? 110 : st.gap) / 100, sc = (st.scale == null ? 100 : st.scale) / 100,
++      rot = (st.rot == null ? 40 : st.rot) * Math.PI / 180, jit = (st.jit == null ? 12 : st.jit) / 100, alt = st.alt !== false, stem = st.stem !== false;
++    var n = rs.length, Lr = cum[n - 1], Lm = size * sc, step = Math.max(size * 0.25, size * gap), stemH = Math.max(1, size * 0.06), out = [], k, ph = phaseOf(rs[0]);
++    function at(s) {
++      var j = 1; while (j < n - 1 && cum[j] < s) j++;
++      var s0 = cum[j - 1], sg = (cum[j] - s0) || 1, t = clamp((s - s0) / sg, 0, 1), a = rs[j - 1], b = rs[j];
++      var tx = tg[j - 1].x + (tg[j].x - tg[j - 1].x) * t, ty = tg[j - 1].y + (tg[j].y - tg[j - 1].y) * t, l = Math.hypot(tx, ty) || 1;
++      return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, tx: tx / l, ty: ty / l };
++    }
++    function hash(k, m) { var v = Math.sin(k * 78.233 + m * 12.9898 + ph) * 43758.5453; return v - Math.floor(v) - 0.5; }
++    if (stem && Lr > 1) out.push(rnd(orient(ribbonContour(rs, tg, rs.map(function () { return stemH; }), 1.08), true)));
++    for (k = 0; k * step <= Lr + 1e-6 && k < 400; k++) {
++      var q = at(Math.min(k * step, Lr)), centered = !!CENTERED[motif], side = alt ? (k % 2 ? -1 : 1) : 1;
++      var L2 = Math.max(2, Lm * (1 + jit * 2 * hash(k, 1))), th = Math.atan2(q.ty, q.tx) + (centered ? 0 : side * (rot + jit * 0.6 * hash(k, 2)));
++      var base = (stem && !centered) ? stemH * 0.6 * side : 0, ox = q.x - q.ty * base, oy = q.y + q.tx * base, ca = Math.cos(th), sa = Math.sin(th), sh = centered ? -L2 / 2 : 0;
++      out.push(rnd(orient(motifPoly(motif, L2).map(function (p) { var lx = p.x + sh, ly = p.y; return P(ox + lx * ca - ly * sa, oy + lx * sa + ly * ca, p.on); }), true)));
++    }
++    return out;
++  }
++  function stampTap(x, y, o, size) {
++    var o2 = { stamp: {} }, s = o.stamp || {}; for (var k in s) o2.stamp[k] = s[k]; o2.stamp.stem = false;
++    return stampContours([{ x: x, y: y, w: 1 }, { x: x + 1, y: y, w: 1 }], [{ x: 1, y: 0 }, { x: 1, y: 0 }], [0, 1], size, o2);
++  }
++
++  /* --- قلم شخصی: پروفیل ضخامت [[t,w],…] با درون‌یابی هرمیت --- */
++  var CUSTOM = {};
++  function profileW(pts, t) {
++    var n = pts.length; if (!n) return 1; if (t <= pts[0][0]) return pts[0][1]; if (t >= pts[n - 1][0]) return pts[n - 1][1];
++    var i = 1; while (i < n - 1 && pts[i][0] < t) i++;
++    function slope(j) { var a = Math.max(0, j - 1), b = Math.min(n - 1, j + 1); return (pts[b][1] - pts[a][1]) / ((pts[b][0] - pts[a][0]) || 1e-6); }
++    var a0 = pts[i - 1], b0 = pts[i], h = (b0[0] - a0[0]) || 1e-6, u = (t - a0[0]) / h, u2 = u * u, u3 = u2 * u, m0 = slope(i - 1) * h, m1 = slope(i) * h;
++    var v = (2 * u3 - 3 * u2 + 1) * a0[1] + (u3 - 2 * u2 + u) * m0 + (-2 * u3 + 3 * u2) * b0[1] + (u3 - u2) * m1;
++    return clamp(v, 0.03, 1.2);
++  }
++  var PRESETS = {
++    leaf: function (t) { return Math.max(0.07, Math.pow(Math.sin(Math.PI * Math.pow(t, 0.65)), 0.9)); },
++    blade: function (t) { return 0.06 + 0.94 * Math.pow(1 - t, 0.8); },
++    root: function (t) { return 0.08 + 0.92 * Math.exp(-3.2 * t); },
++    swell: function (t) { return 0.1 + 0.9 * Math.sin(Math.PI * t); },
++    taper: function (t) { return 0.1 + 0.9 * t; },
++    flare: function (t) { return 0.38 + 0.62 * Math.pow(Math.abs(2 * t - 1), 1.5); }
++  };
++  function presetProfile(name) { var f = PRESETS[name] || PRESETS.leaf, out = []; for (var i = 0; i <= 8; i++) out.push([i / 8, Math.round(f(i / 8) * 100) / 100]); return out; }
++  function setCustom(id, def) { PV_CACHE = {}; CUSTOM[id] = { fa: def.fa, en: def.en || def.fa, pts: def.pts }; RIBBON_PENS[id] = { fa: def.fa, en: def.en || def.fa }; }
++  function removeCustom(id) { delete CUSTOM[id]; delete RIBBON_PENS[id]; }
++  function customList() { return Object.keys(CUSTOM).filter(function (k) { return k.indexOf('cp_') === 0; }).map(function (k) { return { id: k, fa: CUSTOM[k].fa, en: CUSTOM[k].en, pts: CUSTOM[k].pts }; }); }
++  function isPen(t) { return !!(NIBS[t] || RIBBON_PENS[t]); }
++
++  /* --- نمونهٔ کوچک هر قلم (برای آیکن دکمه) --- */
++  var PV_CACHE = {};
++  function contoursToPath(cs) {
++    var d = '', f = function (p) { return (Math.round(p.x * 10) / 10) + ',' + (Math.round(-p.y * 10) / 10); };
++    cs.forEach(function (c) {
++      var n = c.length; if (n < 3) return;
++      var s = -1, i, seq = [], start;
++      for (i = 0; i < n; i++) if (c[i].on) { s = i; break; }
++      if (s >= 0) { start = c[s]; for (i = 1; i <= n; i++) seq.push(c[(s + i) % n]); }
++      else { start = { x: (c[n - 1].x + c[0].x) / 2, y: (c[n - 1].y + c[0].y) / 2, on: true }; for (i = 0; i < n; i++) seq.push(c[i]); seq.push(start); }
++      d += 'M' + f(start);
++      for (i = 0; i < seq.length; i++) {
++        var p = seq[i];
++        if (p.on) d += 'L' + f(p);
++        else { var nx = seq[i + 1]; if (nx.on) { d += 'Q' + f(p) + ' ' + f(nx); i++; } else d += 'Q' + f(p) + ' ' + f({ x: (p.x + nx.x) / 2, y: (p.y + nx.y) / 2 }); }
++      }
++      d += 'Z';
++    });
++    return d;
++  }
++  function previewPath(kind, o, nocache) {
++    var key = kind + '|' + JSON.stringify(o || {}); if (!nocache && PV_CACHE[key]) return PV_CACHE[key];
++    var pts = [], i, oo = { kind: kind, size: 56, smooth: 2 }, k;
++    for (i = 0; i <= 26; i++) { var t = i / 26; pts.push({ x: t * 330, y: 36 * Math.sin(t * Math.PI * 1.6 - 0.4), p: 0.5, t: i * 12 }); }
++    for (k in (o || {})) oo[k] = o[k];
++    var cs; try { cs = stroke(pts, oo); } catch (e) { return null; }
++    if (!cs || !cs.length) return null;
++    var x0 = 1e18, y0 = 1e18, x1 = -1e18, y1 = -1e18;
++    cs.forEach(function (c) { c.forEach(function (p) { if (p.x < x0) x0 = p.x; if (p.x > x1) x1 = p.x; if (-p.y < y0) y0 = -p.y; if (-p.y > y1) y1 = -p.y; }); });
++    var r = { d: contoursToPath(cs), x: x0 - 4, y: y0 - 4, w: x1 - x0 + 8, h: y1 - y0 + 8 };
++    if (!nocache) PV_CACHE[key] = r; return r;
++  }
++
+   function dotShape(kind, x, y, h) { /* ضربهٔ کوتاه: دوسر/این‌لاین حلقه می‌دهد، بقیه دایرهٔ توپر */
+     var out = [rnd(orient(ellipse(x, y, h, h), true))];
+     if (kind === 'hollow' || kind === 'inline') { var hi = Math.max(1, h * (kind === 'inline' ? 0.2 : 0.5)); out.push(rnd(orient(ellipse(x, y, hi, hi), false))); }
+@@ -345,6 +545,7 @@
+     var cx = pts[0].x, cy = pts[0].y;
+     function nibDot(px, py) { var nb = NIBS[kind], Ln = size * nb.sz, poly = nibPoly(Ln, Math.max(1, Ln * (o.ratio == null ? nb.r : o.ratio)), o.angle == null ? nb.a : o.angle, nb.shape); return [rnd(orient(hull(poly.map(function (q) { return { x: px + q.x, y: py + q.y }; })).map(function (p) { return P(p.x, p.y, true); }), true))]; }
+     if (!closed && pts.length < 2) {
++      if (kind === 'stamp') return stampTap(cx, cy, o, size);
+       if (NIBS[kind]) return nibDot(cx, cy);
+       var h0 = size / 2 * (pts[0].w || 1); return dotShape(kind, cx, cy, h0);
+     }
+@@ -360,9 +561,11 @@
+       if (rp.length < 3) return [];
+       return [rnd(orient(rp.map(function (p) { return P(p.x, p.y, false); }), true))];
+     }
+-    if (L < size * 0.4) { var mid = pts[Math.floor(pts.length / 2)]; if (NIBS[kind]) return nibDot(mid.x, mid.y); var hh = size / 2; return dotShape(kind, mid.x, mid.y, hh); }
+-    var rs = NIBS[kind] ? resample(pts, Math.max(size * 0.15, L / 140), false) : resample(pts, Math.max(size * 0.4, L / 60), false), n = rs.length;
++    if (L < size * 0.4) { var mid = pts[Math.floor(pts.length / 2)]; if (kind === 'stamp') return stampTap(mid.x, mid.y, o, size); if (NIBS[kind]) return nibDot(mid.x, mid.y); var hh = size / 2; return dotShape(kind, mid.x, mid.y, hh); }
++    var rs = (NIBS[kind] || kind === 'stamp') ? resample(pts, Math.max(size * 0.15, L / 140), false) : resample(pts, Math.max(size * 0.4, L / 60), false), n = rs.length;
+     if (n < 2) return [];
++    var rough = o.rough != null ? clamp(o.rough, 0, 1) : (ROUGH0[kind] || 0); /* ۳.۰.۵: زبری لبه */
++    if (rough > 0 && kind !== 'stamp') rs = roughenPath(rs, size, rough);
+     /* مماس‌ها */
+     var tg = rs.map(function (p, i) {
+       var a = rs[Math.max(0, i - 1)], b = rs[Math.min(n - 1, i + 1)], dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1; return { x: dx / l, y: dy / l };
+@@ -370,6 +573,7 @@
+     if (loop) { var ax = tg[0].x + tg[n - 1].x, ay = tg[0].y + tg[n - 1].y, al = Math.hypot(ax, ay) || 1; tg[0] = tg[n - 1] = { x: ax / al, y: ay / al }; } /* مماس یکسان در درز حلقه */
+     var cum = [0]; for (var i = 1; i < n; i++) cum.push(cum[i - 1] + dist(rs[i], rs[i - 1]));
+     var Lr = cum[n - 1];
++    if (kind === 'stamp') return stampContours(rs, tg, cum, size, o);
+     /* قلم‌های نوک‌پهن: جاروب نوک (بدون وارونگی و بدون حذف طرح) */
+     if (NIBS[kind]) {
+       var nb = NIBS[kind], ang = o.angle == null ? nb.a : o.angle, ratio = o.ratio == null ? nb.r : o.ratio, Lnib = size * nb.sz;
+@@ -389,9 +593,11 @@
+       else if (kind === 'wedge') w = 1 - 0.92 * (Lr > 0 ? cum[i] / Lr : 0);
+       else if (kind === 'swell') w = 0.1 + 0.9 * Math.sin(Math.PI * (Lr > 0 ? cum[i] / Lr : 0.5));
+       else if (kind === 'flare') w = 0.38 + 0.62 * Math.pow(Math.abs(2 * (Lr > 0 ? cum[i] / Lr : 0.5) - 1), 1.5);
++      else if (CUSTOM[kind]) w = profileW(CUSTOM[kind].pts, Lr > 0 ? cum[i] / Lr : 0.5);
+       else if (NATURE[kind]) w = natureW(kind, i, cum, Lr, size, rs[0], p.w);
+       return Math.max(1, size / 2 * w);
+     });
++    if (rough > 0) { var phw = phaseOf(rs[0]) + 0.6; hw = hw.map(function (h, i) { return Math.max(1, h * (1 + 0.3 * rough * noise1(cum[i], size, phw))); }); }
+     if (NATURE[kind] && NATURE[kind].soft) for (var it2 = 0; it2 < NATURE[kind].soft; it2++) hw = hw.map(function (h, i) { return (hw[Math.max(0, i - 1)] + 2 * h + hw[Math.min(n - 1, i + 1)]) / 4; });
+     if (kind === 'pointed') for (var it = 0; it < 3; it++) hw = hw.map(function (h, i) { return (hw[Math.max(0, i - 1)] + 2 * h + hw[Math.min(n - 1, i + 1)]) / 4; });
+     var c = ribbonContour(rs, tg, hw, 1.08);
+@@ -409,6 +615,6 @@
+     return [rnd(orient(c, true))];
+   }
+ 
+-  FS.shapes = { hollowLayers: hollowLayers, NIBS: NIBS, RIBBON_PENS: RIBBON_PENS, nibPoly: nibPoly, sweepNib: sweepNib, build: build, stroke: stroke, capsule: capsule, ellipse: ellipse, TYPES: TYPES, area: area };
++  FS.shapes = { simplify: simplify, ROUGH0: ROUGH0, STAMP_MOTIFS: STAMP_MOTIFS, CUSTOM: CUSTOM, profileW: profileW, presetProfile: presetProfile, setCustom: setCustom, removeCustom: removeCustom, customList: customList, isPen: isPen, previewPath: previewPath, contoursToPath: contoursToPath, hollowLayers: hollowLayers, NIBS: NIBS, RIBBON_PENS: RIBBON_PENS, nibPoly: nibPoly, sweepNib: sweepNib, build: build, stroke: stroke, capsule: capsule, ellipse: ellipse, TYPES: TYPES, area: area };
+   if (typeof module !== 'undefined') module.exports = FS;
+ })(typeof window !== 'undefined' ? window : globalThis);
+diff -ru fs_304/web/style.css fs/web/style.css
+--- fs_304/web/style.css	2026-12-09 00:00:00.000000000 +0000
++++ fs/web/style.css	2026-12-09 15:26:35.006998559 +0000
+@@ -52,3 +52,4 @@
+ 
+ .hub-cat>summary{font-size:14px}.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:6px 0}.hub-tool{text-align:start;line-height:1.5;margin:0!important}.hub-tool small{font-size:11px}.hub-body>details{margin-top:8px}.hub input[type=search]{width:100%}
+ .cell.cur{outline:2px solid var(--accent,#6d28d9);outline-offset:1px}
++.pv{width:44px;height:18px;vertical-align:middle;margin-inline-end:4px;overflow:visible}.pv path{fill:currentColor}.pv.big{width:100%;max-width:440px;height:70px;display:block;margin:6px 0}.pfpv{min-height:76px}
