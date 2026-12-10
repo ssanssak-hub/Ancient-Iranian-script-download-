@@ -51,6 +51,8 @@
 - 🎨 پس از انتخاب هر «پس‌زمینهٔ آماده»، می‌توانید انتخاب کنید روی بوم طراحی آزاد، ویرایشگر اصلی یا هر دو اعمال شود؛ جلوه، چه انتخاب شود چه نشود، روی هر جایی که تیک خورده اعمال می‌شود
 - ✨ ۱۴ جلوهٔ متحرک تازه برای پس‌زمینه‌های آماده: ستاره‌های چشمک‌زن، کرم شب‌تاب، حباب، زرق‌وبرق، گلبرگ، جرقه و اخگر، مه روان، پرتوهای نور، موج شفق، کنفتی، شهاب، قلب‌های شناور، درخشش نفس‌کش و نورهای بوکه؛ همه روی بوم طراحی آزاد و ویرایشگر اصلی کار می‌کنند و جلوهٔ بوم همراه پروژه ذخیره می‌شود
 - 🧩 افزوده شدن بازی پازل و تنظیمات دلخواه برای تصاویر تاریخی و دلخواه
+- ⌨️ افزوده شدن «ابعاد کیبورد اپلیکیشن» به صفحهٔ اصلی: با دستگیرهٔ بالای کیبورد، عرض و ارتفاع را دلخواه تغییر دهید (چسبیدن به مقادیر گرد همراه با لرزش، و دوبار لمس برای برگشت به اندازهٔ پیش‌فرض)، کیبورد را چپ، وسط یا راست بگذارید و از اندازه‌های آماده (فشرده، متعادل، بزرگ) استفاده کنید؛ تعداد ستون‌ها و ارتفاع کلیدها هم خودکار با عرض کیبورد هماهنگ می‌شود و برای حالت عمودی و افقی جداگانه ذخیره می‌شود
+- 🔒 «قفل ابعاد کیبورد»: با روشن‌کردن قفل، ابعاد کیبورد تا وقتی خودتان قفل را باز نکنید تغییر نمی‌کند؛ نوار کنترل بالای کیبورد بعد از چند ثانیه به یک خط نازک جمع می‌شود (قابل خاموش‌کردن)، و با نگه‌داشتن دکمهٔ «بستن کیبورد اپلیکیشن» هم پنجرهٔ تنظیمات ابعاد باز می‌شود
    
 ### 🐛 رفع باگ ها
 - 🛠 رفع شکستگی ها و ناهمواری ها در قلم های سه بعدی ثابت
@@ -71,6 +73,7 @@
 - ⏱ «ذخیره متحرک» ویرایشگر اصلی: پنجرهٔ تنظیمات با پیش‌نمایش، انتخاب فریم‌ریت (سبک ۸ / معمولی ۱۲ / روان ۲۴) و تخمین حجم و زمان؛ حین ساخت شمارندهٔ فریم و دکمهٔ «لغو»
 - 🗂 افزوده شدن «ذخیرهٔ فریم‌ها (ZIP از PNG)» و «خوانش کل متن + فیلم MP4»؛ وقتی فایل صدای جدا ساخته می‌شود، فایل اصلی و صدا با هم به اشتراک گذاشته می‌شوند
 - 🎷 ارتقا و بهبود موتور گفتار 
+- ⌨️ ارتفاع پیش‌فرض کیبورد اپلیکیشن در حالت عمودی به حدود ۴۰٪ صفحه کاهش یافت تا کادر متن جای بیشتری داشته باشد
 ## 🇬🇧 English
 Changes in App Version 2.6.5
 
@@ -98,6 +101,8 @@ Changes in App Version 2.6.5
 - 🎨 After choosing any “Ready background”, you can choose whether it is applied to the Free Design canvas, the main editor, or both; the effect, whether you choose one or not, is applied wherever the box is ticked
 - ✨ 14 new animated effects for ready backgrounds: twinkling stars, fireflies, bubbles, glitter, petals, rising embers, drifting mist, light rays, aurora waves, confetti, shooting stars, floating hearts, breathing glow and bokeh lights; all work on the Free Design canvas and the main editor, and the canvas effect is saved with the project
 - 🧩 Added puzzle game of historical & favorital photos 
+- ⌨️ Added “App keyboard size” to the main screen: resize the keyboard's width and height with the handle above it (snaps to round values with a haptic tick, double-tap to return to the default size), place it left, center or right, and use quick sizes (Compact, Balanced, Large); the number of columns and key height adjust automatically to the keyboard width, and portrait and landscape keep separate sizes
+- 🔒 “Lock keyboard size”: when the lock is on, the keyboard size won't change until you unlock it yourself; the control bar above the keyboard collapses into a thin line after a few seconds (can be turned off), and long-pressing the “Close app keyboard” button also opens the size settings
 🐛 Bug Fixes
 
 - 🛠 Fixed breaks and unevenness in fixed 3D fonts
@@ -119,3 +124,4 @@ Changes in App Version 2.6.5
 - ⏱ Main editor “Save animated”: options dialog with preview, frame-rate choice (Light 8 / Normal 12 / Smooth 24) and size/time estimate; a frame counter and “Cancel” button while creating
 - 🗂 Added “Save frames (ZIP of PNGs)” and “Narrate the whole text + MP4”; when a separate sound file is created, the main file and the sound are shared together
 - 🎷 developed & improved speach engine 
+- ⌨️ The app keyboard's default height in portrait is now about 40% of the screen, giving the text box more room
