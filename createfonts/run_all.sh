@@ -76,6 +76,13 @@ run "رابط (smoke)" t_ui_smoke.py python3
 # ===== ۳٫۰٫۱۰: رفع باگ‌ها (cmap/جدول‌های حذف‌شده/WOFF2/قطعی‌بودن) =====
 run "رفع باگ‌های ۳٫۰٫۱۰" t_fixes_3010.js node
 
+# ===== ۳٫۰٫۱۱: WOFF2 فشرده (رمزگذار Brotli) =====
+export FS_TMP=${FS_TMP:-$(mktemp -d)}
+run "رمزگذار Brotli در برابر رمزگشای استاندارد" t_brotli.js node
+run "فاز تصادفی Brotli" fuzz_brotli.js node 5
+run "WOFF2 فشرده: جدول‌ها بایت‌به‌بایت" t_woff2.js node
+run "WOFF2 در Chromium (بارگذاری و رندر)" t_woff2_chromium.py python3
+
 echo
 echo "نتیجه: $PASSES موفق، ${#FAILS[@]} شکست، ${#SKIPS[@]} رد‌شده"
 [ ${#SKIPS[@]} -gt 0 ] && echo "رد‌شده‌ها: ${SKIPS[*]}"
