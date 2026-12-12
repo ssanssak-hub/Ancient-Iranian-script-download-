@@ -25,6 +25,7 @@
 - ⌨️ افزوده شدن «ابعاد کیبورد اپلیکیشن» به صفحهٔ اصلی: با دستگیرهٔ بالای کیبورد، عرض و ارتفاع را دلخواه تغییر دهید (چسبیدن به مقادیر گرد همراه با لرزش، و دوبار لمس برای برگشت به اندازهٔ پیش‌فرض)، کیبورد را چپ، وسط یا راست بگذارید و از اندازه‌های آماده (فشرده، متعادل، بزرگ) استفاده کنید؛ تعداد ستون‌ها و ارتفاع کلیدها هم خودکار با عرض کیبورد هماهنگ می‌شود و برای حالت عمودی و افقی جداگانه ذخیره می‌شود
 - 🔒 «قفل ابعاد کیبورد»: با روشن‌کردن قفل، ابعاد کیبورد تا وقتی خودتان قفل را باز نکنید تغییر نمی‌کند؛ نوار کنترل بالای کیبورد بعد از چند ثانیه به یک خط نازک جمع می‌شود (قابل خاموش‌کردن)، و با نگه‌داشتن دکمهٔ «بستن کیبورد اپلیکیشن» هم پنجرهٔ تنظیمات ابعاد باز می‌شود
 - 📠 افزوده شدن قابلیت ارسال انواع فایل و قابلیت تبدیل صدا به متن و ترجمه در تالار عمومی آفلاین
+- 🎵 قابلیت ترجمه و دوبله و صدا گذاری برای فیلم + تبدیل مستقیم فیلم و صدا به متن و تبدیل متن به صدا با گرفتن خروجی 
   
 ### 🐛 رفع باگ ها
 - 🛠 رفع شکستگی ها و ناهمواری ها در قلم های سه بعدی ثابت
@@ -76,6 +77,8 @@ Changes in App Version 2.6.5
 - ⌨️ Added “App keyboard size” to the main screen: resize the keyboard's width and height with the handle above it (snaps to round values with a haptic tick, double-tap to return to the default size), place it left, center or right, and use quick sizes (Compact, Balanced, Large); the number of columns and key height adjust automatically to the keyboard width, and portrait and landscape keep separate sizes
 - 🔒 “Lock keyboard size”: when the lock is on, the keyboard size won't change until you unlock it yourself; the control bar above the keyboard collapses into a thin line after a few seconds (can be turned off), and long-pressing the “Close app keyboard” button also opens the size settings
 - 📠 Added support for sending file types, translation, text-to-speech, speech-to-text, music, and voice features.
+- 🎵 Added video translation, dubbing, and voice-over, plus direct video/audio-to-text transcription and text-to-speech with export support.
+  
 🐛 Bug Fixes
 
 - 🛠 Fixed breaks and unevenness in fixed 3D fonts
