@@ -1,0 +1,755 @@
+diff -ruN orig/web/js/app.js fs/web/js/app.js
+--- orig/web/js/app.js	2026-12-10 00:00:00.000000000 +0000
++++ fs/web/js/app.js	2026-12-11 23:59:54.525805265 +0000
+@@ -23,7 +23,7 @@
+      اپ‌های قدیمی تابع capabilities ندارند → فهرست پایهٔ hostApi=1 فرض می‌شود. */
+   var CAPS = (function () {
+     var list = null;
+-    try { var c = Host.capabilities && Host.capabilities(); if (c && c.features) list = c.features; } catch (e) { }
++    try { var c = Host.capabilities && Host.capabilities(); if (c && c.features) list = c.features; } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('app.js', e); }
+     if (!list) list = H ? ['pickFiles', 'saveFile', 'shareFile', 'appFonts.list', 'appFonts.export', 'appFonts.install', 'workspace', 'clipboard', 'openExternal', 'haptic', 'orientation', 'keepScreenOn', 'unsavedGuard', 'backHandler', 'manager'] : ['pickFiles', 'saveFile', 'workspace'];
+     var set = {}; list.forEach(function (n) { set[n] = 1; });
+     return { list: list, has: function (n) { return !!set[n]; } };
+@@ -132,7 +132,7 @@
+   function previewSettingsDialog() {
+     var gp = (window.FS && FS.glyphPreview) ? FS.glyphPreview.get() : { type: 'default', family: 'system-ui, sans-serif' };
+     var appFonts = [];
+-    try { if (CAPS.has('appFonts.list')) appFonts = Host.appFonts.list() || []; } catch (e) {}
++    try { if (CAPS.has('appFonts.list')) appFonts = Host.appFonts.list() || []; } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('app.js', e); }
+     var defaultOpt = '<option value="__APP_DEFAULT__" ' + (gp.type === 'default' ? 'selected' : '') + '>⭐ ' + T('فونت پیش‌فرض اپلیکیشن', 'Application default font') + '</option>';
+     function optOf(f) {
+       var canRender = !!(f.renderable && Host.appFonts && typeof Host.appFonts.renderGlyphs === 'function'), locked = !f.exportable && !canRender;
+@@ -255,7 +255,7 @@
+         }
+         function applyHints() {
+           b.classList.toggle('nohint', !hintsOn.checked);
+-          try { localStorage.setItem('fs.scriptHints', hintsOn.checked ? '1' : '0'); } catch (e) { }
++          try { localStorage.setItem('fs.scriptHints', hintsOn.checked ? '1' : '0'); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('app.js', e); }
+           if (hintsOn.checked) fillRowHints();
+           updateTitles();
+         }
+@@ -326,9 +326,9 @@
+   /* ---------- شروع ---------- */
+   async function viewStart() {
+     var m = $('main'); $('sub').textContent = '';
+-    var fonts = []; try { fonts = (CAPS.has('appFonts.list') && CAPS.has('appFonts.export') ? Host.appFonts.list() : []).filter(function (f) { return f.exportable; }); } catch (e) { }
+-    var projects = []; try { projects = (CAPS.has('workspace') ? Host.ws.list('projects') : []).filter(function (x) { return /\.dfproj$/.test(x.name); }); } catch (e) { }
+-    var as = null; try { if (CAPS.has('workspace') && Host.ws.stat('autosave/current.dfproj').exists) as = JSON.parse(Host.ws.getText('autosave/current.json') || '{}'); } catch (e) { }
++    var fonts = []; try { fonts = (CAPS.has('appFonts.list') && CAPS.has('appFonts.export') ? Host.appFonts.list() : []).filter(function (f) { return f.exportable; }); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('app.js', e); }
++    var projects = []; try { projects = (CAPS.has('workspace') ? Host.ws.list('projects') : []).filter(function (x) { return /\.dfproj$/.test(x.name); }); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('app.js', e); }
++    var as = null; try { if (CAPS.has('workspace') && Host.ws.stat('autosave/current.dfproj').exists) as = JSON.parse(Host.ws.getText('autosave/current.json') || '{}'); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('app.js', e); }
+     m.innerHTML = '<div class="hero"><div style="font-size:46px">🅰️</div><h2>' + T('استودیو ساخت و ویرایش فونت', 'Font Creation & Editing Studio') + '</h2><div class="muted">' + T('ساخت فونت تازه یا ویرایش فونت موجود', 'Create a new font or edit an existing one') + '</div></div>' +
+       '<div class="card"><div class="row"><button class="b p grow" id="sNew">🆕 ' + T('ساخت فونت جدید', 'New font') + '</button><button class="b grow" id="sOpen">📂 ' + T('باز کردن فایل (TTF · OTF · WOFF · dfproj · fcp)', 'Open file (TTF · OTF · WOFF · dfproj · fcp)') + '</button></div></div>' +
+       (as ? '<div class="card"><h3>♻️ ' + T('بازیابی خودکار', 'Auto-recovery') + '</h3><div class="muted">' + esc(as.family || as.name || '') + ' · ' + (as.glyphs || '?') + ' ' + T('گلیف', 'glyphs') + (as.at ? ' · ' + new Date(as.at).toLocaleString() : '') + '</div><button class="b" id="sRestore">' + T('بازیابی', 'Restore') + '</button></div>' : '') +
+@@ -434,7 +434,7 @@
+     /* ۳.۰.۵: ترجیحات قلم (ساده‌سازی، زبری، مهر) و قلم‌های شخصی در localStorage می‌مانند */
+     var PREF_KEY = 'fs.penPrefs', CP_KEY = 'fs.customPens';
+     function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+-    function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
++    function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('app.js', e); } }
+     (function () { var pr = lsGet(PREF_KEY); if (pr) ['simplify', 'curve', 'roughs', 'stamp', 'smooth', 'angles', 'ratios'].forEach(function (k) { if (pr[k] != null) ed.brush[k] = pr[k]; }); })();
+     function savePrefs() { lsSet(PREF_KEY, { simplify: ed.brush.simplify, curve: ed.brush.curve, roughs: ed.brush.roughs, stamp: ed.brush.stamp, smooth: ed.brush.smooth, angles: ed.brush.angles, ratios: ed.brush.ratios }); }
+     (lsGet(CP_KEY) || []).forEach(function (c) { if (c && c.id && String(c.id).indexOf('cp_') === 0 && c.pts && c.pts.length > 1) FS.shapes.setCustom(c.id, { fa: String(c.name || ''), en: String(c.name || ''), pts: c.pts }); });
+@@ -555,7 +555,7 @@
+           cv2.onpointerdown = function (e) {
+             var q = pos(e), best = -1, bd = 26, i; pts.forEach(function (p, k) { var d = Math.hypot(X(p[0]) - q.x, Y(p[1]) - q.y); if (d < bd) { bd = d; best = k; } });
+             if (best < 0) { var t = clamp2((q.x - pad) / (W - 2 * pad), 0.02, 0.98), w = clamp2(Math.abs(H / 2 - q.y) / hh, 0.03, 1); i = 1; while (i < pts.length - 1 && pts[i][0] < t) i++; pts.splice(i, 0, [t, w]); best = i; }
+-            sel = best; drag = true; try { cv2.setPointerCapture(e.pointerId); } catch (x) { } paint(); e.preventDefault();
++            sel = best; drag = true; try { cv2.setPointerCapture(e.pointerId); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('app.js', e); } paint(); e.preventDefault();
+           };
+           cv2.onpointermove = function (e) {
+             if (!drag || sel < 0) return; var q = pos(e), p = pts[sel]; p[1] = clamp2(Math.abs(H / 2 - q.y) / hh, 0.03, 1);
+diff -ruN orig/web/js/cff2.js fs/web/js/cff2.js
+--- orig/web/js/cff2.js	2026-12-10 00:00:00.000000000 +0000
++++ fs/web/js/cff2.js	2026-12-11 23:59:54.526471342 +0000
+@@ -216,7 +216,7 @@
+   return concat([hdr, tf.top, gsub, vsBytes || new Uint8Array(0), csIdx, fda, privBytes]);
+ }
+ function privateDict(font) {
+-  var pv = []; try { var A = FS.hint.analyze(font); if (A && A.stem) pv = pv.concat(dnum(A.stem), [10]); if (A && A.stemX) pv = pv.concat(dnum(A.stemX), [11]); } catch (e) { }
++  var pv = []; try { var A = FS.hint.analyze(font); if (A && A.stem) pv = pv.concat(dnum(A.stem), [10]); if (A && A.stemX) pv = pv.concat(dnum(A.stemX), [11]); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('cff2.js', e); }
+   return Uint8Array.from(pv);
+ }
+ function buildCFF2(font, opts) { opts = opts || {}; var css = font.glyphs.map(function (g, i) { return charstringStatic(font, i, opts); }); return assemble(font, css, null, privateDict(font)); }
+diff -ruN orig/web/js/cffw.js fs/web/js/cffw.js
+--- orig/web/js/cffw.js	2026-12-10 00:00:00.000000000 +0000
++++ fs/web/js/cffw.js	2026-12-11 23:59:54.526683153 +0000
+@@ -42,7 +42,7 @@
+       var polys = cs.map(function (c) { return FS.geo.flatten(c, 4); }), vs = pickStems(FS.hint._stemsX(cs, font.upm, polys)), tr = cs.map(function (c) { return c.map(function (p) { return { x: p.y, y: p.x, on: p.on }; }).reverse(); }), hs = pickStems(FS.hint._stemsX(tr, font.upm, tr.map(function (c) { return FS.geo.flatten(c, 4); })));
+       if (hs.length) { var a = []; stemArgs(hs).forEach(function (v) { a = a.concat(t2num(v)); }); cmd = cmd.concat(flush(a.concat([1]))); }
+       if (vs.length) { var b = []; stemArgs(vs).forEach(function (v) { b = b.concat(t2num(v)); }); cmd = cmd.concat(flush(b.concat([3]))); }
+-    } catch (e) { }
++    } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('cffw.js', e); }
+   }
+   var x = 0, y = 0, cubSegs = FS.cubic ? FS.cubic.cffSegs(g) : null; /* ۳٫۰٫۰: بزیهٔ مکعبی اصلی (بدون تبدیل رفت‌وبرگشتی) */
+   (cubSegs || pathOf(cs)).forEach(function (segs) {
+@@ -59,7 +59,7 @@
+   opts = opts || {}; var n = font.glyphs.length, upm = font.upm, ps = (function () { var r = font.names.filter(function (q) { return q.nid === 6; })[0]; return r ? r.str : 'Untitled-Regular'; })();
+   var css = font.glyphs.map(function (g, i) { return charstring(font, i, opts); }), enc = new TextEncoder();
+   var strings = []; for (var i = 1; i < n; i++) strings.push(enc.encode(font.glyphs[i].name));
+-  var bb = FS.rules ? FS.rules.bboxAll(font) : { x0: 0, y0: -upm * 0.2, x1: upm, y1: upm }, A = null; try { A = FS.hint.analyze(font); } catch (e) { }
++  var bb = FS.rules ? FS.rules.bboxAll(font) : { x0: 0, y0: -upm * 0.2, x1: upm, y1: upm }, A = null; try { A = FS.hint.analyze(font); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('cffw.js', e); }
+   /* Private DICT */
+   var pv = []; if (A && A.stem) pv = pv.concat(dnum(A.stem), [10]); if (A && A.stemX) pv = pv.concat(dnum(A.stemX), [11]); pv = pv.concat(dnum(0), [20], dnum(0), [21]);
+   var priv = Uint8Array.from(pv);
+diff -ruN orig/web/js/editor.js fs/web/js/editor.js
+--- orig/web/js/editor.js	2026-12-10 00:00:00.000000000 +0000
++++ fs/web/js/editor.js	2026-12-11 23:59:54.527025156 +0000
+@@ -6,7 +6,7 @@
+   /* ۳٫۰٫۰: بزیهٔ مکعبی (g.cub) همراه Undo/Redo ذخیره می‌شود؛ در حالت مکعبی g یک «نما» با __real است */
+   function snap(g) {
+     var r = (g && g.__real) || g, b = null;
+-    try { if (r.cub && FS.cubic && FS.cubic.valid(r)) b = JSON.stringify(r.cub); } catch (e) { }
++    try { if (r.cub && FS.cubic && FS.cubic.valid(r)) b = JSON.stringify(r.cub); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('editor.js', e); }
+     var o = { c: JSON.stringify(r.contours), a: r.adv, u: (r.unicodes || []).slice(), n: r.name }; if (b) o.b = b; return o;
+   }
+   function restore(g, s) { g = g.__real || g; g.contours = JSON.parse(s.c); g.adv = s.a; g.unicodes = s.u.slice(); g.name = s.n; if (s.b) g.cub = JSON.parse(s.b); else delete g.cub; }
+@@ -235,12 +235,12 @@
+     try {
+       if (this.mode === 'free' && this.stroke && this.stroke.length && FS.shapes) return FS.shapes.stroke(this.stroke, this.strokeOpts());
+       if (this.mode === 'shape' && this.sh && FS.shapes) { var r = this.shapeRect(); return FS.shapes.build(this.shape.type, r.x0, r.y0, r.x1, r.y1, this.shapeOpts()); }
+-    } catch (e) {}
++    } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('editor.js', e); }
+     return null;
+   };
+   P.mergeOverlap = function (g) {
+     var U = root.StudioUltraPlus; if (!U || !U.removeOverlapGlyph || g.contours.length < 2) return;
+-    try { U.removeOverlapGlyph(g, {}); } catch (e) {}
++    try { U.removeOverlapGlyph(g, {}); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('editor.js', e); }
+   };
+   /* قلم دوسر/این‌لاین: بخش‌هایی از طرح موجود که زیرِ بدنهٔ خط تازه می‌افتند بریده می‌شوند (عبور از روی هم) */
+   P.knockOut = function (g, body) {
+@@ -260,11 +260,11 @@
+     var cs = FS.shapes.stroke(pts, this.strokeOpts());
+     if (!cs.length) { this.draw(); return; }
+     if (cs.length > 1 && ((FS.shapes.NIBS && FS.shapes.NIBS[this.tool]) || this.tool === 'stamp')) { /* جاروب نوک: ابتدا پوسته‌های همپوشان یک‌پارچه شوند */
+-      var U = root.StudioUltraPlus; if (U && U.removeOverlapGlyph) { var tmp = { name: 'stroke', contours: cs }; try { var rr = U.removeOverlapGlyph(tmp, {}); if (rr.status === 'fixed' && tmp.contours.length) cs = tmp.contours; } catch (e) { } }
++      var U = root.StudioUltraPlus; if (U && U.removeOverlapGlyph) { var tmp = { name: 'stroke', contours: cs }; try { var rr = U.removeOverlapGlyph(tmp, {}); if (rr.status === 'fixed' && tmp.contours.length) cs = tmp.contours; } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('editor.js', e); } }
+     }
+     /* ۳.۰.۵: ساده‌سازی نقاط (پس از یک‌پارچه‌شدن پوسته‌ها)؛ سطح ۰ = خاموش. خطا حداکثر حدود tol واحد فونت است */
+     var simL = this.brush.simplify == null ? 2 : this.brush.simplify;
+-    if (simL > 0 && FS.shapes.simplify) { var fU = this.font(), upm = fU && fU.upm ? fU.upm : 1000; try { cs = FS.shapes.simplify(cs, { tol: simL * upm / 2000, curve: this.brush.curve !== false }); } catch (e) { } }
++    if (simL > 0 && FS.shapes.simplify) { var fU = this.font(), upm = fU && fU.upm ? fU.upm : 1000; try { cs = FS.shapes.simplify(cs, { tol: simL * upm / 2000, curve: this.brush.curve !== false }); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('editor.js', e); } }
+     var ring = this.tool === 'hollow' || this.tool === 'inline';
+     var ou = !!(cs.body && cs.body.length && this.brush.overUnder !== false && ring);
+     this.begin(); if (ou) this.knockOut(g, cs.body);
+diff -ruN orig/web/js/export.js fs/web/js/export.js
+--- orig/web/js/export.js	2026-12-10 00:00:00.000000000 +0000
++++ fs/web/js/export.js	2026-12-11 23:59:54.527435500 +0000
+@@ -70,7 +70,7 @@
+     });
+     var dirBytes = concat(dir), comp = brotliStored(concat(blob)), hdr = 48, total = pad4(hdr + dirBytes.length + comp.length);
+     var out = new Uint8Array(total), dv = new DataView(out.buffer);
+-    dv.setUint32(0, 0x774F4632); dv.setUint32(4, 0x00010000); dv.setUint32(8, total); dv.setUint16(12, tags.length); dv.setUint32(16 - 0 + 4 - 4 + 4, 0);
++    dv.setUint32(0, 0x774F4632); dv.setUint32(4, (function (u) { return (u[0] << 24 | u[1] << 16 | u[2] << 8 | u[3]) >>> 0; })(ttf instanceof Uint8Array ? ttf : new Uint8Array(ttf))); dv.setUint32(8, total); dv.setUint16(12, tags.length); dv.setUint32(16 - 0 + 4 - 4 + 4, 0);
+     dv.setUint32(16, 0); dv.setUint32(20, 0);
+     out.fill(0, 12, 48); dv.setUint16(12, tags.length); dv.setUint32(16, sfntSize); dv.setUint32(20, comp.length); dv.setUint16(24, 1); dv.setUint16(26, 0);
+     out.set(dirBytes, hdr); out.set(comp, hdr + dirBytes.length);
+@@ -156,8 +156,10 @@
+     var base = slug(famName(font)), fam = famName(font);
+     var woff = await toWoff(ttf), woff2 = toWoff2(ttf), eot = toEot(ttf, font), svg = toSvgFont(font);
+     var css = '@font-face {\n  font-family: "' + fam + '";\n  src: url("' + base + '.eot");\n  src: url("' + base + '.eot?#iefix") format("embedded-opentype"),\n       url("' + base + '.woff2") format("woff2"),\n       url("' + base + '.woff") format("woff"),\n       url("' + base + '.ttf") format("truetype"),\n       url("' + base + '.svg#' + base + '") format("svg");\n  font-weight: ' + font.os2.weight + ';\n  font-style: ' + ((font.head.macStyle & 2) ? 'italic' : 'normal') + ';\n  font-display: swap;\n}\n';
++    var useW2 = woff2.length < woff.length; /* WOFF2 بدون فشردهٔ Brotli از WOFF بزرگ‌تر می‌شود؛ در این حالت در بسته نمی‌آید */
++    if (!useW2) css = css.replace(/ *url\("[^"]*\.woff2"\) format\("woff2"\),\n/, '');
+     var html = '<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + fam + '</title><link rel="stylesheet" href="' + base + '.css"><style>body{font-family:"' + fam + '",sans-serif;font-size:28px;padding:24px;line-height:1.8}</style></head><body><p contenteditable="true">' + (sample || 'نمونهٔ متن — The quick brown fox — ۰۱۲۳۴۵۶۷۸۹') + '</p></body></html>';
+-    return makeZip([{ name: base + '.ttf', data: ttf }, { name: base + '.woff', data: woff }, { name: base + '.woff2', data: woff2 }, { name: base + '.eot', data: eot }, { name: base + '.svg', data: svg }, { name: base + '.css', data: css }, { name: 'demo.html', data: html }]);
++    return makeZip([{ name: base + '.ttf', data: ttf }, { name: base + '.woff', data: woff }].concat(useW2 ? [{ name: base + '.woff2', data: woff2 }] : []).concat([{ name: base + '.eot', data: eot }, { name: base + '.svg', data: svg }, { name: base + '.css', data: css }, { name: 'demo.html', data: html }]));
+   }
+   function buildAndroidPackage(font, ttf) {
+     var base = slug(famName(font)).replace(/-/g, '_'), fam = famName(font);
+@@ -172,7 +174,7 @@
+   function saveProject(font, meta) {
+     var o = {
+       format: 'dabireh-font-project', version: 1, colorDefs: font.colorDefs || null, autoCalt: font.autoCalt || null, savedAt: new Date().toISOString(), meta: meta || {},
+-      upm: font.upm, head: font.head, hhea: font.hhea, os2: font.os2, post: font.post, names: font.names, flavor: font.flavor, ownKern: font.ownKern || null,
++      upm: font.upm, head: font.head, hhea: font.hhea, os2: font.os2, post: font.post, names: font.names, uvs: font.uvs || [], flavor: font.flavor, ownKern: font.ownKern || null,
+       origGlyphCount: font.origGlyphCount, origIds: font.origIds || null, reordered: !!font.reordered, origNames: font.origNames,
+       glyphs: font.glyphs.map(function (g) { var f = []; g.contours.forEach(function (c) { f.push(c.map(function (p) { return [p.x, p.y, p.on ? 1 : 0]; })); }); var r = { n: g.name, a: g.adv, u: g.unicodes, c: f }; if (FS.cubic) { var cb = FS.cubic.pack(g); if (cb) r.cb = cb; } return r; }),
+       extra: {}
+@@ -191,6 +193,7 @@
+     Object.keys(o.extra || {}).forEach(function (t) { font.extra[t] = unb64(o.extra[t]); });
+     if (o.colorDefs && o.colorDefs.palette) font.colorDefs = o.colorDefs;
+     if (o.autoCalt) font.autoCalt = o.autoCalt;
++    font.uvs = o.uvs || [];
+     font.snapshot = font.glyphs.map(function (g) { return JSON.parse(JSON.stringify(g.contours)); });
+     return { font: font, meta: o.meta || {} };
+   }
+@@ -210,7 +213,7 @@
+     for (o = 0; o < u8.length - 6 && tried < 60; o++) {
+       if (u8[o] === 0x78 && (u8[o + 1] === 0x9C || u8[o + 1] === 0xDA || u8[o + 1] === 0x01 || u8[o + 1] === 0x5E)) {
+         tried++;
+-        try { var d = await stream('deflate', 'd', u8.subarray(o)); var r = await scanEmbeddedRaw(d); if (r) return r; } catch (e) { }
++        try { var d = await stream('deflate', 'd', u8.subarray(o)); var r = await scanEmbeddedRaw(d); if (r) return r; } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('export.js', e); }
+       }
+     }
+     return null;
+diff -ruN orig/web/js/fea3.js fs/web/js/fea3.js
+--- orig/web/js/fea3.js	2026-12-10 00:00:00.000000000 +0000
++++ fs/web/js/fea3.js	2026-12-11 23:59:54.527772218 +0000
+@@ -48,7 +48,7 @@
+     if (w[0] === '\\') { var gi = +w.slice(1); if (!font.glyphs[gi]) err('CID ' + gi + ' وجود ندارد', { line: line }); return [font.glyphs[gi].name]; }
+     if (byName[w] !== undefined) return [w];
+     var ix = w.indexOf('-', 1);
+-    while (ix > 0) { var a = w.slice(0, ix), b = w.slice(ix + 1); if ((byName[a] !== undefined || a.length === 1) && (byName[b] !== undefined || b.length === 1)) { try { return expandRange(a, b, line); } catch (e) { } } ix = w.indexOf('-', ix + 1); }
++    while (ix > 0) { var a = w.slice(0, ix), b = w.slice(ix + 1); if ((byName[a] !== undefined || a.length === 1) && (byName[b] !== undefined || b.length === 1)) { try { return expandRange(a, b, line); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('fea3.js', e); } } ix = w.indexOf('-', ix + 1); }
+     return [w];
+   }
+   function glyphItem() {
+@@ -492,7 +492,7 @@
+     if (S.kind === 1) { S.cov.forEach(function (g, k) { (S.sets[k] || []).forEach(function (r) { body.push(ctxRule(S, { input: [[g]].concat((r.input || []).map(function (x) { return [x]; })), back: (r.back || []).map(function (x) { return [x]; }), ahead: (r.ahead || []).map(function (x) { return [x]; }), recs: r.recs || [] }, chain)); }); }); }
+     else if (S.kind === 3) body.push(ctxRule(S, { input: S.inputC, back: S.backC || [], ahead: S.aheadC || [], recs: S.recs || [] }, chain));
+     else if (S.kind === 2) {
+-      var ci = classes(S.cdI), cb = S.cdB ? classes(S.cdB) : {}, ca = S.cdA ? classes(S.cdA) : {}; var tag = 'C' + Math.random().toString(36).slice(2, 6);
++      var ci = classes(S.cdI), cb = S.cdB ? classes(S.cdB) : {}, ca = S.cdA ? classes(S.cdA) : {};
+       function cls(map, k) { return map[k] ? map[k] : null; }
+       S.cov.forEach(function (g0) { var k0 = S.cdI[g0] || 0; (S.sets[k0] || []).forEach(function (r) {
+         var firstSet = (ci[k0] || [g0]).filter(function (x) { return S.cov.indexOf(x) >= 0; });
+diff -ruN orig/web/js/freecut.js fs/web/js/freecut.js
+--- orig/web/js/freecut.js	2026-12-10 00:00:00.000000000 +0000
++++ fs/web/js/freecut.js	2026-12-11 23:59:54.528030671 +0000
+@@ -38,7 +38,7 @@
+     parts.push([{ x: a.x + nx, y: a.y + ny, on: true }, { x: b.x + nx, y: b.y + ny, on: true }, { x: b.x - nx, y: b.y - ny, on: true }, { x: a.x - nx, y: a.y - ny, on: true }]);
+   }
+   poly.forEach(function (p) { var o = []; for (k = 0; k < 8; k++) { var ang = -k * Math.PI / 4; o.push({ x: p.x + Math.cos(ang) * h * 1.0824, y: p.y + Math.sin(ang) * h * 1.0824, on: true }); } parts.push(o); });
+-  var up = U(); if (up && up.unionContours && parts.length > 1) { try { var r = up.unionContours(clone(parts)); if (r && r.contours && r.contours.length) return r.contours; } catch (e) { } }
++  var up = U(); if (up && up.unionContours && parts.length > 1) { try { var r = up.unionContours(clone(parts)); if (r && r.contours && r.contours.length) return r.contours; } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('freecut.js', e); } }
+   return parts;
+ }
+ 
+diff -ruN orig/web/js/hint.js fs/web/js/hint.js
+--- orig/web/js/hint.js	2026-12-10 00:00:00.000000000 +0000
++++ fs/web/js/hint.js	2026-12-11 23:59:54.528267750 +0000
+@@ -53,9 +53,9 @@
+   }
+   var zones = pair(zt, true).concat(pair(zb, false)).sort(function (a, b) { return b.n - a.n; }).slice(0, 12).sort(function (a, b) { return a.flat - b.flat; });
+   var stemW = stems.length ? cluster(stems, upm * 0.006, 3).sort(function (a, b) { return b.n - a.n; })[0] : null;
+-  var sx = []; font.glyphs.forEach(function (g) { var cs = FS.sfnt.csOf(g); if (!cs.length) return; var np = 0; cs.forEach(function (c) { np += c.length; }); if (np > 600) return; try { stemsX(cs, upm, cs.map(function (c) { return FS.geo.flatten(c, 4); })).forEach(function (t) { sx.push(t.d); }); } catch (e) { } });
++  var sx = []; font.glyphs.forEach(function (g) { var cs = FS.sfnt.csOf(g); if (!cs.length) return; var np = 0; cs.forEach(function (c) { np += c.length; }); if (np > 600) return; try { stemsX(cs, upm, cs.map(function (c) { return FS.geo.flatten(c, 4); })).forEach(function (t) { sx.push(t.d); }); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('hint.js', e); } });
+   var stemXW = sx.length ? cluster(sx, upm * 0.006, 3).sort(function (a, b) { return b.n - a.n; })[0] : null;
+-  var sdg = []; font.glyphs.forEach(function (g, gi) { if (gi > 2500) return; var cs = FS.sfnt.csOf(g); if (!cs.length) return; var np = 0; cs.forEach(function (c) { np += c.length; }); if (np > 300) return; try { diagStems(cs, upm, cs.map(function (c) { return FS.geo.flatten(c, 4); })).forEach(function (t) { sdg.push(t.d); }); } catch (e) { } });
++  var sdg = []; font.glyphs.forEach(function (g, gi) { if (gi > 2500) return; var cs = FS.sfnt.csOf(g); if (!cs.length) return; var np = 0; cs.forEach(function (c) { np += c.length; }); if (np > 300) return; try { diagStems(cs, upm, cs.map(function (c) { return FS.geo.flatten(c, 4); })).forEach(function (t) { sdg.push(t.d); }); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('hint.js', e); } });
+   var diagWc = sdg.length ? cluster(sdg, upm * 0.008, 3).sort(function (a, b) { return b.n - a.n; })[0] : null;
+   return { zones: zones, stem: stemW ? stemW.y : null, stemX: stemXW ? stemXW.y : null, diagW: diagWc ? diagWc.y : null, cache: cache };
+ }
+diff -ruN orig/web/js/kernlab.js fs/web/js/kernlab.js
+--- orig/web/js/kernlab.js	2026-12-10 00:00:00.000000000 +0000
++++ fs/web/js/kernlab.js	2026-12-11 23:59:54.528619050 +0000
+@@ -31,7 +31,7 @@
+     var p = pairs[sel]; if (p) { var vis = res.glyphs.filter(function (g) { return !g.hidden && !g.mark && f.glyphs[g.gi].adv > 0; }).sort(function (a, b) { return a.cluster - b.cluster; }), ga = null; for (var i = 0; i + 1 < vis.length; i++) if (vis[i].gi === p.a && vis[i + 1].gi === p.b) { ga = vis[i]; var gb = vis[i + 1]; var xa = x0 + Math.min(ga.x, gb.x) * s, xb = x0 + Math.max(ga.x + ga.adv, gb.x + gb.adv) * s; c.fillStyle = 'rgba(14,165,233,.18)'; c.fillRect(xa, base - f.hhea.asc * s, xb - xa, (f.hhea.asc - f.hhea.desc) * s); break; } }
+   }
+   function render() {
+-    A.flushLayout && A.flushLayout(); var pairs = []; try { pairs = pairsOf(f, text); } catch (e) { }
++    A.flushLayout && A.flushLayout(); var pairs = []; try { pairs = pairsOf(f, text); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('kernlab.js', e); }
+     if (sel >= pairs.length) sel = 0;
+     $('ksP').innerHTML = pairs.map(function (p, i) { return '<button class="b' + (i === sel ? ' p' : '') + '" data-i="' + i + '" dir="ltr" style="padding:2px 6px">' + esc(p.an) + ' ' + esc(p.bn) + ' <small>' + p.value + '</small></button>'; }).join('');
+     var p = pairs[sel];
+diff -ruN orig/web/js/layout.js fs/web/js/layout.js
+--- orig/web/js/layout.js	2026-12-10 00:00:00.000000000 +0000
++++ fs/web/js/layout.js	2026-12-11 23:59:54.528922775 +0000
+@@ -379,7 +379,7 @@
+         defs.push({ conds: conds, lookups: lks.filter(Boolean) });
+       }
+       if (featIdx !== null && m.features[featIdx]) { m.fvFeature = m.features[featIdx]; m.fvDefs = defs; }
+-    } catch (e) { }
++    } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('layout.js', e); }
+   }
+ 
+   /* ---------- API ---------- */
+diff -ruN orig/web/js/penorg.js fs/web/js/penorg.js
+--- orig/web/js/penorg.js	2026-12-10 00:00:00.000000000 +0000
++++ fs/web/js/penorg.js	2026-12-11 23:59:54.529182466 +0000
+@@ -38,7 +38,7 @@
+ var A = root.StudioApp; if (!A || !root.document) return;
+ function T(a, b) { return A.T(a, b); }
+ function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+-function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
++function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('penorg.js', e); } }
+ var $ = function (id) { return document.getElementById(id); };
+ function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+ 
+diff -ruN orig/web/js/preview.js fs/web/js/preview.js
+--- orig/web/js/preview.js	2026-12-10 00:00:00.000000000 +0000
++++ fs/web/js/preview.js	2026-12-11 23:59:54.529381637 +0000
+@@ -16,11 +16,11 @@
+         state.family = String(x.family || 'sans-serif');
+         state.enabled = x.enabled !== false;
+       }
+-    } catch (e) {}
++    } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('preview.js', e); }
+     return state;
+   }
+   function save() {
+-    try { localStorage.setItem(KEY, JSON.stringify({ type: state.type, name: state.name, family: state.family, enabled: state.enabled })); } catch (e) {}
++    try { localStorage.setItem(KEY, JSON.stringify({ type: state.type, name: state.name, family: state.family, enabled: state.enabled })); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('preview.js', e); }
+   }
+   read();
+ 
+@@ -184,7 +184,7 @@
+   function configure(cfg) {
+     cfg = cfg || {};
+     state.type = cfg.type === 'device' ? 'device' : (cfg.type === 'default' ? 'default' : (cfg.type === 'file' ? 'file' : 'app'));
+-    if (cfg.type === 'file' && cfg.bytes) { state.fileBytes = cfg.bytes; try { var hw = hostObj(); if (hw && hw.ws && hw.ws.put) hw.ws.put('preview/ref-font.bin', cfg.bytes); } catch (e) {} }
++    if (cfg.type === 'file' && cfg.bytes) { state.fileBytes = cfg.bytes; try { var hw = hostObj(); if (hw && hw.ws && hw.ws.put) hw.ws.put('preview/ref-font.bin', cfg.bytes); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('preview.js', e); } }
+     state.name = String(cfg.name || '');
+     state.family = familySafe(cfg.family || (state.type === 'device' ? 'sans-serif' : state.family));
+     save();
+@@ -232,7 +232,7 @@
+     } else {
+       ctx.setTransform(d, 0, 0, d, 0, 0);
+       ctx.font = Math.max(8, f.upm * s) + 'px ' + stack();
+-      try { ctx.direction = 'ltr'; } catch (er) {}
++      try { ctx.direction = 'ltr'; } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('preview.js', e); }
+       ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+       ctx.fillText(ch, editor.X(g.adv / 2), editor.Y(0));
+     }
+@@ -256,7 +256,7 @@
+     } else {
+       ctx.setTransform(1, 0, 0, 1, 0, 0);
+       ctx.font = Math.max(8, f.upm * s) + 'px ' + stack();
+-      try { ctx.direction = 'ltr'; } catch (er) {}
++      try { ctx.direction = 'ltr'; } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('preview.js', e); }
+       ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+       ctx.fillText(ch, ox + g.adv * s / 2, oy);
+     }
+diff -ruN orig/web/js/pro.js fs/web/js/pro.js
+--- orig/web/js/pro.js	2026-12-10 00:00:00.000000000 +0000
++++ fs/web/js/pro.js	2026-12-11 23:59:54.529548186 +0000
+@@ -5,7 +5,7 @@
+ function esc(s){return A.esc(String(s==null?'':s));}
+ function giOf(s){s=String(s||'').trim(); if(/^#?\d+$/.test(s))return +s.replace('#',''); return S.font.glyphs.findIndex(function(g){return g.name===s;});}
+ function bbox(g){return FS.sfnt.bboxOf(g&&g.contours||[])||{x0:0,y0:0,x1:0,y1:0};}
+-function touch(){S.ttf=null;S.dirty=true;try{A.Host&&A.Host.setUnsaved&&A.Host.setUnsaved(true);}catch(e){} if(A.changed&&S.font&&S.font.glyphs.length){A.changed(Math.max(0,Math.min(S.gi|0,S.font.glyphs.length-1)),true);}}
++function touch(){S.ttf=null;S.dirty=true;try{A.Host&&A.Host.setUnsaved&&A.Host.setUnsaved(true);}catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('pro.js', e); } if(A.changed&&S.font&&S.font.glyphs.length){A.changed(Math.max(0,Math.min(S.gi|0,S.font.glyphs.length-1)),true);}}
+ function snap(g){return FS.editor.snap(g);}
+ function transformContours(cs,sx,sy,dx,dy){return (cs||[]).map(function(c){return c.map(function(p){return {x:Math.round(p.x*sx+dx),y:Math.round(p.y*sy+dy),on:p.on};});});}
+ function cloneInto(src,dst,sx,sy,dx,dy,replace){var before=snap(dst);var b=bbox(src), ox=dx||0, oy=dy||0;dst.contours=replace?transformContours(src.contours,sx,sy,ox,oy):dst.contours.concat(transformContours(src.contours,sx,sy,ox,oy)); if(!dst.adv)dst.adv=Math.max(1,Math.round((src.adv||S.font.upm*.5)*sx));FS.editor.normalizeGlyph(dst);A.fixDirections(dst);A.pushHistory([{gi:S.font.glyphs.indexOf(dst),before:before,after:snap(dst)}]);touch();return b;}
+@@ -21,7 +21,7 @@
+ function batchDialog(){A.modal('<h3>⚡ '+T('Batch Glyph Generator','Batch Glyph Generator')+'</h3><div class="muted">'+T('گلیف‌های خالی را برای یک بازه Unicode بساز یا از یک گلیف الگو کپی کن.','Create glyphs for a Unicode range, optionally copying an outline template.')+'</div><div class="row"><label class="f">از (hex)<input id="bgA" value="0600"></label><label class="f">تا (hex)<input id="bgB" value="06FF"></label><label class="f">الگو<input id="bgT" placeholder="اختیاری؛ مثلاً uni0628"></label></div><div class="row"><label class="f">Prefix<input id="bgP" value="uni"></label><label class="f">Scale<input id="bgS" type="number" value="1" step="0.01"></label><label class="f">DX<input id="bgX" type="number" value="0"></label><label class="f">DY<input id="bgY" type="number" value="0"></label></div><label class="chk"><input id="bgSkip" type="checkbox" checked> '+T('گلیف‌های موجود را رد کن','Skip existing glyphs')+'</label><div class="row"><button class="b p" id="bgGo">'+T('ساخت','Generate')+'</button><button class="b" id="bgNo">'+T('بستن','Close')+'</button></div>',function(b){b.querySelector('#bgNo').onclick=A.closeModal;b.querySelector('#bgGo').onclick=function(){var a=parseInt(b.querySelector('#bgA').value,16),z=parseInt(b.querySelector('#bgB').value,16),tpl=giOf(b.querySelector('#bgT').value),pre=b.querySelector('#bgP').value||'uni',sx=+b.querySelector('#bgS').value||1,dx=+b.querySelector('#bgX').value||0,dy=+b.querySelector('#bgY').value||0,skip=b.querySelector('#bgSkip').checked;if(!Number.isFinite(a)||!Number.isFinite(z)||a>z){A.toast(T('بازه نامعتبر است','Invalid range'));return;}var by={};S.font.glyphs.forEach(function(g,i){(g.unicodes||[]).forEach(function(u){by[u]=i;});});var added=0;for(var u=a;u<=z&&u<=0x10ffff;u++){if(skip&&by[u]!==undefined)continue;var name=pre+u.toString(16).toUpperCase();var g={name:name,adv:Math.round(S.font.upm*.5),unicodes:[u],contours:[]};if(tpl>=0){g.contours=transformContours(S.font.glyphs[tpl].contours,sx,sx,dx,dy);g.adv=Math.round((S.font.glyphs[tpl].adv||g.adv)*sx);}S.font.glyphs.push(g);S.font.snapshot.push([]);by[u]=S.font.glyphs.length-1;added++;}touch();A.closeModal();A.go('glyphs');A.toast(added+' '+T('گلیف ساخته شد ✔','glyphs generated ✔'));};});}
+ function compareDialog(){var g=S.font.glyphs[S.gi],orig=S.font.snapshot[S.gi]||[];var tmp={contours:orig};A.modal('<h3>↔️ '+T('مقایسه قبل / بعد','Before / After')+'</h3><div class="row"><canvas id="cmpA" width="420" height="300" class="fs-compare"></canvas><canvas id="cmpB" width="420" height="300" class="fs-compare"></canvas></div><div class="row"><span class="fsbadge info">'+T('قبل','Before')+'</span><span class="fsbadge ok">'+T('بعد','After')+'</span></div><button class="b" id="cmpNo">'+T('بستن','Close')+'</button>',function(b){b.querySelector('#cmpNo').onclick=A.closeModal;function draw(cv,gg){var c=cv.getContext('2d'),W=cv.width,H=cv.height,bb=FS.sfnt.bboxOf(gg.contours||[])||{x0:0,y0:0,x1:1,y1:1},sx=W*.75/Math.max(1,bb.x1-bb.x0),sy=H*.75/Math.max(1,bb.y1-bb.y0),sc=Math.min(sx,sy),ox=W/2-(bb.x0+bb.x1)*sc/2,oy=H/2+(bb.y0+bb.y1)*sc/2;c.clearRect(0,0,W,H);c.strokeStyle='#888';c.beginPath();c.moveTo(0,oy);c.lineTo(W,oy);c.stroke();(gg.contours||[]).forEach(function(co){if(!co.length)return;c.beginPath();co.forEach(function(p,i){var x=ox+p.x*sc,y=oy-p.y*sc;if(i)c.lineTo(x,y);else c.moveTo(x,y);});c.closePath();c.stroke();});}draw(b.querySelector('#cmpA'),tmp);draw(b.querySelector('#cmpB'),g);});}
+ function markDialog(){A.modal('<h3>◌ '+T('Mark Positioning','Mark Positioning')+'</h3><div class="muted">'+T('یک GPOS mark-to-base واقعی می‌سازد. برای شروع می‌توانی یک یا چند mark را با یک base و Anchor مشخص کنی.','Creates a real GPOS mark-to-base lookup. Start with one or more marks sharing one base anchor.')+'</div><div class="row"><label class="f">Base glyph<input id="mkBase" placeholder="uni0628"></label><label class="f">Mark glyphs<input id="mkMarks" placeholder="uni0650,uni064E"></label></div><div class="row"><label class="f">Base X<input id="mkBX" type="number" value="300"></label><label class="f">Base Y<input id="mkBY" type="number" value="700"></label><label class="f">Mark X<input id="mkMX" type="number" value="0"></label><label class="f">Mark Y<input id="mkMY" type="number" value="0"></label></div><div class="row"><button class="b p" id="mkGo">'+T('ساخت GPOS','Build GPOS')+'</button><button class="b" id="mkNo">'+T('بستن','Close')+'</button></div>',function(b){b.querySelector('#mkNo').onclick=A.closeModal;b.querySelector('#mkGo').onclick=function(){var base=giOf(b.querySelector('#mkBase').value),marks=b.querySelector('#mkMarks').value.split(',').map(giOf).filter(function(x){return x>=0;});if(base<0||!marks.length){A.toast(T('Base یا Mark نامعتبر است','Invalid base or mark'));return;}var L=FS.layout.open(S.font),rules={marks:{},bases:{},classCount:1};marks.forEach(function(i){rules.marks[i]={cls:0,x:+b.querySelector('#mkMX').value||0,y:+b.querySelector('#mkMY').value||0};});rules.bases[base]={0:{x:+b.querySelector('#mkBX').value||0,y:+b.querySelector('#mkBY').value||0}};var li=FS.layout.addLookup(L.GPOS,4,rules);FS.layout.addFeature(L.GPOS,'mark',[li],['arab','DFLT']);FS.layout.commit(S.font);touch();A.closeModal();A.toast(T('GPOS mark ساخته شد ✔','GPOS mark positioning built ✔'));};});}
+-function variableDialog(){var f=S.font,bytes=f.extra&&f.extra.fvar,axes=[];if(bytes&&bytes.length>=16){try{var dv=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),n=dv.getUint16(8),off=16+2*dv.getUint16(4),sz=dv.getUint16(10);for(var i=0;i<n;i++){var o=off+i*sz,tag=String.fromCharCode(bytes[o],bytes[o+1],bytes[o+2],bytes[o+3]),min=dv.getInt32(o+4)/65536,def=dv.getInt32(o+8)/65536,max=dv.getInt32(o+12)/65536;axes.push({tag:tag,min:min,def:def,max:max});}}catch(e){}}A.modal('<h3>🎚️ '+T('Variable Font Lab','Variable Font Lab')+'</h3><div class="muted">'+T('محورهای Variable Font را می‌خواند و وضعیت آن‌ها را نمایش می‌دهد. موتور فعلی ویرایش outline را به یک instance ثابت تبدیل می‌کند؛ این پنل برای مدیریت و بررسی محورهای موجود است.','Reads Variable Font axes and shows their ranges. The current outline editor edits a static instance; this panel is an axis inspection/management layer.')+'</div>'+ (axes.length?'<div class="card">'+axes.map(function(a){return '<div class="row"><b dir="ltr">'+esc(a.tag)+'</b><span>'+a.min+' → '+a.max+'</span><span class="grow"></span><span>'+T('پیش‌فرض','default')+': '+a.def+'</span></div>';}).join('')+'</div>':'<div class="warn">'+T('جدول fvar یا محور قابل خواندن پیدا نشد.','No readable fvar axes found.')+'</div>')+'<button class="b" id="vfNo">'+T('بستن','Close')+'</button>',function(b){b.querySelector('#vfNo').onclick=A.closeModal;});}
++function variableDialog(){var f=S.font,bytes=f.extra&&f.extra.fvar,axes=[];if(bytes&&bytes.length>=16){try{var dv=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),n=dv.getUint16(8),off=16+2*dv.getUint16(4),sz=dv.getUint16(10);for(var i=0;i<n;i++){var o=off+i*sz,tag=String.fromCharCode(bytes[o],bytes[o+1],bytes[o+2],bytes[o+3]),min=dv.getInt32(o+4)/65536,def=dv.getInt32(o+8)/65536,max=dv.getInt32(o+12)/65536;axes.push({tag:tag,min:min,def:def,max:max});}}catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('pro.js', e); }}A.modal('<h3>🎚️ '+T('Variable Font Lab','Variable Font Lab')+'</h3><div class="muted">'+T('محورهای Variable Font را می‌خواند و وضعیت آن‌ها را نمایش می‌دهد. موتور فعلی ویرایش outline را به یک instance ثابت تبدیل می‌کند؛ این پنل برای مدیریت و بررسی محورهای موجود است.','Reads Variable Font axes and shows their ranges. The current outline editor edits a static instance; this panel is an axis inspection/management layer.')+'</div>'+ (axes.length?'<div class="card">'+axes.map(function(a){return '<div class="row"><b dir="ltr">'+esc(a.tag)+'</b><span>'+a.min+' → '+a.max+'</span><span class="grow"></span><span>'+T('پیش‌فرض','default')+': '+a.def+'</span></div>';}).join('')+'</div>':'<div class="warn">'+T('جدول fvar یا محور قابل خواندن پیدا نشد.','No readable fvar axes found.')+'</div>')+'<button class="b" id="vfNo">'+T('بستن','Close')+'</button>',function(b){b.querySelector('#vfNo').onclick=A.closeModal;});}
+ function proPanel(m){var d=document.createElement('details');d.innerHTML='<summary>🚀 '+T('Font Studio Pro','Font Studio Pro')+'</summary><div class="muted">'+T('ابزارهای پیشرفته برای فونت فارسی/عربی و فونت‌های حرفه‌ای.','Advanced tools for Persian/Arabic and professional font work.')+'</div><div class="progrid">'+
+ '<button class="b p" id="pJoin">🔗 '+T('اتصال خودکار حروف','Auto joining')+'</button>'+ '<button class="b" id="pKern">↔️ '+T('Smart Kerning','Smart Kerning')+'</button>'+ '<button class="b" id="pMark">◌ '+T('Mark Positioning','Mark Positioning')+'</button>'+ '<button class="b" id="pComp">🧩 '+T('Component Glyph','Component Glyph')+'</button>'+ '<button class="b" id="pBatch">⚡ '+T('Batch Glyph Generator','Batch Glyph Generator')+'</button>'+ '<button class="b" id="pCmp">↔️ '+T('مقایسه قبل/بعد','Before / After')+'</button>'+ '<button class="b" id="pVar">🎚️ '+T('Variable Font Lab','Variable Font Lab')+'</button>'+ '</div>';m.appendChild(d);d.querySelector('#pJoin').onclick=autoJoining;d.querySelector('#pKern').onclick=function(){var n=smartKern();A.toast(n?T(n+' جفت کرنینگ ساخته/اصلاح شد ✔','Created/adjusted '+n+' kerning pairs ✔'):T('جفت مناسبی پیدا نشد','No suitable pairs found'));};d.querySelector('#pMark').onclick=markDialog;d.querySelector('#pComp').onclick=componentDialog;d.querySelector('#pBatch').onclick=batchDialog;d.querySelector('#pCmp').onclick=compareDialog;d.querySelector('#pVar').onclick=variableDialog;}
+ var old=A.afterTools;A.afterTools=function(m){if(old)old(m);proPanel(m);};
+diff -ruN orig/web/js/rules.js fs/web/js/rules.js
+--- orig/web/js/rules.js	2026-12-10 00:00:00.000000000 +0000
++++ fs/web/js/rules.js	2026-12-11 23:59:54.529734615 +0000
+@@ -94,7 +94,7 @@
+   /* فارسی / عربی */
+   if (hasArabic(font)) {
+     [[0x200C, 'ZWNJ (نیم‌فاصله)'], [0x200D, 'ZWJ'], [0x640, 'کشیده (tatweel)'], [0x25CC, 'دایرهٔ نقطه‌چین (برای نمایش اعراب)']].forEach(function (q) { if (gbyUni(font, q[0]) < 0) add('ar-' + q[0].toString(16), q[0] === 0x200C ? 'err' : 'warn', 'فونت عربی/فارسی است ولی ' + q[1] + ' (U+' + q[0].toString(16).toUpperCase() + ') ندارد.'); });
+-    var gs = null; try { gs = font.extra.GSUB ? FS.otl.parse(font.extra.GSUB, 'GSUB') : null; } catch (e) { }
++    var gs = null; try { gs = font.extra.GSUB ? FS.otl.parse(font.extra.GSUB, 'GSUB') : null; } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('rules.js', e); }
+     if (!gs) add('ar-gsub', 'err', 'فونت عربی/فارسی بدون GSUB است؛ حروف متصل نمی‌شوند.');
+     else { var tags = {}; gs.features.forEach(function (f) { tags[f.tag] = 1; }); ['init', 'medi', 'fina', 'isol'].forEach(function (t) { if (!tags[t]) add('ar-feat-' + t, 'err', 'ویژگی GSUB «' + t + '» وجود ندارد.'); }); if (!tags.rlig && !tags.liga) add('ar-lam-alef', 'warn', 'ویژگی rlig/liga برای لام‌الف وجود ندارد.'); if (!gs.scripts.some(function (s) { return s.tag === 'arab'; })) add('ar-script', 'warn', 'اسکریپت arab در GSUB تعریف نشده است.'); }
+     if (!font.extra.GPOS) add('ar-gpos', 'warn', 'بدون GPOS؛ اعراب (فتحه، کسره، …) جای‌گذاری نمی‌شوند.');
+@@ -104,7 +104,7 @@
+   if (!R.length) add('ok', 'info', 'هیچ مشکلی پیدا نشد.');
+   return R;
+ }
+-function fixAll(font, results) { var n = 0; (results || check(font)).forEach(function (r) { if (r.fix) { try { r.fix(); n++; } catch (e) { } } }); return n; }
++function fixAll(font, results) { var n = 0; (results || check(font)).forEach(function (r) { if (r.fix) { try { r.fix(); n++; } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('rules.js', e); } } }); return n; }
+ FS.rules = { check: check, fixAll: fixAll, bboxAll: bboxAll };
+ 
+ /* ================= Inspector: دیکود جدول‌ها ================= */
+diff -ruN orig/web/js/sfnt.js fs/web/js/sfnt.js
+--- orig/web/js/sfnt.js	2026-12-10 00:00:00.000000000 +0000
++++ fs/web/js/sfnt.js	2026-12-11 23:59:54.523717117 +0000
+@@ -4,6 +4,9 @@
+   'use strict';
+   var FS = root.FS = root.FS || {};
+   var td = new TextDecoder('utf-8');
++  /* خطاهای غیرمرگبار به‌جای بلعیده‌شدن بی‌صدا ثبت می‌شوند (FS.swallowed برای عیب‌یابی و آزمون) */
++  FS.swallowed = FS.swallowed || [];
++  FS.swallow = function (where, e) { if (FS.swallowed.length < 200) FS.swallowed.push({ where: where, msg: String(e && e.message || e) }); if (typeof console !== 'undefined' && console.debug) console.debug('[FontStudio] ' + where + ':', e); };
+ 
+   function tagStr(dv, o) { return String.fromCharCode(dv.getUint8(o), dv.getUint8(o + 1), dv.getUint8(o + 2), dv.getUint8(o + 3)); }
+   function tagBytes(t) { return [t.charCodeAt(0), t.charCodeAt(1), t.charCodeAt(2), t.charCodeAt(3)]; }
+@@ -90,15 +93,20 @@
+   }
+ 
+   /* ---------- cmap ---------- */
+-  function parseCmap(t) {
++  function parseCmap(t, uvsOut) {
+     var map = {};
+-    if (!t) return map;
+-    var dv = new DataView(t.buffer, t.byteOffset, t.byteLength), n = dv.getUint16(2), best = -1, bestScore = -1;
++    if (!t || t.length < 4) return map;
++    var dv = new DataView(t.buffer, t.byteOffset, t.byteLength), n = dv.getUint16(2), best = -1, bestScore = -1, uvsOff = -1;
+     for (var i = 0; i < n; i++) {
++      if (4 + i * 8 + 8 > t.length) break;
+       var pid = dv.getUint16(4 + i * 8), eid = dv.getUint16(6 + i * 8), off = dv.getUint32(8 + i * 8);
++      if (off + 2 > t.length) continue;
++      var fm = dv.getUint16(off);
++      if (fm === 14) { if (uvsOff < 0) uvsOff = off; continue; }          /* انتخاب‌گرهای تنوع (format 14) جدا خوانده می‌شود */
+       var score = (pid === 3 && eid === 10) ? 5 : (pid === 0 && (eid === 4 || eid === 6)) ? 4 : (pid === 3 && eid === 1) ? 3 : (pid === 0) ? 2 : (pid === 3 && eid === 0) ? 1 : 0;
+       if (score > bestScore) { bestScore = score; best = off; }
+     }
++    if (uvsOff >= 0 && uvsOut) parseUvs(dv, t, uvsOff, uvsOut);
+     if (best < 0) return map;
+     var f = dv.getUint16(best);
+     if (f === 4) {
+@@ -112,18 +120,69 @@
+           if (g) map[c] = g;
+         }
+       }
+-    } else if (f === 12) {
++    } else if (f === 12 || f === 13) {
+       var ng = dv.getUint32(best + 12);
+-      for (var k = 0; k < ng; k++) { var o = best + 16 + k * 12, sc2 = dv.getUint32(o), ec = dv.getUint32(o + 4), sg = dv.getUint32(o + 8); for (var cc = sc2; cc <= ec && cc - sc2 < 0x20000; cc++) map[cc] = sg + (cc - sc2); }
++      for (var k = 0; k < ng; k++) {
++        var o = best + 16 + k * 12; if (o + 12 > t.length) break;
++        var sc2 = dv.getUint32(o), ec = dv.getUint32(o + 4), sg = dv.getUint32(o + 8);
++        for (var cc = sc2; cc <= ec && cc - sc2 < 0x20000; cc++) map[cc] = f === 13 ? sg : sg + (cc - sc2);
++      }
++    } else if (f === 10) {
++      var f10 = dv.getUint32(best + 12), c10 = dv.getUint32(best + 16);
++      for (var q10 = 0; q10 < c10; q10++) { var g10 = dv.getUint16(best + 20 + q10 * 2); if (g10) map[f10 + q10] = g10; }
+     } else if (f === 6) {
+       var first = dv.getUint16(best + 6), cnt = dv.getUint16(best + 8);
+       for (var q = 0; q < cnt; q++) { var gg = dv.getUint16(best + 10 + q * 2); if (gg) map[first + q] = gg; }
++    } else if (f === 2) {
++      /* فرمت ۲: نگاشت بایت‌بالا (CJK قدیمی) */
++      var subO = best + 518;
++      for (var hb = 0; hb < 256; hb++) {
++        var key = dv.getUint16(best + 6 + hb * 2) / 8, sh = subO + key * 8;
++        if (sh + 8 > t.length) continue;
++        var fc = dv.getUint16(sh), ec2 = dv.getUint16(sh + 2), idl = dv.getInt16(sh + 4), iro = dv.getUint16(sh + 6);
++        if (key === 0) {                                  /* کد تک‌بایتی */
++          if (hb >= fc && hb < fc + ec2) { var pp0 = sh + 6 + iro + (hb - fc) * 2; if (pp0 + 2 <= t.length) { var g2 = dv.getUint16(pp0); if (g2) { g2 = (g2 + idl) & 0xFFFF; if (g2) map[hb] = g2; } } }
++        } else {
++          for (var lo = fc; lo < fc + ec2 && lo < 256; lo++) {
++            var pp = sh + 6 + iro + (lo - fc) * 2; if (pp + 2 > t.length) continue;
++            var g3 = dv.getUint16(pp); if (g3) { g3 = (g3 + idl) & 0xFFFF; if (g3) map[(hb << 8) | lo] = g3; }
++          }
++        }
++      }
+     } else if (f === 0) {
+       for (var z = 0; z < 256; z++) { var g0 = t[best + 6 + z]; if (g0) map[z] = g0; }
+     }
+     return map;
+   }
+-  function buildCmap(map) {
++  /* cmap format 14 (Unicode Variation Sequences): [{vs, cp, def:true} | {vs, cp, gid}] */
++  function parseUvs(dv, t, o, out) {
++    var nr = dv.getUint32(o + 6);
++    for (var i = 0; i < nr && i < 512; i++) {
++      var r = o + 10 + i * 11; if (r + 11 > t.length) break;
++      var vs = (dv.getUint8(r) << 16) | dv.getUint16(r + 1), dOff = dv.getUint32(r + 3), nOff = dv.getUint32(r + 7);
++      if (dOff) { var dn = dv.getUint32(o + dOff); for (var k = 0; k < dn && k < 70000; k++) { var q = o + dOff + 4 + k * 4; if (q + 4 > t.length) break; var st = (dv.getUint8(q) << 16) | dv.getUint16(q + 1), ad = dv.getUint8(q + 3); for (var j = 0; j <= ad; j++) out.push({ vs: vs, cp: st + j, def: true }); } }
++      if (nOff) { var nn = dv.getUint32(o + nOff); for (var m = 0; m < nn && m < 70000; m++) { var q2 = o + nOff + 4 + m * 5; if (q2 + 5 > t.length) break; out.push({ vs: vs, cp: (dv.getUint8(q2) << 16) | dv.getUint16(q2 + 1), gid: dv.getUint16(q2 + 3) }); } }
++    }
++  }
++  function buildUvs(list) {
++    var by = {}; list.forEach(function (e) { (by[e.vs] = by[e.vs] || { d: [], n: [] })[e.def ? 'd' : 'n'].push(e); });
++    var vss = Object.keys(by).map(Number).sort(function (a, b) { return a - b; });
++    var parts = [], recSize = 10 + vss.length * 11, off = recSize, recs = [];
++    vss.forEach(function (vs) {
++      var d = by[vs].d.sort(function (a, b) { return a.cp - b.cp; }), nd = by[vs].n.sort(function (a, b) { return a.cp - b.cp; });
++      var rg = []; d.forEach(function (e) { var l = rg[rg.length - 1]; if (l && e.cp === l.s + l.c + 1 && l.c < 255) l.c++; else if (!l || e.cp !== l.s + l.c) rg.push({ s: e.cp, c: 0 }); });
++      var dOff = 0, nOff = 0;
++      if (rg.length) { var db = new Uint8Array(4 + rg.length * 4), dd = new DataView(db.buffer); dd.setUint32(0, rg.length); rg.forEach(function (r, i) { dd.setUint8(4 + i * 4, r.s >> 16); dd.setUint16(5 + i * 4, r.s & 0xFFFF); dd.setUint8(7 + i * 4, r.c); }); dOff = off; off += db.length; parts.push(db); }
++      if (nd.length) { var nb = new Uint8Array(4 + nd.length * 5), nv = new DataView(nb.buffer); nv.setUint32(0, nd.length); nd.forEach(function (e, i) { nv.setUint8(4 + i * 5, e.cp >> 16); nv.setUint16(5 + i * 5, e.cp & 0xFFFF); nv.setUint16(7 + i * 5, e.gid); }); nOff = off; off += nb.length; parts.push(nb); }
++      recs.push([vs, dOff, nOff]);
++    });
++    var out = new Uint8Array(off), v = new DataView(out.buffer);
++    v.setUint16(0, 14); v.setUint32(2, off); v.setUint32(6, vss.length);
++    recs.forEach(function (r, i) { var p = 10 + i * 11; v.setUint8(p, r[0] >> 16); v.setUint16(p + 1, r[0] & 0xFFFF); v.setUint32(p + 3, r[1]); v.setUint32(p + 7, r[2]); });
++    var pos = recSize; parts.forEach(function (b) { out.set(b, pos); pos += b.length; });
++    return out;
++  }
++  function buildCmap(map, uvs) {
+     var codes = Object.keys(map).map(Number).sort(function (a, b) { return a - b; });
+     var bmp = codes.filter(function (c) { return c < 0xFFFF; }), hasAstral = codes.some(function (c) { return c > 0xFFFF; });
+     var segs = [];
+@@ -145,6 +204,12 @@
+       gr.forEach(function (r, i) { d12.setUint32(16 + i * 12, r.s); d12.setUint32(20 + i * 12, r.e); d12.setUint32(24 + i * 12, r.g); });
+       sub.push({ pid: 0, eid: 4, data: f12 }, { pid: 3, eid: 10, data: f12 });
+     }
++    /* Mac Roman (1,0): فقط ASCII چاپی که شمارهٔ گلیفش در یک بایت جا می‌شود (برای ابزارهای قدیمی) */
++    var f0 = new Uint8Array(262), d0 = new DataView(f0.buffer), anyMac = false; d0.setUint16(0, 0); d0.setUint16(2, 262);
++    for (var mc = 0x20; mc < 0x7F; mc++) if (map[mc] != null && map[mc] < 256) { f0[6 + mc] = map[mc]; anyMac = true; }
++    if (anyMac) sub.push({ pid: 1, eid: 0, data: f0 });
++    if (uvs && uvs.length) sub.push({ pid: 0, eid: 5, data: buildUvs(uvs) });
++    sub.sort(function (a, b) { return a.pid - b.pid || a.eid - b.eid; });
+     var hdr = 4 + sub.length * 8, uniq = [], offs = {};
+     var total = hdr; sub.forEach(function (s) { if (uniq.indexOf(s.data) < 0) { uniq.push(s.data); offs[uniq.length - 1] = total; total += s.data.length; } });
+     var out = new Uint8Array(total), dv = new DataView(out.buffer);
+@@ -358,7 +423,7 @@
+       contours = c.glyphs.map(function (g) { return FS.cff.toQuadratic(g.contours); }); cffGlyphs = c.glyphs;
+       warnings.push('فونت OTF/' + (T['CFF '] ? 'CFF' : 'CFF2') + ' بود: برای سازگاری با ابزارها یک تقریب درجه‌دو (TrueType) هم ساخته شد؛ بزیهٔ مکعبی اصلی نگه داشته می‌شود (ویرایش مکعبی و خروجی OTF بدون افت).');
+     }
+-    var cmap = parseCmap(T.cmap), uni = {};
++    var uvsRaw = [], cmap = parseCmap(T.cmap, uvsRaw), uni = {};
+     Object.keys(cmap).forEach(function (cp) { var g = cmap[cp]; (uni[g] = uni[g] || []).push(+cp); });
+     var post = parsePost(T.post, numGlyphs);
+     var glyphs = [];
+@@ -369,21 +434,29 @@
+       glyphs.push({ name: nm, adv: adv, contours: contours[g] || [], unicodes: (uni[g] || []).sort(function (a, b) { return a - b; }) });
+     }
+     uniqueNames(glyphs);
+-    if (cffGlyphs && FS.cubic) glyphs.forEach(function (g, i) { try { var cc = cffGlyphs[i] && FS.cubic.fromCffParsed(cffGlyphs[i].contours); if (cc && cc.length) g.cub = { c: cc, h: FS.cubic.hash(g.contours) }; } catch (e) { } });
++    var cubicFail = [];
++    if (cffGlyphs && FS.cubic) glyphs.forEach(function (g, i) { try { var cc = cffGlyphs[i] && FS.cubic.fromCffParsed(cffGlyphs[i].contours); if (cc && cc.length) g.cub = { c: cc, h: FS.cubic.hash(g.contours) }; } catch (e) { cubicFail.push(g.name || i); } });
++    if (cubicFail.length) warnings.push('بزیهٔ مکعبی اصلی ' + cubicFail.length + ' گلیف خوانده نشد و به تقریب درجه‌دو تنزل یافت (مثلاً: ' + cubicFail.slice(0, 5).join(', ') + ').');
+     var hdr = { macStyle: hd.getUint16(44), flags: hd.getUint16(16), revision: hd.getInt32(4) / 65536, created: [hd.getUint32(20), hd.getUint32(24)], lowestRecPPEM: hd.getUint16(46) };
+     var os2 = parseOS2(T['OS/2'], upm);
++    var uvs = uvsRaw.map(function (e) { if (e.def) return e; var gg = glyphs[e.gid]; return gg ? { vs: e.vs, cp: e.cp, name: gg.name } : null; }).filter(Boolean);
+     var font = {
+       upm: upm, glyphs: glyphs, names: parseName(T.name), head: hdr, os2: os2, post: post.info,
+       hhea: { asc: hh.getInt16(4), desc: hh.getInt16(6), gap: hh.getInt16(8) },
+       extra: {}, flavor: rt.kind, origGlyphCount: numGlyphs, origNames: glyphs.map(function (g) { return g.name; }), warnings: warnings
+     };
+     if (!os2.typoAsc && !os2.winAsc) { os2.typoAsc = font.hhea.asc; os2.typoDesc = font.hhea.desc; os2.winAsc = Math.max(0, font.hhea.asc); os2.winDesc = Math.abs(font.hhea.desc); }
++    font.uvs = uvs;
+     if (T.fvar) font.warnings.push('فونت متغیر (variable) بود: نمونهٔ پیش‌فرض آن ویرایش و به فونت ثابت تبدیل می‌شود.');
+     if (T.fpgm || T.prep || T.cvt) font.warnings.push('دستورهای هینتینگ TrueType حذف می‌شود (روی اندروید و وب لازم نیست).');
++    /* جدول‌هایی که محتوای واقعی دارند و در این ویرایشگر بازسازی نمی‌شوند: کاربر باید بداند */
++    var LOST = { vhea: 'چیدمان عمودی', vmtx: 'چیدمان عمودی', VORG: 'چیدمان عمودی', STAT: 'سبک‌های فونت متغیر (STAT)', sbix: 'ایموجی بیت‌مپی (sbix)', CBDT: 'ایموجی بیت‌مپی (CBDT/CBLC)', CBLC: 'ایموجی بیت‌مپی (CBDT/CBLC)', EBDT: 'بیت‌مپ‌های توکار (EBDT/EBLC)', EBLC: 'بیت‌مپ‌های توکار (EBDT/EBLC)', EBSC: 'بیت‌مپ‌های توکار (EBDT/EBLC)', 'SVG ': 'گلیف‌های رنگی SVG', PCLT: 'جدول PCLT', DSIG: 'امضای دیجیتال (پس از ویرایش نامعتبر می‌شد)', hdmx: 'هینت افقی (hdmx)', VDMX: 'جدول VDMX', LTSH: 'جدول LTSH' };
++    var lostMsg = {}; Object.keys(LOST).forEach(function (t) { if (T[t]) lostMsg[LOST[t]] = (lostMsg[LOST[t]] || []).concat(t.trim()); });
++    Object.keys(lostMsg).forEach(function (k) { font.warnings.push('هشدار: ' + k + ' در فونت بود و حذف می‌شود (جدول: ' + lostMsg[k].join(', ') + ').'); });
+     Object.keys(T).forEach(function (t) { if (DROP_ON_ANY.indexOf(t) < 0) font.extra[t] = new Uint8Array(T[t]); });
+     if (T.kern && !font.extra.kern) font.extra.kern = new Uint8Array(T.kern);
+     if (T.COLR && T.CPAL && FS.color) { /* رنگ: COLR/CPAL نسخهٔ ۰ و ۱ به تعریف‌های نام‌محور تبدیل می‌شود (در خروجی دوباره ساخته می‌شود) */
+-      try { var cd = FS.color.parse({ glyphs: glyphs, upm: upm, extra: { COLR: T.COLR, CPAL: T.CPAL } }); if (cd.palette.length && (Object.keys(cd.glyphs).length || (cd.v1 && Object.keys(cd.v1).length))) { font.colorDefs = cd; font.warnings.push('فونت رنگی بود: لایه‌های COLR' + (cd.v1 ? ' (نسخهٔ ۱ هم)' : '') + ' در «Color Glyphs» ویرایش‌پذیر است.'); } } catch (e) { }
++      try { var cd = FS.color.parse({ glyphs: glyphs, upm: upm, extra: { COLR: T.COLR, CPAL: T.CPAL } }); if (cd.palette.length && (Object.keys(cd.glyphs).length || (cd.v1 && Object.keys(cd.v1).length))) { font.colorDefs = cd; font.warnings.push('فونت رنگی بود: لایه‌های COLR' + (cd.v1 ? ' (نسخهٔ ۱ هم)' : '') + ' در «Color Glyphs» ویرایش‌پذیر است.'); } } catch (e) { font.warnings.push('هشدار: خواندن لایه‌های رنگی COLR/CPAL ناموفق بود و رنگ‌ها حذف می‌شود (' + (e && e.message || e) + ').'); }
+     }
+     font.snapshot = glyphs.map(function (g) { return JSON.parse(JSON.stringify(g.contours)); });
+     return font;
+@@ -438,7 +511,9 @@
+     mp.setUint32(0, 0x00010000); mp.setUint16(4, n); mp.setUint16(6, Math.max(gl.maxPts, 0)); mp.setUint16(8, Math.max(gl.maxCont, 0)); mp.setUint16(10, gl.maxCompPts); mp.setUint16(12, gl.maxCompCont); mp.setUint16(14, 2);
+     var hi = font.hintInfo || {}; mp.setUint16(16, hi.twilight || 0); mp.setUint16(18, hi.storage || 0); mp.setUint16(20, hi.fdefs || 0); mp.setUint16(22, 0); mp.setUint16(24, Math.min(65535, Math.max(hi.stack || 0, (gl.maxInstr || hi.prepInstr) ? 64 : 0))); mp.setUint16(26, Math.max(gl.maxInstr, hi.prepInstr || 0, hi.fpgmInstr || 0)); mp.setUint16(28, gl.maxCompEl); mp.setUint16(30, gl.maxDepth);
+     T.maxp = maxp;
+-    T.cmap = buildCmap(cmap);
++    var uvsOut = [], idxByName = {}; font.glyphs.forEach(function (g, i) { idxByName[g.name] = i; });
++    (font.uvs || []).forEach(function (e) { if (e.def) uvsOut.push(e); else if (idxByName[e.name] != null) uvsOut.push({ vs: e.vs, cp: e.cp, gid: idxByName[e.name] }); });
++    T.cmap = buildCmap(cmap, uvsOut);
+     T.name = buildName(font.names);
+     T.post = buildPost(font);
+     var keep = layoutStable(font);
+diff -ruN orig/web/js/shaper.js fs/web/js/shaper.js
+--- orig/web/js/shaper.js	2026-12-10 00:00:00.000000000 +0000
++++ fs/web/js/shaper.js	2026-12-11 23:59:54.530584891 +0000
+@@ -49,7 +49,7 @@
+     gpos: font.extra && font.extra.GPOS ? FS.otl.parse(font.extra.GPOS, 'GPOS') : null,
+     gdef: font.extra && font.extra.GDEF ? FS.otl.parseGDEF(font.extra.GDEF) : null, kernMap: null,
+     fvG: font.extra && font.extra.GSUB ? parseFV(font.extra.GSUB) : null, fvP: font.extra && font.extra.GPOS ? parseFV(font.extra.GPOS) : null };
+-  try { var kt = font.extra && font.extra.kern ? FS.otl.parseKern(font.extra.kern) : null; if (kt) { c.kernMap = {}; kt.forEach(function (pairs) { pairs.forEach(function (p) { c.kernMap[p[0] + ',' + p[1]] = (c.kernMap[p[0] + ',' + p[1]] || 0) + p[2]; }); }); } } catch (e) { }
++  try { var kt = font.extra && font.extra.kern ? FS.otl.parseKern(font.extra.kern) : null; if (kt) { c.kernMap = {}; kt.forEach(function (pairs) { pairs.forEach(function (p) { c.kernMap[p[0] + ',' + p[1]] = (c.kernMap[p[0] + ',' + p[1]] || 0) + p[2]; }); }); } } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('shaper.js', e); }
+   font._shp = c; return c;
+ }
+ function glyphStamp(font) { var h = font.glyphs.length; for (var i = 0; i < font.glyphs.length; i += 1) { var g = font.glyphs[i]; h = (h * 31 + (g.adv | 0) + (g.unicodes ? g.unicodes.length : 0) * 7) | 0; } return h; }
+@@ -755,7 +755,7 @@
+   var refFont = null, refName = '';
+   function drawLine(c, font, text, x0, base, px, rtlW, dirOpt) {
+     var r = FS.shape.run(font, text, { dir: dirOpt }), s = px / font.upm, sx = r.rtl ? rtlW - r.width * s : x0; c.save();
+-    r.glyphs.forEach(function (g) { if (g.hidden) return; c.save(); c.translate(sx + g.x * s, base - g.y * s); c.scale(s, -s); try { c.fill(new Path2D(FS.geom.pathD(FS.shape.outline(font, g.gi), false)), 'nonzero'); } catch (e) { } c.restore(); }); c.restore(); return r.width * s;
++    r.glyphs.forEach(function (g) { if (g.hidden) return; c.save(); c.translate(sx + g.x * s, base - g.y * s); c.scale(s, -s); try { c.fill(new Path2D(FS.geom.pathD(FS.shape.outline(font, g.gi), false)), 'nonzero'); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('shaper.js', e); } c.restore(); }); c.restore(); return r.width * s;
+   }
+   function renderExtras(txt, res, dirV) {
+     var mode = $('shM').value, cv = $('shX'), r = cv.getBoundingClientRect(), W = r.width || 300, d = root.devicePixelRatio || 1, ink = getComputedStyle(document.documentElement).getPropertyValue('--fg') || '#000', dirOpt = dirV === 'ttb' ? 'auto' : dirV, hgt;
+diff -ruN orig/web/js/shapes.js fs/web/js/shapes.js
+--- orig/web/js/shapes.js	2026-12-10 00:00:00.000000000 +0000
++++ fs/web/js/shapes.js	2026-12-11 23:59:54.530993084 +0000
+@@ -637,7 +637,7 @@
+         try {
+           var gap = o.gap != null ? o.gap : Math.round(size * 0.14), L2 = hollowLayers(rs, tg, hw, hi, gap, cum, size, 1.08);
+           if (L2.ring) ring = L2.ring; ring.body = L2.body;
+-        } catch (e) { }
++        } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('shapes.js', e); }
+       }
+       return ring;
+     }
+diff -ruN orig/web/js/tools2.js fs/web/js/tools2.js
+--- orig/web/js/tools2.js	2026-12-10 00:00:00.000000000 +0000
++++ fs/web/js/tools2.js	2026-12-11 23:59:54.531295349 +0000
+@@ -37,7 +37,7 @@
+     if (cp) { var d = new DataView(cp.buffer, cp.byteOffset, cp.byteLength), n = u16(d, 2), off = u32(d, 8), first = u16(d, 12); for (var i = 0; i < n; i++) { var o = off + (first + i) * 4; out.palette.push([cp[o + 2], cp[o + 1], cp[o], cp[o + 3]]); } }
+     if (cl) { var c = new DataView(cl.buffer, cl.byteOffset, cl.byteLength), nb = u16(c, 2), bo = u32(c, 4), lo = u32(c, 8); for (var j = 0; j < nb; j++) { var r = bo + j * 6, base = u16(c, r), fi = u16(c, r + 2), nl = u16(c, r + 4), lays = []; for (var k = 0; k < nl; k++) { var q = lo + (fi + k) * 4; lays.push([font.glyphs[u16(c, q)] ? font.glyphs[u16(c, q)].name : '', u16(c, q + 2)]); } if (font.glyphs[base]) out.glyphs[font.glyphs[base].name] = lays; } }
+     if (cl && FS.colr1) FS.colr1.parseInto(font, out, cl, cp); /* COLR v1 */
+-  } catch (e) { }
++  } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('tools2.js', e); }
+   return out;
+ }
+ function sync(font) { /* از font.colorDefs جدول‌های COLR و CPAL را می‌سازد */
+@@ -105,7 +105,7 @@
+     L.body.querySelectorAll('[data-ld]').forEach(function (i) { i.onclick = function () { lays.splice(+i.dataset.ld, 1); render(); }; });
+     var al = $('#clAddL'); if (al) al.onclick = function () { (D.glyphs[base] = D.glyphs[base] || []).push([base, 0]); render(); };
+     $('#clSave').onclick = function () { sync(f); markDirty(); $('#clO').textContent = '✔ COLR ' + (f.extra.COLR ? f.extra.COLR.length : 0) + ' B · CPAL ' + (f.extra.CPAL ? f.extra.CPAL.length : 0) + ' B'; };
+-    function preview() { var cv = $('#clV'), r = cv.getBoundingClientRect(), d = root.devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; var c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); var s = (r.height - 20) / (f.upm * 1.2), byName = {}; f.glyphs.forEach(function (g, i) { byName[g.name] = i; }); (D.glyphs[base] || []).forEach(function (l) { var gi = byName[l[0]]; if (gi === undefined) return; var col = D.palette[l[1]] || [0, 0, 0, 255]; c.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (col[3] / 255) + ')'; c.save(); c.translate(20, r.height - 10 - f.upm * 0.2 * s); c.scale(s, -s); try { c.fill(new Path2D(FS.geom.pathD(FS.shape.outline(f, gi), false)), 'nonzero'); } catch (e) { } c.restore(); }); }
++    function preview() { var cv = $('#clV'), r = cv.getBoundingClientRect(), d = root.devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; var c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); var s = (r.height - 20) / (f.upm * 1.2), byName = {}; f.glyphs.forEach(function (g, i) { byName[g.name] = i; }); (D.glyphs[base] || []).forEach(function (l) { var gi = byName[l[0]]; if (gi === undefined) return; var col = D.palette[l[1]] || [0, 0, 0, 255]; c.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (col[3] / 255) + ')'; c.save(); c.translate(20, r.height - 10 - f.upm * 0.2 * s); c.scale(s, -s); try { c.fill(new Path2D(FS.geom.pathD(FS.shape.outline(f, gi), false)), 'nonzero'); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('tools2.js', e); } c.restore(); }); }
+     preview();
+   }
+   render();
+@@ -126,7 +126,7 @@
+ function openSnap() {
+   if (!needFont()) return; var f = A.S.font, K = FS.kit, L = K.lab('🕘 Snapshots', T('نسخه‌بندی پروژه', 'Project versions'), 'snp'); if (!L) return; var ws = A.Host && A.Host.ws;
+   function render() {
+-    var list = []; try { list = ws.list('snapshots').filter(function (x) { return /\.dfproj$/.test(x.name); }).sort(function (a, b) { return a.name < b.name ? 1 : -1; }); } catch (e) { }
++    var list = []; try { list = ws.list('snapshots').filter(function (x) { return /\.dfproj$/.test(x.name); }).sort(function (a, b) { return a.name < b.name ? 1 : -1; }); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('tools2.js', e); }
+     L.body.innerHTML = '<section class="card"><div class="row"><input id="snN" placeholder="' + T('نام نسخه', 'Name') + '" style="flex:1"><button class="b p" id="snS">💾 ' + T('ذخیرهٔ نسخه', 'Save snapshot') + '</button></div><div id="snO" class="muted"></div></section><section class="card">' + (list.length ? list.map(function (x, i) { return '<div class="row" dir="ltr" style="padding:3px 0;border-bottom:1px solid var(--line)"><span class="grow">' + esc(x.name.replace(/\.dfproj$/, '')) + '</span><button class="b" data-d="' + i + '">Δ</button><button class="b" data-r="' + i + '">↩</button></div>'; }).join('') : '<div class="muted">' + T('نسخه‌ای ذخیره نشده', 'No snapshots yet') + '</div>') + '</section>';
+     var $ = function (s) { return L.body.querySelector(s); };
+     $('#snS').onclick = async function () { try { A.flushLayout && A.flushLayout(); var bytes = FS.io.saveProject(f, A.S.meta); await ws.put(snapKey($('#snN').value || 'snap'), bytes); $('#snO').textContent = '✔ ' + (bytes.length / 1024).toFixed(0) + ' KB'; render(); } catch (e) { $('#snO').textContent = e.message; } };
+diff -ruN orig/web/js/ultra.js fs/web/js/ultra.js
+--- orig/web/js/ultra.js	2026-12-10 00:00:00.000000000 +0000
++++ fs/web/js/ultra.js	2026-12-11 23:59:54.531670446 +0000
+@@ -230,8 +230,8 @@
+ 
+ /* ---------- ابزارهای رابط ---------- */
+ function touch(gi) {
+-  S.ttf = null; S.dirty = true; try { A.Host && A.Host.setUnsaved && A.Host.setUnsaved(true); } catch (e) { }
+-  try { if (S.ed) { S.ed.sel = {}; S.ed.draw(); } } catch (e) { }
++  S.ttf = null; S.dirty = true; try { A.Host && A.Host.setUnsaved && A.Host.setUnsaved(true); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('ultra.js', e); }
++  try { if (S.ed) { S.ed.sel = {}; S.ed.draw(); } } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('ultra.js', e); }
+   if (A.changed && S.font && S.font.glyphs.length) A.changed(Math.max(0, Math.min(gi | 0, S.font.glyphs.length - 1)), true);
+ }
+ function runOn(idx, fn) {
+diff -ruN orig/web/js/ultra2.js fs/web/js/ultra2.js
+--- orig/web/js/ultra2.js	2026-12-10 00:00:00.000000000 +0000
++++ fs/web/js/ultra2.js	2026-12-11 23:59:54.531908559 +0000
+@@ -385,8 +385,8 @@
+ function field(id, label, val, extra) { return '<label class="f">' + label + '<input id="' + id + '" type="number" value="' + val + '"' + (extra || '') + '></label>'; }
+ function card(title, desc, body, out) { return '<div class="card ul-card"><h3>' + title + '</h3><div class="muted">' + desc + '</div>' + body + '<div class="muted ul-out" id="' + out + '"></div></div>'; }
+ function touch(gi) {
+-  S.ttf = null; S.dirty = true; try { A.Host && A.Host.setUnsaved && A.Host.setUnsaved(true); } catch (e) { }
+-  try { if (S.ed) { S.ed.sel = {}; S.ed.draw(); } } catch (e) { }
++  S.ttf = null; S.dirty = true; try { A.Host && A.Host.setUnsaved && A.Host.setUnsaved(true); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('ultra2.js', e); }
++  try { if (S.ed) { S.ed.sel = {}; S.ed.draw(); } } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('ultra2.js', e); }
+   if (A.changed && S.font && S.font.glyphs.length) A.changed(Math.max(0, Math.min(gi | 0, S.font.glyphs.length - 1)), true);
+ }
+ function yieldUI() { return new Promise(function (r) { setTimeout(r, 0); }); }
+@@ -402,7 +402,7 @@
+   if (items.length) { A.pushHistory(items); touch(items[0].gi); }
+   return { changed: items.length, info: info };
+ }
+-function guard(fn) { return function () { var self = this, a = arguments; Promise.resolve().then(function () { return fn.apply(self, a); }).catch(function (e) { try { A.busy(''); } catch (_) { } A.fail(e); }); }; }
++function guard(fn) { return function () { var self = this, a = arguments; Promise.resolve().then(function () { return fn.apply(self, a); }).catch(function (e) { try { A.busy(''); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('ultra2.js', e); } A.fail(e); }); }; }
+ function nm(f, gi) { var g = f.glyphs[gi]; return (g && g.name) || ('#' + gi); }
+ 
+ function openPlus() {
+diff -ruN orig/web/js/ultra3.js fs/web/js/ultra3.js
+--- orig/web/js/ultra3.js	2026-12-10 00:00:00.000000000 +0000
++++ fs/web/js/ultra3.js	2026-12-11 23:59:54.532093447 +0000
+@@ -28,8 +28,8 @@
+ function bbox(g){ return FS.sfnt.bboxOf(g.contours); }
+ function touch(gi){
+   S.ttf=null; S.dirty=true;
+-  try{ A.Host && A.Host.setUnsaved && A.Host.setUnsaved(true); }catch(_){}
+-  try{ if(S.ed){ S.ed.sel={}; S.ed.draw(); } }catch(_){}
++  try{ A.Host && A.Host.setUnsaved && A.Host.setUnsaved(true); }catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('ultra3.js', e); }
++  try{ if(S.ed){ S.ed.sel={}; S.ed.draw(); } }catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('ultra3.js', e); }
+   if(A.changed && S.font && S.font.glyphs.length) A.changed(Math.max(0,Math.min(gi|0,S.font.glyphs.length-1)),true);
+ }
+ function runBatch(idx, fn, msg){
+@@ -56,7 +56,7 @@
+     return {changed:items.length,info:info,errors:errors};
+   })();
+ }
+-function guard(fn){ return function(){ var self=this,args=arguments; Promise.resolve().then(function(){return fn.apply(self,args);}).catch(function(e){try{A.busy('');}catch(_){} A.fail(e);});}; }
++function guard(fn){ return function(){ var self=this,args=arguments; Promise.resolve().then(function(){return fn.apply(self,args);}).catch(function(e){try{A.busy('');}catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('ultra3.js', e); } A.fail(e);});}; }
+ function card(title, desc, body, out){
+   return '<section class="card ul-card"><h3>'+title+'</h3><div class="muted">'+desc+'</div>'+body+(out?'<div class="ul-out" id="'+out+'"></div>':'')+'</section>';
+ }
+diff -ruN orig/web/js/ultra4.js fs/web/js/ultra4.js
+--- orig/web/js/ultra4.js	2026-12-10 00:00:00.000000000 +0000
++++ fs/web/js/ultra4.js	2026-12-11 23:59:54.532339433 +0000
+@@ -26,8 +26,8 @@
+ function bbox(g){return FS.sfnt.bboxOf(g.contours);}
+ function touch(gi){
+  S.ttf=null;S.dirty=true;
+- try{A.Host&&A.Host.setUnsaved&&A.Host.setUnsaved(true);}catch(_){ }
+- try{if(S.ed){S.ed.sel={};S.ed.draw();}}catch(_){ }
++ try{A.Host&&A.Host.setUnsaved&&A.Host.setUnsaved(true);}catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('ultra4.js', e); }
++ try{if(S.ed){S.ed.sel={};S.ed.draw();}}catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('ultra4.js', e); }
+  if(A.changed&&S.font&&S.font.glyphs.length) A.changed(Math.max(0,Math.min(gi|0,S.font.glyphs.length-1)),true);
+ }
+ function runBatch(idx,fn,msg){
+@@ -50,7 +50,7 @@
+   return {changed:items.length,errors:errors,info:info};
+  })();
+ }
+-function guard(fn){return function(){var self=this,args=arguments;Promise.resolve().then(function(){return fn.apply(self,args);}).catch(function(e){try{A.busy('');}catch(_){}A.fail(e);});};}
++function guard(fn){return function(){var self=this,args=arguments;Promise.resolve().then(function(){return fn.apply(self,args);}).catch(function(e){try{A.busy('');}catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('ultra4.js', e); }A.fail(e);});};}
+ function card(title,desc,body,out){return '<section class="card ul-card"><h3>'+title+'</h3><div class="muted">'+desc+'</div>'+body+(out?'<div class="ul-out" id="'+out+'"></div>':'')+'</section>';}
+ function field(id,label,value,attrs){return '<label class="f">'+esc(label)+'<input id="'+id+'" type="number" dir="ltr" value="'+esc(value)+'" '+(attrs||'')+'></label>';}
+ function chk(id,label,on){return '<label class="chk"><input id="'+id+'" type="checkbox" '+(on?'checked':'')+'>'+esc(label)+'</label>';}
+diff -ruN orig/web/js/ultra5.js fs/web/js/ultra5.js
+--- orig/web/js/ultra5.js	2026-12-10 00:00:00.000000000 +0000
++++ fs/web/js/ultra5.js	2026-12-11 23:59:54.532699323 +0000
+@@ -240,8 +240,8 @@
+   body.querySelector('#peGo').onclick = guard(async function () {
+     preview(); if (!plan || !plan.plan.length) return; var o = opts(), n = FS.fea.persianApply(f, plan), extra = '';
+     if (body.querySelector('#peFeat').checked) { try { var fea = FS.fea.joiningFea(f, {}); if (fea) { var lay = FS.layout.open(f), r = FS.fea.compile(f, lay, fea, {}); FS.layout.commit(f); extra = ' · ' + T('ویژگی‌های اتصال: ', 'joining features: ') + r.stats.features + (r.errors.length ? ' (' + r.errors.length + ' ' + T('خطا', 'errors') + ')' : ''); } } catch (e) { extra = ' · ' + T('ویژگی‌ها ساخته نشد: ', 'features failed: ') + esc(e.message); } }
+-    S.ttf = null; S.dirty = true; try { A.Host.setUnsaved(true); } catch (_) { } S.gi = f.glyphs.findIndex(function (g) { return g.name === plan.plan[0].name; }); say(m, 'peOut', '✔ ' + n + ' ' + T('گلیف ساخته شد (composite)', 'glyphs built (composite)') + extra + ' — ' + T('برای دیدن در فهرست به تب «گلیف‌ها» بروید. (افزودن گلیف با Undo برنمی‌گردد.)', 'see them in the Glyphs tab (adding glyphs is not undoable).'));
+-    try { A.go('glyphs'); } catch (_) { }
++    S.ttf = null; S.dirty = true; try { A.Host.setUnsaved(true); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('ultra5.js', e); } S.gi = f.glyphs.findIndex(function (g) { return g.name === plan.plan[0].name; }); say(m, 'peOut', '✔ ' + n + ' ' + T('گلیف ساخته شد (composite)', 'glyphs built (composite)') + extra + ' — ' + T('برای دیدن در فهرست به تب «گلیف‌ها» بروید. (افزودن گلیف با Undo برنمی‌گردد.)', 'see them in the Glyphs tab (adding glyphs is not undoable).'));
++    try { A.go('glyphs'); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('ultra5.js', e); }
+   });
+ }
+ 
+diff -ruN orig/web/js/ultra6.js fs/web/js/ultra6.js
+--- orig/web/js/ultra6.js	2026-12-10 00:00:00.000000000 +0000
++++ fs/web/js/ultra6.js	2026-12-11 23:59:54.532963192 +0000
+@@ -56,7 +56,7 @@
+   });
+   body.querySelector('#cgFind').onclick = guard(async function () { await A.busy(T('در حال جستجو…', 'Searching…')); try { await new Promise(function (r) { setTimeout(r, 20); }); comps = FS.eng.similar(f, {}).composable; } finally { await A.busy(''); }
+     body.querySelector('#cgList').innerHTML = comps.length ? '<div class="row"><b>' + comps.length + '</b> ' + T('گلیف', 'glyphs') + '</div>' + table(['', T('گلیف', 'Glyph'), T('اجزا', 'Parts')], comps.slice(0, 120).map(function (c, i) { return ['<input type="checkbox" data-cm="' + i + '" checked>', esc(K.gname(c.gi)), esc(c.parts.map(function (p) { return p.n + '(' + p.dx + ',' + p.dy + ')'; }).join(' + '))]; })) + '<div class="row">' + btn('cgConv', '🧬 ' + T('تبدیل انتخاب‌شده‌ها', 'Convert selected'), true) + '</div>' : T('موردی پیدا نشد.', 'None found.');
+-    var cb = body.querySelector('#cgConv'); if (cb) cb.onclick = guard(function () { var n = 0; body.querySelectorAll('[data-cm]').forEach(function (c) { if (!c.checked) return; var x = comps[+c.dataset.cm]; try { FS.eng.setComp(f, x.gi, x.parts); n++; } catch (_) { } }); S.ttf = null; K.touchLayout(); out('cgFOut', '✔ ' + n + ' ' + T('گلیف composite شد', 'glyphs converted')); body.querySelector('#cgStat').textContent = stats(); });
++    var cb = body.querySelector('#cgConv'); if (cb) cb.onclick = guard(function () { var n = 0; body.querySelectorAll('[data-cm]').forEach(function (c) { if (!c.checked) return; var x = comps[+c.dataset.cm]; try { FS.eng.setComp(f, x.gi, x.parts); n++; } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('ultra6.js', e); } }); S.ttf = null; K.touchLayout(); out('cgFOut', '✔ ' + n + ' ' + T('گلیف composite شد', 'glyphs converted')); body.querySelector('#cgStat').textContent = stats(); });
+   });
+ }
+ 
+@@ -73,7 +73,7 @@
+       (d.changed.length ? card('✏️ ' + T('گلیف‌های تغییریافته', 'Changed glyphs') + ' (' + d.changed.length + ')', T('لمس نام = باز کردن در ویرایشگر (فونت فعلی)', 'tap a name to open it in the editor'), table([T('گلیف', 'Glyph'), T('تغییر', 'Change')], d.changed.slice(0, 250).map(function (c) { return ['<a href="#" data-go="' + c.gj + '">' + esc(c.name) + '</a>', esc(c.reasons.join(' · '))]; }))) : '') +
+       (d.metrics.length || d.names.length ? card('📐 ' + T('متریک و نام‌ها', 'Metrics & names'), '', '<div dir="ltr" style="font-size:12px">' + d.metrics.concat(d.names).slice(0, 80).map(esc).join('<br>') + '</div>') : '') +
+       (lay.length ? card('🔧 ' + T('جدول‌های layout', 'Layout tables'), '', table(['table', 'lookups', 'Δ', 'features', 'kern pairs'], lay)) : '');
+-    var cp = body.querySelector('#dfCopy'); if (cp) cp.onclick = function () { var txt = d.summary + '\n\n' + d.metrics.join('\n') + '\n' + d.names.join('\n'); try { A.Host.copyText(txt); A.toast(T('کپی شد', 'Copied')); } catch (_) { } };
++    var cp = body.querySelector('#dfCopy'); if (cp) cp.onclick = function () { var txt = d.summary + '\n\n' + d.metrics.join('\n') + '\n' + d.names.join('\n'); try { A.Host.copyText(txt); A.toast(T('کپی شد', 'Copied')); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('ultra6.js', e); } };
+     body.querySelectorAll('a[data-go]').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); S.gi = +a.dataset.go; m.remove(); A.go('edit'); }; });
+   }
+   body.querySelector('#dfPick').onclick = guard(async function () { var pk = await K.pickBytes(); if (!pk) return; var of = FS.sfnt.loadFont(pk.bytes.buffer.slice(pk.bytes.byteOffset, pk.bytes.byteOffset + pk.bytes.byteLength)); body.querySelector('#dfName').textContent = pk.name; await compare(of, pk.name); });
+diff -ruN orig/web/js/ultra7.js fs/web/js/ultra7.js
+--- orig/web/js/ultra7.js	2026-12-10 00:00:00.000000000 +0000
++++ fs/web/js/ultra7.js	2026-12-11 23:59:54.533157803 +0000
+@@ -16,7 +16,7 @@
+   stat();
+   body.querySelector('#ahScan').onclick = guard(async function () { await A.busy(T('در حال تحلیل…', 'Analyzing…')); var a; try { await new Promise(function (r) { setTimeout(r, 20); }); a = FS.hint.analyze(f); } finally { await A.busy(''); }
+     say(m, 'ahOut', table([T('ناحیه', 'Zone'), T('تراز', 'Flat'), 'overshoot', T('تعداد', 'Count')], a.zones.map(function (z) { return [z.top ? '▲ ' + T('بالا', 'top') : '▼ ' + T('پایین', 'bottom'), z.flat, z.over === null ? '—' : z.over, z.n]; })) + '<div>' + T('ضخامت رایج ساقهٔ افقی: ', 'Common horizontal stem: ') + (a.stem === null ? '—' : '<b>' + a.stem + '</b>') + '</div>'); });
+-  body.querySelector('#ahRun').onclick = guard(async function () { await A.busy(T('در حال ساخت hint…', 'Generating hints…')); var r; try { await new Promise(function (x) { setTimeout(x, 20); }); r = FS.hint.run(f, { x: body.querySelector('#ahX').checked, diag: body.querySelector('#ahDiag').checked, advance: body.querySelector('#ahAdv').checked }); } finally { await A.busy(''); } S.ttf = null; S.dirty = true; try { A.Host.setUnsaved(true); } catch (_) { } stat(); say(m, 'ahROut', '✔ ' + r.hinted + ' ' + T('گلیف هینت شد (', 'glyphs hinted (') + r.xHinted + ' ' + T('با محور X)، ', 'with X axis), ') + r.skipped + ' ' + T('بدون لبهٔ قابل‌هینت · ', 'without hintable edges · ') + r.zones.length + ' zones · cvt ' + r.cvt); });
++  body.querySelector('#ahRun').onclick = guard(async function () { await A.busy(T('در حال ساخت hint…', 'Generating hints…')); var r; try { await new Promise(function (x) { setTimeout(x, 20); }); r = FS.hint.run(f, { x: body.querySelector('#ahX').checked, diag: body.querySelector('#ahDiag').checked, advance: body.querySelector('#ahAdv').checked }); } finally { await A.busy(''); } S.ttf = null; S.dirty = true; try { A.Host.setUnsaved(true); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('ultra7.js', e); } stat(); say(m, 'ahROut', '✔ ' + r.hinted + ' ' + T('گلیف هینت شد (', 'glyphs hinted (') + r.xHinted + ' ' + T('با محور X)، ', 'with X axis), ') + r.skipped + ' ' + T('بدون لبهٔ قابل‌هینت · ', 'without hintable edges · ') + r.zones.length + ' zones · cvt ' + r.cvt); });
+   body.querySelector('#ahClear').onclick = guard(function () { FS.hint.clear(f); S.ttf = null; stat(); say(m, 'ahROut', '✔ ' + T('hintها حذف شد', 'hints removed')); });
+ }
+ 
+@@ -37,7 +37,7 @@
+     try { f._layout = null; var lay = FS.layout.open(f); r = FS.fea.compile(f, lay, src.value, {}); }
+     catch (e) { f._layout = null; say(m, 'fbOut', '<b style="color:#c33">' + esc(e.message) + '</b>'); return; }
+     if (r.errors.length) { f._layout = null; say(m, 'fbOut', '<b style="color:#c33">' + r.errors.length + ' ' + T('خطا — چیزی اعمال نشد', 'errors — nothing applied') + '</b><div dir="ltr" style="font-size:12px">' + r.errors.map(esc).join('<br>') + '</div>'); return; }
+-    FS.layout.commit(f); S.ttf = null; S.dirty = true; try { A.Host.setUnsaved(true); } catch (_) { }
++    FS.layout.commit(f); S.ttf = null; S.dirty = true; try { A.Host.setUnsaved(true); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('ultra7.js', e); }
+     say(m, 'fbOut', '✔ ' + r.stats.features + ' ' + T('ویژگی، ', 'features, ') + r.stats.gsub + ' GSUB + ' + r.stats.gpos + ' GPOS lookups (' + r.stats.nested + ' ' + T('تو‌در‌تو', 'nested') + '), ' + r.stats.pairs + ' ' + T('جفت کرنینگ، ', 'kern pairs, ') + r.stats.classKern + ' ' + T('قاعدهٔ کلاسی', 'class rules') + (r.warnings.length ? '<div dir="ltr" style="font-size:12px;color:#d80">' + r.warnings.map(esc).join('<br>') + '</div>' : ''));
+   });
+   body.querySelector('#fbUndo').onclick = guard(function () { if (!LASTCOMPILE) { say(m, 'fbOut', T('چیزی برای بازگردانی نیست', 'Nothing to undo')); return; } if (LASTCOMPILE.GSUB) f.extra.GSUB = LASTCOMPILE.GSUB; else delete f.extra.GSUB; if (LASTCOMPILE.GPOS) f.extra.GPOS = LASTCOMPILE.GPOS; else delete f.extra.GPOS; f.ownKern = LASTCOMPILE.own; f.layoutEdited = LASTCOMPILE.edited; f._layout = null; LASTCOMPILE = null; S.ttf = null; say(m, 'fbOut', '✔ ' + T('GSUB/GPOS به حالت قبل از کامپایل برگشت', 'GSUB/GPOS restored to pre-compile state')); });
+diff -ruN orig/web/js/ultrakit.js fs/web/js/ultrakit.js
+--- orig/web/js/ultrakit.js	2026-12-10 00:00:00.000000000 +0000
++++ fs/web/js/ultrakit.js	2026-12-11 23:59:54.533306412 +0000
+@@ -14,15 +14,15 @@
+ function chk(id, label, on) { return '<label class="chk"><input id="' + id + '" type="checkbox" ' + (on ? 'checked' : '') + '>' + esc(label) + '</label>'; }
+ function sel(id, label, opts, val) { return '<label class="f">' + esc(label) + '<select id="' + id + '">' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(val) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></label>'; }
+ function btn(id, label, primary) { return '<button class="b' + (primary ? ' p' : '') + '" id="' + id + '">' + label + '</button>'; }
+-function guard(fn) { return function () { var self = this, args = arguments; Promise.resolve().then(function () { return fn.apply(self, args); }).catch(function (e) { try { A.busy(''); } catch (_) { } A.fail(e); }); }; }
++function guard(fn) { return function () { var self = this, args = arguments; Promise.resolve().then(function () { return fn.apply(self, args); }).catch(function (e) { try { A.busy(''); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('ultrakit.js', e); } A.fail(e); }); }; }
+ function say(m, id, html) { var el = m.querySelector('#' + id); if (el) el.innerHTML = html; }
+ function touch(gi) {
+   S.ttf = null; S.dirty = true;
+-  try { A.Host && A.Host.setUnsaved && A.Host.setUnsaved(true); } catch (_) { }
+-  try { if (S.ed) { S.ed.sel = {}; S.ed.draw(); } } catch (_) { }
++  try { A.Host && A.Host.setUnsaved && A.Host.setUnsaved(true); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('ultrakit.js', e); }
++  try { if (S.ed) { S.ed.sel = {}; S.ed.draw(); } } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('ultrakit.js', e); }
+   if (A.changed && S.font && S.font.glyphs.length) A.changed(Math.max(0, Math.min((gi | 0), S.font.glyphs.length - 1)), true);
+ }
+-function touchLayout() { S.ttf = null; S.dirty = true; try { A.Host.setUnsaved(true); } catch (_) { } }
++function touchLayout() { S.ttf = null; S.dirty = true; try { A.Host.setUnsaved(true); } catch (e) { (typeof FS !== 'undefined' && FS.swallow) && FS.swallow('ultrakit.js', e); } }
+ function gname(gi) { var g = S.font && S.font.glyphs[gi]; return g ? g.name : '#' + gi; }
+ function idxByName(f) { var m = {}; f.glyphs.forEach(function (g, i) { m[g.name] = i; }); return m; }
+ function idxByUni(f) { var m = {}; f.glyphs.forEach(function (g, i) { (g.unicodes || []).forEach(function (u) { if (m[u] === undefined) m[u] = i; }); }); return m; }
