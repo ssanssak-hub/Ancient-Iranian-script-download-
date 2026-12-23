@@ -10,14 +10,12 @@
 - 🌐 مخزن‌های آمادهٔ sherpa (فارسی، انگلیسی، چندزبانه، چینی) و توکن اختیاری GitHub برای رفع محدودیت ۶۰ درخواست در ساعت (فقط روی گوشی، فقط برای api.github.com)
 - 🔧 اعمال درست قاعده‌های اعداد، تاریخ و تلفن (`*.fst` و `*.far`) برای مدل‌های چینی و Kokoro چندزبانه
 - 🎙 انتخاب گوینده در مدل‌های چندگوینده
-- 🔞 منبع «دستهٔ XXX» و جستجوی گسترده‌تر کانال‌های ۱۸+؛ فقط با حالت ۱۸+ فعال
-- 🔄 به‌روزرسانی خودکار روزانهٔ لینک‌های ماهواره‌ای در پس‌زمینه (گزینهٔ فقط وای‌فای)
+- 🔄 به‌روزرسانی خودکار روزانهٔ لینک‌های شبکه ها در پس‌زمینه (گزینهٔ فقط وای‌فای)
 - 🗑 کنارگذاشتن لینک‌های مرده و جایگزینی با لینک سالم؛ آزمون دوباره پس از ۷ روز و امکان بازگردانی
 - 🗂 افزودن مخزن، پوشه یا فایل M3U دلخواه
 - 🚩 دکمهٔ «این لینک خراب است» برای پخش فوری لینک جایگزین
 - 📊 گزارش هر به‌روزرسانی، تاریخچهٔ ۱۰ گزارش و تنظیمات خودکار
 - 📡 جمع‌آوری تازه‌ترین لینک کانال‌ها از مخزن‌های به‌روز (قابل خاموش‌کردن)
-- 🔞 «کانال‌های ۱۸+»: پیش‌فرض خاموش، با هشدار سنی و رمز
 - 📡 منبع‌های Streamline با آدرس آینهٔ جایگزین
 - 📡 آزمون خودکار و دستی علاقه‌مندی‌ها و نشان ⚠ برای کانال خراب
 - ⚡ آزمون هم‌زمان لینک‌ها و پخش سریع‌ترین لینک سالم
@@ -74,6 +72,7 @@
 - ✨ تاریخچهٔ آزمون ۵۰ جمله و عیب‌یابی مدل
 - 🧾 نمایش و کپی گزارش خطا اگر برنامه پس از باز کردن استودیوی ساز ناگهان بسته شود
 - ❓ راهنمای داخلی ساز و روشن‌ماندن صفحه هنگام ساخت ویدیو
+- 📇 ارتقا و همسان سازی تالار عمومی آفلاین و آنلاین و افزوده شدن ویژگی های جدید
 
 ### 🐛 رفع باگ ها
 - 🎹 دکمهٔ توقف همراه‌نواز را هم متوقف می‌کند، زمان‌بندی آن پایدارتر شد و قفل ابعاد تعداد کلیدها را هم حفظ می‌کند
@@ -109,6 +108,7 @@
 - 🗂 ذخیرهٔ فریم‌ها (ZIP) و خوانش کل متن با MP4
 - 🎷 ارتقای موتور گفتار
 - ⌨️ ارتفاع پیش‌فرض کیبورد حدود ۴۰٪ صفحه
+- ⏰ بهبود در عملکرد ارسال پیام های متنی و چندرسانه ای و اضافه شدن ویژگی های پیام اضطراری ، اتاق خصوصی با رمز و پیام زمان‌بندی‌شده 
 
 ## 🇬🇧 English
 Changes in version 2.6.5 compared to versions 2.3.45 and 2.6.0 of the application
@@ -125,14 +125,12 @@ Changes in version 2.6.5 compared to versions 2.3.45 and 2.6.0 of the applicatio
 - 🌐 Ready sherpa repositories (Persian, English, multilingual, Chinese) and an optional GitHub token to lift the 60 requests/hour limit (stored only on the phone, used only for api.github.com)
 - 🔧 Number, date and phone rules (`*.fst`, `*.far`) now apply correctly to Chinese and multilingual Kokoro models
 - 🎙 Speaker selection for multi-speaker models
-- 🔞 New “XXX category” source and wider 18+ channel search; active only in 18+ mode
-- 🔄 Daily background refresh of satellite links (Wi-Fi-only option)
+- 🔄 Daily background refresh of channel links (Wi-Fi-only option)
 - 🗑 Dead links are set aside and replaced with working ones; retested after 7 days and restorable
 - 🗂 Add your own M3U repository, folder or file
 - 🚩 “This link is broken” button that instantly plays a replacement
 - 📊 Report for each refresh, history of the last 10 and auto-update settings
 - 📡 Collects the newest channel links from up-to-date repositories (can be turned off)
-- 🔞 “18+ channels”: off by default, protected by an age warning and passcode
 - 📡 Streamline sources with mirror fallback
 - 📡 Automatic and manual testing of favorites, with ⚠ on broken channels
 - ⚡ Links are tested in parallel and the fastest working one plays first
@@ -189,6 +187,7 @@ Changes in version 2.6.5 compared to versions 2.3.45 and 2.6.0 of the applicatio
 - ✨ 50-sentence test history and model diagnostics
 - 🧾 If the app closes unexpectedly after the instrument studio was opened, the error report can be viewed and copied
 - ❓ In-app instrument help, and the screen stays on while making a video
+- 📇 Leveled up & synced; added features to online/offline halls.
 
 🐛 Bug Fixes
 
@@ -226,3 +225,4 @@ Changes in version 2.6.5 compared to versions 2.3.45 and 2.6.0 of the applicatio
 - 🗂 Save frames (ZIP) and narrate the whole text with MP4
 - 🎷 Speech engine upgrades
 - ⌨️ Default keyboard height is about 40% of the screen
+- ⏰ Improved performance for sending text and multimedia messages; added emergency message, password-protected private room, and scheduled message features
