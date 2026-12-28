@@ -1,4 +1,4 @@
-### تغییرات در نسخه 2.3.45 و 2.6.0 نسبت به نسخه 2.0.1 اپلیکیشن
+### تغییرات در نسخه 2.3.45 و 2.6.0 نسبت به نسخه 2.1.0 اپلیکیشن
 ### ℹ️ اطلاعات و شمارهٔ نسخه
 - نسخه: 2.3.45 و 2.6.0
 - نسخهٔ بعدی: 2.6.5
@@ -7,7 +7,7 @@
 - برای این نسخه موردی ثبت نشده است.
 
 ## 🇬🇧 English
-Changes in versions 2.3.45 and 2.6.0 compared to version 2.0.1 of the application
+Changes in versions 2.3.45 and 2.6.0 compared to version 2.1.0 of the application
 ### ℹ️ Version information
 - Versions: 2.3.45 and 2.6.0
 - Next version: 2.6.5
