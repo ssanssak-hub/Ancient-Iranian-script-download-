@@ -1,0 +1,47 @@
+[
+ {
+  "fa": "📺 همهٔ شبکه‌های فارسی (iptv-iran)",
+  "en": "📺 All Persian channels (iptv-iran)",
+  "url": "https://github.com/shayanline/iptv-iran/blob/main/playlists/fa/iran.m3u"
+ },
+ {
+  "fa": "📺 ایران (iptv-org)",
+  "en": "📺 Iran (iptv-org)",
+  "url": "https://github.com/iptv-org/iptv/blob/master/streams/ir.m3u"
+ },
+ {
+  "fa": "📺 افغانستان (iptv-org)",
+  "en": "📺 Afghanistan (iptv-org)",
+  "url": "https://github.com/iptv-org/iptv/blob/master/streams/af.m3u"
+ },
+ {
+  "fa": "📺 تاجیکستان (iptv-org)",
+  "en": "📺 Tajikistan (iptv-org)",
+  "url": "https://github.com/iptv-org/iptv/blob/master/streams/tj.m3u"
+ },
+ {
+  "fa": "📺 ایران (Free-TV)",
+  "en": "📺 Iran (Free-TV)",
+  "url": "https://github.com/Free-TV/IPTV/blob/master/playlists/playlist_iran.m3u8"
+ },
+ {
+  "fa": "🌍 جهان (Free-TV)",
+  "en": "🌍 World (Free-TV)",
+  "url": "https://github.com/Free-TV/IPTV/blob/master/playlist.m3u8"
+ },
+ {
+  "fa": "📰 خبر انگلیسی (Free-TV)",
+  "en": "📰 English news (Free-TV)",
+  "url": "https://github.com/Free-TV/IPTV/blob/master/playlists/playlist_zz_news_en.m3u8"
+ },
+ {
+  "fa": "📰 خبر جهان (Streamline)",
+  "en": "📰 World news (Streamline)",
+  "url": "https://github.com/streamline-iptv/iptv-playlists/blob/dist/categories/news.m3u"
+ },
+ {
+  "fa": "📻 رادیوهای فارسی (junguler)",
+  "en": "📻 Persian radios (junguler)",
+  "url": "https://github.com/junguler/m3u-radio-music-playlists/blob/main/+checked+/p/persian.m3u"
+ }
+]
