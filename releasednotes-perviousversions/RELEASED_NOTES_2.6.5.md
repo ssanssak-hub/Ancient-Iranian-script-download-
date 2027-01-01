@@ -1,4 +1,5 @@
-### تغییرات در نسخه 2.6.5 نسبت به نسخه های 2.3.45 و 2.6.0 اپلیکیشن
+### تغییرات در نسخه 2.6.5 نسبت به نسخه 2.6.0 (شامل تغییرات انباشته از 2.3.45)
+
 ### ✨ ویژگی‌های جدید
 - 🧩 جورچین نگاره: «مدل پازل» تازه (مستطیل، جیگ‌سا، دایره با حلقه‌های چرخان، کاشی چرخان، لوزی، ذوزنقه، مثلث، شش‌ضلعی، برگ، گل، قلب، ستاره)
 - 🎨 هشت تم تازه با حالت روشن و تیره: فیروزه‌ای، لاجورد و زر، زعفران، انار، پسته‌ای، تخت‌جمشید، شب یلدا، اسطوخودوس
@@ -13,7 +14,7 @@
 - 🌐 مخزن‌های آمادهٔ sherpa (فارسی، انگلیسی، چندزبانه، چینی) و توکن اختیاری GitHub برای رفع محدودیت ۶۰ درخواست در ساعت (فقط روی گوشی، فقط برای api.github.com)
 - 🔧 اعمال درست قاعده‌های اعداد، تاریخ و تلفن (`*.fst` و `*.far`) برای مدل‌های چینی و Kokoro چندزبانه
 - 🎙 انتخاب گوینده در مدل‌های چندگوینده
-- 🔄 به‌روزرسانی خودکار روزانهٔ لینک‌های شبکه ها در پس‌زمینه (گزینهٔ فقط وای‌فای)
+- 🔄 به‌روزرسانی خودکار روزانهٔ لینک‌های شبکه‌ها در پس‌زمینه (گزینهٔ فقط وای‌فای)
 - 🗑 کنارگذاشتن لینک‌های مرده و جایگزینی با لینک سالم؛ آزمون دوباره پس از ۷ روز و امکان بازگردانی
 - 🗂 افزودن مخزن، پوشه یا فایل M3U دلخواه
 - 🚩 دکمهٔ «این لینک خراب است» برای پخش فوری لینک جایگزین
@@ -75,9 +76,10 @@
 - ✨ تاریخچهٔ آزمون ۵۰ جمله و عیب‌یابی مدل
 - 🧾 نمایش و کپی گزارش خطا اگر برنامه پس از باز کردن استودیوی ساز ناگهان بسته شود
 - ❓ راهنمای داخلی ساز و روشن‌ماندن صفحه هنگام ساخت ویدیو
-- 📇 ارتقا و همسان سازی تالار عمومی آفلاین و آنلاین و افزوده شدن ویژگی های جدید
+- 📇 ارتقا و همسان‌سازی تالار عمومی آفلاین و آنلاین و افزوده شدن ویژگی‌های جدید
+- 📺 «پخش زنده شبکه‌های تلویزیونی و رادیویی» اکنون جداگانه دانلود می‌شود و بدون نیاز به نصب دوبارهٔ برنامه به‌روز می‌شود
 
-### 🐛 رفع باگ ها
+### 🐛 رفع باگ‌ها
 - 🎹 دکمهٔ توقف همراه‌نواز را هم متوقف می‌کند، زمان‌بندی آن پایدارتر شد و قفل ابعاد تعداد کلیدها را هم حفظ می‌کند
 - 🎹 رفع احتمال هنگ هنگام وارد کردن ساز SFZ و ساخت ویدیوی شعر با عکس بزرگ
 - 🐛 رفع «موتور آفلاین صدایی نساخت» در Piper: موتور روی نسخهٔ ۱٫۱۳ می‌ماند و نسخهٔ ۲ غیرفعال است
@@ -92,7 +94,7 @@
 - 🧮 رفع جابه‌جایی ردیف‌ها و پرش مکان‌نما در مبدل
 - 🖼 رفع ماندن پس‌زمینهٔ قبلی پس از حذف
 - 🐛 اجرای دستورهای فهمیده‌شدهٔ دستیار (تأیید، گفت‌وگو و محاوره)
-- 📺 «پخش زنده شبکه‌های تلویزیونی و رادیویی» اکنون جداگانه دانلود می‌شود و بدون نیاز به نصب دوبارهٔ برنامه به‌روز می‌شود.
+
 ### 🔧 بهبودها
 - 🔍 دکمه‌های «عیب‌یابی موتور گفتار» و «آزمایش مدل فعال» با پیام‌های خطای ساده
 - 🧪 «آزمایش کامل موتور آفلاین» با گزارش و پخش نمونه
@@ -111,13 +113,15 @@
 - 🗂 ذخیرهٔ فریم‌ها (ZIP) و خوانش کل متن با MP4
 - 🎷 ارتقای موتور گفتار
 - ⌨️ ارتفاع پیش‌فرض کیبورد حدود ۴۰٪ صفحه
-- ⏰ بهبود در عملکرد ارسال پیام های متنی و چندرسانه ای و اضافه شدن ویژگی های پیام اضطراری ، اتاق خصوصی با رمز و پیام زمان‌بندی‌شده 
+- ⏰ بهبود در عملکرد ارسال پیام‌های متنی و چندرسانه‌ای و اضافه شدن ویژگی‌های پیام اضطراری، اتاق خصوصی با رمز و پیام زمان‌بندی‌شده
 
 ## 🇬🇧 English
-Changes in version 2.6.5 compared to versions 2.3.45 and 2.6.0 of the application
+### Changes in version 2.6.5 compared with version 2.6.0 (including cumulative changes since 2.3.45)
 
-✨ New Features
-
+### ✨ New Features
+- 🧩 Picture puzzle: new “puzzle model” (rectangle, jigsaw, circle with rotating rings, rotating tile, rhombus, trapezoid, triangle, hexagon, leaf, flower, heart, star)
+- 🎨 Eight new themes with light and dark modes: Turquoise, Lapis and Gold, Saffron, Pomegranate, Pistachio, Persepolis, Yalda Night, Lavender
+- 🃏 Word game: “Memory game” for matching word and meaning
 - 🎹 Instrument studio: keys and strings move when touched and during playback; touch strength, haptics, pedal, resizable and lockable instrument, keyboard scrolling
 - 💡 Per-project party lighting: effect, colors, intensity, speed, intro and ending scenes, and phone flash
 - ✨ Rhythm game, one-finger chords, live loop, accompaniment, step-by-step dastgah lessons, two-player mode and saved layouts
@@ -190,11 +194,10 @@ Changes in version 2.6.5 compared to versions 2.3.45 and 2.6.0 of the applicatio
 - ✨ 50-sentence test history and model diagnostics
 - 🧾 If the app closes unexpectedly after the instrument studio was opened, the error report can be viewed and copied
 - ❓ In-app instrument help, and the screen stays on while making a video
-- 📇 Leveled up & synced; added features to online/offline halls.
-- 📺 live tv and radio channel is madoural, without need to updating application.
+- 📇 Offline and online public halls upgraded and synced, with new features added
+- 📺 “Live TV and radio channels” are now downloaded separately and can be updated without reinstalling the app
 
-🐛 Bug Fixes
-
+### 🐛 Bug Fixes
 - 🎹 Stop also stops the accompaniment, its timing is steadier, and the size lock keeps the key count
 - 🎹 Addressed possible freezes when importing SFZ instruments and making poem videos with large photos
 - 🐛 Fixed Piper “offline engine produced no sound”: the engine stays on 1.13 and version 2 is disabled
@@ -210,8 +213,7 @@ Changes in version 2.6.5 compared to versions 2.3.45 and 2.6.0 of the applicatio
 - 🖼 Fixed the old background remaining after removal
 - 🐛 Understood assistant commands now run (confirm button, chat and colloquial phrases)
 
-🔧 Improvements
-
+### 🔧 Improvements
 - 🔍 “Diagnose the speech engine” and “Test the active model” buttons with plain error messages
 - 🧪 “Full offline engine test” with a report and sample playback
 - ⚙️ Build: newest 1.x picked automatically, caching, smoke test and 2.x rejected
