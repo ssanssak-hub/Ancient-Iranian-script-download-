@@ -5,7 +5,7 @@
 | نسخه | 2.6.5 |
 | تاریخ انتشار | YYYY-MM-DD |
 | مقایسه با | 2.6.0 (شامل تغییرات انباشته از 2.3.45) |
-| حداقل اندروید | Android X.X (API XX) |
+| حداقل اندروید | Android 7.0 (API 24) |
 | اندازهٔ APK | XX مگابایت |
 
 > ℹ️ **راهنمای ویرایش:** لینک‌های `[#N](https://github.com/OWNER/REPO/issues/N)` در بخش «رفع باگ‌ها» نمونه‌اند؛ شمارهٔ واقعی Issue/PR و آدرس مخزن را جایگزین کنید. اگر موردی Issue/PR ندارد، لینک را حذف کنید.
@@ -180,7 +180,7 @@
 | Version | 2.6.5 |
 | Release date | YYYY-MM-DD |
 | Compared with | 2.6.0 (including cumulative changes since 2.3.45) |
-| Minimum Android | Android X.X (API XX) |
+| Minimum Android | Android 7.0 (API 24) |
 | APK size | XX MB |
 
 > ℹ️ **Editing note:** The `[#N](https://github.com/OWNER/REPO/issues/N)` links in “Bug Fixes” are placeholders; replace the issue/PR number and repo URL. If an item has no issue, remove the link.

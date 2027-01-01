@@ -2,7 +2,7 @@
 ### ℹ️ اطلاعات و شمارهٔ نسخه
 - نسخهٔ فعلی: 2.6.5
 - نسخهٔ آینده: شماره‌اش بعداً اعلام می‌شود
-- در این نسخه: 0 ویژگی جدید، 0 رفع باگ و 0 بهبود و تغییر دیگر
+- در این نسخه: 77 ویژگی جدید، 14 رفع باگ و 18 بهبود و تغییر دیگر
 - تغییرات گفته‌شده روی نسخهٔ فعلی (2.6.5) اعمال شده است.
 - تغییرات نسخه‌های بعدی در زمان مقرر اعلام می‌شود.
 ### 💡 پیشنهادهای کاربران (ویژگی، بهبود، رفع باگ و…)
@@ -20,7 +20,7 @@ Changes in version 2.6.5 of the application
 ### ℹ️ Version information
 - Current version: 2.6.5
 - Next version: number to be announced
-- In this version: 0 new features, 0 bug fixes and 0 improvements and other changes
+- In this version: 77 new features, 14 bug fixes and 18 improvements and other changes
 - The listed changes apply to the current version (2.6.5).
 - Changes for later versions will be announced in due course.
 ### 💡 User suggestions (features, improvements, bug fixes)
