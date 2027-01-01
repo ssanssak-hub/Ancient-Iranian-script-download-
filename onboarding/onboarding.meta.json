@@ -2,11 +2,11 @@
   "schema": 2,
   "file": "onboarding.json",
   "file_id": "b065c1b3-b64e-5413-813d-bc9df8f5df3d",
-  "revision_id": "268af4e4-f201-4098-98c0-4f727a8a8d5b",
-  "version": 11,
-  "updated": "2026-12-01",
-  "content_hash": "4a98157f0a6511a6f5c6c3241c01f80f573a121b19b1ea358d131396a404b019",
-  "sha256": "1bc45aeba2624f819b667ea76c46fed37aae9f3a1997a4723531cccc595a3fa3",
-  "size": 34531,
-  "entries": 79
+  "revision_id": "fbda6a05-d74f-4bd1-8948-2987c27f429c",
+  "version": 12,
+  "updated": "2026-12-31",
+  "content_hash": "4d05e2a6cc5ce1106f1e0f033adea4e82ac95323aecd310d114e4d0501d47d20",
+  "sha256": "4d1d1dd922151289f0d7beb07431da342df32915394ba1559be9edb7eb1cbed7",
+  "size": 38721,
+  "entries": 98
 }
