@@ -143,7 +143,7 @@
 ## 📢 ارتباط با ما
 
 - 📣 کانال تلگرام: [@dabireirani](https://t.me/dabireirani)
-- 🐛 گزارش باگ: [Issues](https://github.com/ssanssak-hub/Persian-font-keyboard-/issues)
+- 🐛 گزارش باگ: [Issues](https://github.com/ssanssak-hub/IraniDabireApplication/issues)
 
 ---
 
